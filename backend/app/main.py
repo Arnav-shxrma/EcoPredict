@@ -5,7 +5,7 @@ import pandas as pd
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
-from app.schemas.schemas import PredictionRequest, PredictionResponse
+from app.schemas.schemas import ModelType, PredictionRequest, PredictionResponse
 from app.forecasting.model import predict_parameters, get_parameter_full_trajectory, _forecast_series
 
 app = FastAPI(title="EcoPredict AI v3.0 — Environmental Impact Prediction, Trend & Report API", version="3.0.0")
@@ -51,14 +51,14 @@ def get_history(state: str):
     return state_df.to_dict(orient="records")
 
 @app.get("/api/parameter-trend")
-def parameter_trend(state: str = Query(...), parameter: str = Query(...), end_year: int = Query(2035, ge=2025, le=2050), model_type: str = Query("ensemble")):
+def parameter_trend(state: str = Query(...), parameter: str = Query(...), end_year: int = Query(2035, ge=2025, le=2050), model_type: ModelType = Query("ensemble")):
     try:
         return get_parameter_full_trajectory(df_data, state, parameter, end_year, metadata, model_type)
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
 
 @app.get("/api/state-comparison")
-def state_comparison(parameter: str = Query("carbon_sequestration"), year: int = Query(2025, ge=2015, le=2050), model_type: str = Query("ensemble")):
+def state_comparison(parameter: str = Query("carbon_sequestration"), year: int = Query(2025, ge=2015, le=2050), model_type: ModelType = Query("ensemble")):
     if parameter not in metadata["parameters"]:
         raise HTTPException(status_code=400, detail=f"Unknown parameter '{parameter}'")
     rows = []
@@ -99,7 +99,7 @@ def _ehi(r):
     return round(float(np.mean(s)), 1)
 
 @app.get("/api/health-index")
-def health_index(year: int = Query(2025, ge=2015, le=2050), model_type: str = Query("ensemble")):
+def health_index(year: int = Query(2025, ge=2015, le=2050), model_type: ModelType = Query("ensemble")):
     """Environmental Health Index (0-100 composite) for all states, ranked."""
     rows = []
     for st in sorted(df_data["state"].unique()):

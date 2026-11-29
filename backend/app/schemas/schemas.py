@@ -1,11 +1,14 @@
 from pydantic import BaseModel, Field
-from typing import List, Optional, Dict
+from typing import List, Literal, Optional, Dict
+
+ModelType = Literal["ensemble", "holt", "ridge", "random_forest"]
+ProjectType = Literal["none", "solar_park", "afforestation", "watershed", "industrial", "smart_agri"]
 
 class PredictionRequest(BaseModel):
     state: str
     year: int = Field(..., ge=2015, le=2050)
-    model_type: str = Field(default="ensemble", description="ensemble | holt | ridge | random_forest")
-    project_type: Optional[str] = Field(default="none", description="none | solar_park | afforestation | watershed | industrial | smart_agri")
+    model_type: ModelType = Field(default="ensemble", description="ensemble | holt | ridge | random_forest")
+    project_type: Optional[ProjectType] = Field(default="none", description="none | solar_park | afforestation | watershed | industrial | smart_agri")
     project_scale_mw_or_ha: Optional[float] = Field(default=0.0, ge=0.0)
     project_details: Optional[str] = None
 
