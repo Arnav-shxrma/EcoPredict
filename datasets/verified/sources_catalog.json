@@ -1,0 +1,552 @@
+{
+ "species": "Prosopis juliflora (Sw.) DC. (synonym Neltuma juliflora)",
+ "compiled": "2026-11-29",
+ "edition_comparability": "ISFR invasive-extent estimates are not like-for-like between editions. From 2019 to 2021 all 20 estimates checked (five species each in Andhra Pradesh, Gujarat, Haryana and Rajasthan) fell to 49-57% of the 2019 value, which points to a change of method or scaling rather than of vegetation. Changes from 2021 to 2023 are large and uneven. Growth rates computed across editions are unreliable.",
+ "measurement_types": {
+  "observed": "Survey, database or administrative figure as published.",
+  "peer_reviewed_coefficient": "Value from a peer-reviewed field, remote-sensing or model study.",
+  "not_reported": "No verified value; see not_reported_reason. Never treat as zero."
+ },
+ "global_limitations": [
+  "No source gives a complete annual state series for 2015-2025.",
+  "No verified Indian value for P. juliflora water use per hectare or groundwater change.",
+  "Year is the report edition or sampling year given by the source; see data_period.",
+  "ISFR invasive-extent estimates are not comparable between editions; see edition_comparability."
+ ],
+ "legacy_dataset_audit": {
+  "file": "datasets/archive/legacy_22_parameters/data.csv",
+  "verdict": "Synthetic or formula-generated. Do not use any record or coefficient.",
+  "evidence": [
+   "Carbon_Seq_MT, Charcoal_Yield_MT, Bioethanol_2G_KL and Water_Consumed_ML are exactly 0.47, 0.30, 0.24 and 4.15 times Biomass_Yield_MT in all 1,240 rows; Economic_Value_USD is exactly 150 times Charcoal_Yield_MT.",
+   "Water_Consumed_ML / Area_Invaded_ha is 81.8-86.8 ML/ha, i.e. about 8,200-8,700 mm per year. The verified full-cover figure from Ethiopia (shiferaw2021) is 1,241-1,350 mm per year, and the file's own rainfall never exceeds 900 mm.",
+   "Rainfall_mm and Salinity_dSm have quantiles matching uniform distributions, with year-to-year autocorrelation near zero and nearly identical state means (rainfall 492-511 mm for Rajasthan, Gujarat, Andhra Pradesh and Tamil Nadu).",
+   "Districts are anonymous (D1-D10), there is no source, and the series claims 31 consecutive annual surveys."
+  ]
+ },
+ "gbif_datasets": [
+  {
+   "key": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+   "title": "iNaturalist Research-grade Observations",
+   "doi": "10.15468/ab3s5x",
+   "license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+   "records_2015_2025": 463,
+   "source_name": "iNaturalist Research-grade Observations",
+   "publication_year": 2026,
+   "source_url": "https://doi.org/10.15468/ab3s5x",
+   "measurement_type": "observed"
+  },
+  {
+   "key": "d85d848d-791e-4055-bda5-32c16619ab21",
+   "title": "SeasonWatch - Tree Phenology Dataset (India)",
+   "doi": "10.15468/kdtw96",
+   "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "records_2015_2025": 346,
+   "source_name": "SeasonWatch - Tree Phenology Dataset (India)",
+   "publication_year": 2026,
+   "source_url": "https://doi.org/10.15468/kdtw96",
+   "measurement_type": "observed"
+  },
+  {
+   "key": "af91b0f7-276a-46cb-a82a-17637bfc0f7a",
+   "title": "Floral Survey of Ahmedabad Metro Phase II",
+   "doi": "10.15468/4yu93r",
+   "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "records_2015_2025": 46,
+   "source_name": "Floral Survey of Ahmedabad Metro Phase II",
+   "publication_year": 2026,
+   "source_url": "https://doi.org/10.15468/4yu93r",
+   "measurement_type": "observed"
+  },
+  {
+   "key": "c6b86c40-ff71-4e5e-902c-111f400d0d56",
+   "title": "India Biodiversity Portal publication grade dataset",
+   "doi": "10.15468/rs5upd",
+   "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "records_2015_2025": 30,
+   "source_name": "India Biodiversity Portal publication grade dataset",
+   "publication_year": 2026,
+   "source_url": "https://doi.org/10.15468/rs5upd",
+   "measurement_type": "observed"
+  },
+  {
+   "key": "b0c10ea1-bff9-4148-80e9-35b8e1fec6e2",
+   "title": "Floral Survey of Surat Metro Rail Phase I",
+   "doi": "10.15468/acd9cw",
+   "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "records_2015_2025": 22,
+   "source_name": "Floral Survey of Surat Metro Rail Phase I",
+   "publication_year": 2026,
+   "source_url": "https://doi.org/10.15468/acd9cw",
+   "measurement_type": "observed"
+  },
+  {
+   "key": "7a3679ef-5582-4aaa-81f0-8c2545cafc81",
+   "title": "Pl@ntNet observations",
+   "doi": "10.15468/gtebaa",
+   "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "records_2015_2025": 17,
+   "source_name": "Pl@ntNet observations",
+   "publication_year": 2026,
+   "source_url": "https://doi.org/10.15468/gtebaa",
+   "measurement_type": "observed"
+  },
+  {
+   "key": "a9c678ab-e764-4f40-aadf-d605ce122ceb",
+   "title": "Hyderabad Annual Tree Biodiversity Survey - 2024",
+   "doi": "10.15468/6z2par",
+   "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "records_2015_2025": 4,
+   "source_name": "Hyderabad Annual Tree Biodiversity Survey - 2024",
+   "publication_year": 2026,
+   "source_url": "https://doi.org/10.15468/6z2par",
+   "measurement_type": "observed"
+  },
+  {
+   "key": "040c5662-da76-4782-a48e-cdea1892d14c",
+   "title": "International Barcode of Life project (iBOL)",
+   "doi": "10.15468/inygc6",
+   "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "records_2015_2025": 1,
+   "source_name": "International Barcode of Life project (iBOL)",
+   "publication_year": 2026,
+   "source_url": "https://doi.org/10.15468/inygc6",
+   "measurement_type": "observed"
+  },
+  {
+   "key": "6ac3f774-d9fb-4796-b3e9-92bf6c81c084",
+   "title": "NABU|naturgucker",
+   "doi": "10.15468/uc1apo",
+   "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "records_2015_2025": 1,
+   "source_name": "NABU|naturgucker",
+   "publication_year": 2026,
+   "source_url": "https://doi.org/10.15468/uc1apo",
+   "measurement_type": "observed"
+  },
+  {
+   "key": "e3ce628e-9683-4af7-b7a9-47eef785d3bb",
+   "title": "Earth Guardians Weekly Feed",
+   "doi": "10.15468/slqqt8",
+   "license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+   "records_2015_2025": 1,
+   "source_name": "Earth Guardians Weekly Feed",
+   "publication_year": 2026,
+   "source_url": "https://doi.org/10.15468/slqqt8",
+   "measurement_type": "observed"
+  }
+ ],
+ "sources": [
+  {
+   "source_id": "isfr2019_v2",
+   "title": "India State of Forest Report 2019, Volume II (state and UT chapters)",
+   "publication_year": 2019,
+   "url": "http://fsi.nic.in/isfr-volume-ii",
+   "accessed": "2026-11-29",
+   "access_level": "state chapter text and tables read (28 states; Delhi)",
+   "supports": [
+    "invasive extent inside RFA/Green Wash",
+    "stems inside RFA by diameter class",
+    "TOF relative abundance"
+   ],
+   "limitations": [
+    "Only the top five species of each table are published: absence from a table is not absence from the state.",
+    "Invasive extent is a sample-plot estimate for Recorded Forest Area / Green Wash only, not the whole state.",
+    "State chapters do not state the inventory years behind these tables.",
+    "Not like-for-like with ISFR 2021 or 2023: see the isfr2021 entry."
+   ],
+   "publisher": "Forest Survey of India (FSI), MoEFCC",
+   "pdf_url_pattern": "http://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-{slug}.pdf"
+  },
+  {
+   "source_id": "isfr2023_v1",
+   "title": "India State of Forest Report 2023, Volume I",
+   "publication_year": 2023,
+   "url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "accessed": "2026-11-29",
+   "access_level": "text and tables read (chapter 7 and annexures)",
+   "supports": [
+    "national stems and growing stock in TOF and agroforestry",
+    "state top-three agroforestry species rank"
+   ],
+   "limitations": [
+    "Agroforestry figures use NFI plots from 2017-2022; TOF and growing-stock data span 2016-2022.",
+    "State table gives only the rank among the top three species, not Prosopis juliflora counts.",
+    "Not reported in the top 40 agroforestry species in the 2013 assessment, so no decadal change exists."
+   ],
+   "publisher": "Forest Survey of India (FSI), MoEFCC"
+  },
+  {
+   "source_id": "isfr2023_v2",
+   "title": "India State of Forest Report 2023, Volume II (state and UT chapters)",
+   "publication_year": 2023,
+   "url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf",
+   "accessed": "2026-11-29",
+   "access_level": "state chapter text and tables read",
+   "supports": [
+    "invasive extent inside RFA/Green Wash",
+    "tree numbers and volume in RFA, rural and urban areas"
+   ],
+   "limitations": [
+    "Only the top five species of each table are published: absence from a table is not absence from the state.",
+    "Invasive extent is a sample-plot estimate for Recorded Forest Area / Green Wash only.",
+    "The report says NFI data of 2016-2022 were used; the period for each state table is not stated separately.",
+    "Large differences from ISFR 2019 (e.g. Rajasthan 162 vs 642.73 sq km; Gujarat drops out of the top five) must not be read as real change without checking method changes."
+   ],
+   "publisher": "Forest Survey of India (FSI), MoEFCC"
+  },
+  {
+   "source_id": "kaur2012",
+   "title": "Community Impacts of Prosopis juliflora Invasion: Biogeographic and Congeneric Comparisons",
+   "publication_year": 2012,
+   "url": "https://doi.org/10.1371/journal.pone.0044966",
+   "accessed": "2026-11-29",
+   "access_level": "open-access full text checked",
+   "supports": [
+    "understory plant species richness under canopy vs open, India"
+   ],
+   "limitations": [
+    "Four small field sites sampled 2008-2010 (before the 2015-2025 window).",
+    "Understory richness only; absolute richness values appear in figures and were not transcribed.",
+    "The Rajasthan control plots were about 2 km away (not paired)."
+   ],
+   "authors": "Kaur R, Gonzales WL, Llambi LD, Soriano PJ, Callaway RM, Rout ME, Gallaher TJ, Inderjit",
+   "journal": "PLoS ONE 7(9): e44966"
+  },
+  {
+   "source_id": "akilprasath2024",
+   "title": "Characterization of carbon fluxes, stock and nutrients in the sacred forest groves and invasive vegetation stands within the human dominated landscapes of a tropical semi-arid region",
+   "publication_year": 2024,
+   "url": "https://doi.org/10.1038/s41598-024-55294-0",
+   "accessed": "2026-11-29",
+   "access_level": "open-access full text checked (PMC10894248)",
+   "supports": [
+    "biomass, carbon stock, tree species richness, modelled soil erosion, carbon flux in P. juliflora stands"
+   ],
+   "limitations": [
+    "50 monodominant stands in six central Tamil Nadu districts; sampling years not found in the text checked.",
+    "Soil erosion is a RUSLE model output, not a measurement.",
+    "Comparison stands are sacred groves, not uninvaded open land, so differences are not a causal invasion effect.",
+    "Large standard deviations relative to means."
+   ],
+   "authors": "Akil Prasath RV, Mohanraj R, Balaramdas KR, Jhony Kumar Tagore A, Raja P, Rajasekaran A",
+   "journal": "Scientific Reports 14: 4513"
+  },
+  {
+   "source_id": "meena2019",
+   "title": "Assessment of above- and belowground carbon pools in a semi-arid forest ecosystem of Delhi, India",
+   "publication_year": 2019,
+   "url": "https://doi.org/10.1186/s13717-019-0163-y",
+   "accessed": "2026-11-29",
+   "access_level": "abstract only (via OpenAlex)",
+   "supports": [
+    "share of tree biomass held by P. juliflora in two Delhi ridge forests"
+   ],
+   "limitations": [
+    "Abstract gives an approximate share only; forest totals cover all species and are not recorded here.",
+    "Sampling years not stated in the abstract."
+   ],
+   "authors": "Meena A, Bidalia A, Hanief M, Dinakaran J, Rao KS",
+   "journal": "Ecological Processes 8: 8"
+  },
+  {
+   "source_id": "gupta2024",
+   "title": "Use of remote sensing and GIS in assessing the impact of Prosopis juliflora proliferation on land use, land cover and diversity of native flora at Point Calimere Wildlife Sanctuary, India",
+   "publication_year": 2024,
+   "url": "https://doi.org/10.11609/jott.8164.16.1.24451-24462",
+   "accessed": "2026-11-29",
+   "access_level": "abstract only",
+   "supports": [
+    "P. juliflora area growth inside one Tamil Nadu sanctuary"
+   ],
+   "limitations": [
+    "Single protected area; the abstract does not state the end year of the 6 sq km value.",
+    "Whole sq km values; classification accuracy 85% refers to land-cover change detection."
+   ],
+   "authors": "Gupta S, Arandhara S, Sathishkumar S, Baskaran N",
+   "journal": "Journal of Threatened Taxa 16(1)"
+  },
+  {
+   "source_id": "tnfd_page",
+   "title": "Tamil Nadu Forest Department, Invasive Species: progress on removal up to June 2026",
+   "publication_year": 2026,
+   "url": "https://www.forests.tn.gov.in/pages/view/INVASIVESPECIES",
+   "accessed": "2026-11-29",
+   "access_level": "web page table read",
+   "supports": [
+    "infested, removed and remaining area, Tamil Nadu"
+   ],
+   "limitations": [
+    "No survey year or spatial scope definition on the page; dated only by the 'upto June 2026' removal cut-off.",
+    "Page contains placeholder text and may change."
+   ]
+  },
+  {
+   "source_id": "mhc2026",
+   "title": "Madras High Court, W.P.(MD) Nos. 16485 & 14699 of 2015 and W.P. No. 3075 of 2017, order of 18 March 2026 (quoting a Water Resources Department status report)",
+   "publication_year": 2026,
+   "url": "https://www.cseindia.org/Prosophis-juliflora-Madras-HC-order-March18-2026.pdf",
+   "accessed": "2026-11-29",
+   "access_level": "order text read (copy hosted by CSE, not the court website)",
+   "supports": [
+    "P. juliflora infested and removed area reported by the Water Resources Department, Tamil Nadu"
+   ],
+   "limitations": [
+    "Administrative figure quoted from an earlier 2022 order; survey method not described.",
+    "The quoted passage orders action on areas in water bodies; the exact survey scope is not defined.",
+    "Must not be added to the Forest Department figure: different agencies, scopes and dates."
+   ]
+  },
+  {
+   "source_id": "gbif",
+   "title": "GBIF occurrence records, Prosopis juliflora (taxonKey 5358460), India, 2015-2025",
+   "publication_year": 2026,
+   "url": "https://www.gbif.org/occurrence/search?country=IN&taxon_key=5358460",
+   "accessed": "2026-11-29",
+   "access_level": "API facet counts (gbif_snapshot.json)",
+   "supports": [
+    "occurrence record counts by state and year"
+   ],
+   "limitations": [
+    "Presence records driven by observer effort; NOT extent, density or abundance.",
+    "Zero records does not mean the plant is absent.",
+    "Counts change as GBIF is updated.",
+    "State assigned from record coordinates using GADM boundaries.",
+    "Includes datasets under CC BY-NC; check licences before commercial use.",
+    "API snapshot, not a GBIF download with a citable DOI; create one before formal publication."
+   ]
+  },
+  {
+   "source_id": "shiferaw2021",
+   "title": "Water use of Prosopis juliflora and its impacts on catchment water budget and rural livelihoods in Afar Region, Ethiopia",
+   "publication_year": 2021,
+   "url": "https://doi.org/10.1038/s41598-021-81776-6",
+   "accessed": "2026-11-29",
+   "access_level": "open-access full text checked (PMC7846740)",
+   "supports": [
+    "tree transpiration, stand evapotranspiration and water use per unit area"
+   ],
+   "limitations": [
+    "Ethiopia, not India: climate and soils differ; transfer needs validation.",
+    "Short record: sap flow Nov 2016-Jan 2018, eddy covariance Jan-Nov 2017 at one site.",
+    "The text's 'about six times' South African water use does not match its own figures (1241-1350 vs 544 mm/y).",
+    "Per-tree mm/day rests on an assumed 2 m2 canopy area, so it is not recorded here."
+   ],
+   "authors": "Shiferaw H, Alamirew T, Dzikiti S, Bewket W, Zeleke G, Schaffner U",
+   "journal": "Scientific Reports 11: 2688"
+  },
+  {
+   "source_id": "mbaabu2020",
+   "title": "Restoration of degraded grasslands, but not invasion by Prosopis juliflora, avoids trade-offs between climate change mitigation and other ecosystem services",
+   "publication_year": 2020,
+   "url": "https://doi.org/10.1038/s41598-020-77126-7",
+   "accessed": "2026-11-29",
+   "access_level": "open-access full text checked (PMC7686326)",
+   "supports": [
+    "soil organic carbon stock to 1 m under invasion vs degraded grassland"
+   ],
+   "limitations": [
+    "Kenya (Baringo County), not India.",
+    "Prosopis stands established 25-35 years, often on degraded land.",
+    "Soil sampled 2017 and 2018 dry seasons."
+   ],
+   "authors": "Mbaabu PR, Olago D, Gichaba M, Eckert S, Eschen R, Oriaso S, Choge SK, Linders TEW, Schaffner U",
+   "journal": "Scientific Reports 10: 20391"
+  },
+  {
+   "source_id": "isfr2021",
+   "title": "India State of Forest Report 2021 (chapter 13 state chapters and annexures)",
+   "publication_year": 2021,
+   "url": "https://fsi.nic.in/isfr-2021/chapter-13.pdf",
+   "accessed": "2026-11-29",
+   "access_level": "page images searched with OCR; every Prosopis juliflora value read from the page image",
+   "supports": [
+    "invasive extent inside RFA/Green Wash",
+    "stems inside RFA by diameter class",
+    "TOF relative abundance",
+    "national TOF stems and volume (diameter 10 cm and above)"
+   ],
+   "limitations": [
+    "Only the top five species of each table are published: absence from a table is not absence from the state.",
+    "From 2019 to 2021 every one of 20 invasive-species estimates checked in Andhra Pradesh, Gujarat, Haryana and Rajasthan fell to 49-57% of its 2019 value, so the two editions are not like-for-like.",
+    "The Delhi diameter-class table prints its unit as sq km, apparently in error, and is not recorded."
+   ],
+   "publisher": "Forest Survey of India (FSI), MoEFCC",
+   "pdf_urls": [
+    "https://fsi.nic.in/isfr-2021/chapter-13.pdf",
+    "https://fsi.nic.in/isfr-2021/refference-annxure-contribute.pdf"
+   ]
+  },
+  {
+   "source_id": "rbi_hsis_t107",
+   "title": "RBI Handbook of Statistics on Indian States 2024-25, Table 107: State-wise Status of Ground Water Extraction in India (source: CGWB National Compilation)",
+   "publication_year": 2025,
+   "url": "https://www.rbi.org.in/scripts/PublicationsView.aspx?id=23556",
+   "accessed": "2026-11-29",
+   "access_level": "web table parsed",
+   "supports": [
+    "annual extractable groundwater resource, annual extraction and stage of extraction by state (cgwb_groundwater_data.csv), assessment years 2017, 2020, 2022, 2023, 2024"
+   ],
+   "limitations": [
+    "Republication of CGWB figures; 'net ground water availability for future use' is not included.",
+    "CGWB, PIB and Jal Shakti pages refused automated requests, so the original compilation was not read.",
+    "West Bengal 2017 and 2020 carry the 2013 assessment.",
+    "Punjab 2022 is printed inconsistently (17.07 extractable, 28.02 extraction, stage 165.99); copied as printed."
+   ],
+   "publisher": "Reserve Bank of India"
+  },
+  {
+   "source_id": "isfr2015",
+   "title": "India State of Forest Report 2015",
+   "publication_year": 2015,
+   "url": "http://fsi.nic.in/forest-report-2015",
+   "accessed": "2026-11-29",
+   "access_level": "state chapters (181 pages), growing stock, tree cover and annexure searched as page images",
+   "supports": [],
+   "limitations": [
+    "No state table or figure for Prosopis juliflora found. The Rajasthan chapter mentions its plantation and regeneration as a reason for forest cover change, without a value.",
+    "The national trees-outside-forests annexure lists 40 leading species and does not include it.",
+    "The forest cover chapter was not examined."
+   ],
+   "publisher": "Forest Survey of India (FSI), MoEFCC"
+  },
+  {
+   "source_id": "isfr2017",
+   "title": "India State of Forest Report 2017",
+   "publication_year": 2017,
+   "url": "http://fsi.nic.in/forest-report-2017",
+   "accessed": "2026-11-29",
+   "access_level": "all 28 state chapters, growing stock and tree cover chapters searched as page images",
+   "supports": [],
+   "limitations": [
+    "No mention of Prosopis juliflora or invasive species found in the state chapters.",
+    "Forest cover, carbon, introduction and annexure chapters were not examined."
+   ],
+   "publisher": "Forest Survey of India (FSI), MoEFCC"
+  },
+  {
+   "source_id": "bhojvaid1998",
+   "title": "Soil dynamics in an age sequence of Prosopis juliflora planted for sodic soil restoration in India",
+   "publication_year": 1998,
+   "url": "https://doi.org/10.1016/s0378-1127(97)00310-1",
+   "accessed": "2026-11-29",
+   "access_level": "not accessed (record only)",
+   "supports": [],
+   "limitations": [
+    "Likely holds Haryana soil carbon values by plantation age; obtain the full text before use."
+   ],
+   "authors": "Bhojvaid PP, Timmer VR",
+   "journal": "Forest Ecology and Management 106: 181-193"
+  },
+  {
+   "source_id": "kumar2021",
+   "title": "Different Prosopis species influence sodic soil ecology by favouring carbon build-up and reclamation in North-West India",
+   "publication_year": 2021,
+   "url": "https://doi.org/10.1007/s42965-020-00126-1",
+   "accessed": "2026-11-29",
+   "access_level": "not accessed (record only)",
+   "supports": [],
+   "limitations": [
+    "May hold P. juliflora soil carbon values; full text needed."
+   ],
+   "authors": "Kumar P et al.",
+   "journal": "Tropical Ecology 62: 71-81"
+  },
+  {
+   "source_id": "pasha2014",
+   "title": "Satellite image based quantification of invasion and patch dynamics of mesquite (Prosopis juliflora) in Great Rann of Kachchh, Gujarat",
+   "publication_year": 2014,
+   "url": "https://doi.org/10.1007/s12040-014-0486-0",
+   "accessed": "2026-11-29",
+   "access_level": "not accessed (publisher pages refused or required sign-in)",
+   "supports": [],
+   "limitations": [
+    "A 42.9% increase 1977-2011 is attributed to it by another abstract; not verified, so not recorded."
+   ],
+   "authors": "Pasha SV, Satish KV, Reddy CS, Prasada Rao PVV, Jha CS",
+   "journal": "J. Earth System Science 123(7)"
+  },
+  {
+   "source_id": "pasha2022",
+   "title": "Trends in Hotspots of Alien Plant Invasion in Kachchh Biosphere Reserve",
+   "publication_year": 2022,
+   "url": "https://doi.org/10.1007/s12524-022-01637-1",
+   "accessed": "2026-11-29",
+   "access_level": "not accessed (sign-in required)",
+   "supports": [],
+   "limitations": [
+    "Search summaries quote area figures; not verified, so not recorded."
+   ],
+   "authors": "Pasha SV, Reddy CS",
+   "journal": "J. Indian Society of Remote Sensing 51(3)"
+  },
+  {
+   "source_id": "tundia2025",
+   "title": "Possible influences of Prosopis juliflora on groundwater resources in Gujarat",
+   "publication_year": 2025,
+   "url": "https://doi.org/10.1016/j.jhydrol.2025.133993",
+   "accessed": "2026-11-29",
+   "access_level": "not accessed (publisher refused the request)",
+   "supports": [],
+   "limitations": [
+    "Most relevant Indian groundwater study located; obtain the full text before any groundwater coefficient."
+   ],
+   "authors": "Tundia K, Ghosh S, Chinnasamy P",
+   "journal": "Journal of Hydrology 662: 133993"
+  },
+  {
+   "source_id": "tundia2022",
+   "title": "Satellite based Assessment of Groundwater Depletion by the Invasive Tree Species Prosopis juliflora in a Semi-Arid Region of Gujarat (EGU22-12254)",
+   "publication_year": 2022,
+   "url": "https://doi.org/10.5194/egusphere-egu22-12254",
+   "accessed": "2026-11-29",
+   "access_level": "conference abstract read",
+   "supports": [],
+   "limitations": [
+    "Reports no depletion rate or water volume; authors call the 2002-2017 record brief."
+   ],
+   "authors": "Tundia K, Rao A, Shastri Y"
+  },
+  {
+   "source_id": "mungi2023",
+   "title": "Distribution, drivers and restoration priorities of plant invasions in India",
+   "publication_year": 2023,
+   "url": "https://doi.org/10.1111/1365-2664.14506",
+   "accessed": "2026-11-29",
+   "access_level": "abstract read",
+   "supports": [],
+   "limitations": [
+    "Pools all high-concern invasive plants; no Prosopis juliflora figure in the abstract."
+   ],
+   "authors": "Mungi NA, Qureshi Q, Jhala YV",
+   "journal": "Journal of Applied Ecology 60(11)"
+  },
+  {
+   "source_id": "majumdar2025",
+   "title": "Invasive Prosopis associated with large, but idiosyncratic, ecosystem changes and loss of native biodiversity across India",
+   "publication_year": 2025,
+   "url": "https://doi.org/10.1007/s11258-025-01569-z",
+   "accessed": "2026-11-29",
+   "access_level": "not accessed (sign-in required)",
+   "supports": [],
+   "limitations": [
+    "Multi-site Indian impact study; obtain before Phase 2 modelling."
+   ],
+   "authors": "Majumdar S, Kaur S, Liao H, et al.",
+   "journal": "Plant Ecology 226: 1315-1333"
+  },
+  {
+   "source_id": "icfre2020",
+   "title": "A Handbook on Invasive Species",
+   "publication_year": 2020,
+   "url": "https://icfre.gov.in/pdf/books-file/book7.pdf",
+   "accessed": "2026-11-29",
+   "access_level": "text extracted and searched",
+   "supports": [],
+   "limitations": [
+    "No state or district Prosopis juliflora area table found in the extracted text.",
+    "District areas attributed to an ICFRE 2020 publication in akilprasath2024 were not found here, so they are not recorded."
+   ],
+   "publisher": "Indian Council of Forestry Research and Education"
+  }
+ ]
+}
