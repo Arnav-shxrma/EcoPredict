@@ -10,10 +10,5 @@ def client():
 
 
 @pytest.fixture(scope="session")
-def df():
-    return main.df_data
-
-
-@pytest.fixture(scope="session")
-def metadata():
-    return main.metadata
+def store():
+    return main.store
