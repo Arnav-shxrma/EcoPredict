@@ -43,6 +43,18 @@ html.dark thead{background:#16233a!important;color:#cbd5e1!important}
 html.dark .hm .l{color:#94a3b8}
 html.dark .ins-panel h3{color:#e2e8f0}
 html.dark .ins-panel p.sub{color:#94a3b8}
+.chat-head{background:linear-gradient(115deg,#04201c,#0b1220 55%,#0a1a38)}
+.chat-msg{white-space:pre-line;overflow-wrap:anywhere;border-radius:14px;padding:8px 12px;max-width:92%}
+.chat-bot{background:#f1f5f9;color:#1e293b;border:1px solid #e2e8f0}
+.chat-user{background:linear-gradient(135deg,#059669,#0e7490);color:#fff;margin-left:auto;width:fit-content}
+.chat-msg a{text-decoration:underline;color:#047857}
+html.dark .chat-bot{background:#16233a;color:#e2e8f0;border-color:#25324a}
+html.dark .chat-msg.chat-bot a{color:#34d399}
+html.dark #chatPanel{border-color:#25324a}
+.bg-white.rounded-2xl.accent-state{border-left:5px solid #f59e0b!important}
+.bg-white.rounded-2xl.accent-national{border-left:5px solid #e11d48!important}
+.bg-white.rounded-2xl.accent-good{border-top:5px solid #10b981!important}
+.bg-white.rounded-2xl.accent-bad{border-top:5px solid #f43f5e!important}
 .theory{margin-top:12px;border-left:4px solid #10b981;background:#f1f5f9;border-radius:0 10px 10px 0;padding:8px 12px;font-size:12px;line-height:1.55;color:#334155}
 .theory b{display:block;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#047857}
 .theory:empty{display:none}
@@ -63,9 +75,9 @@ html.dark .theory b{color:#34d399}
         <div>
           <div class="flex items-center gap-2.5">
             <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">EcoPredict AI</h1>
-            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold px-2.5 py-0.5 rounded-full">v5.0 Kikar</span>
+            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold px-2.5 py-0.5 rounded-full">v6.0 Kikar</span>
           </div>
-          <p class="text-xs text-slate-400">28 Indian States + All-India • Prosopis juliflora only • 2015–2025 survey figures and estimates, forecasts to 2050</p>
+          <p class="text-xs text-slate-400">28 Indian States + All-India • Prosopis juliflora only • 2015–2025 surveys with gaps filled, forecasts to 2050</p>
         </div>
       </div>
 
@@ -114,8 +126,8 @@ html.dark .theory b{color:#34d399}
     </div>
 
     <div class="rounded-2xl p-4 border bg-amber-50 border-amber-200 text-amber-950 text-xs">
-      <p class="font-black uppercase tracking-wider">Read first: most yearly figures here are estimates</p>
-      <p class="mt-1">Only a few official surveys measured Kikar, and they used different methods. The gaps are filled by estimates, so treat growth rates, forecasts and Day Zero years as rough warnings, not facts.</p>
+      <p class="font-black uppercase tracking-wider">Read first: only a few surveys measured Kikar</p>
+      <p class="mt-1">They used different methods, and the years between them are filled in. Treat growth rates, forecasts and Day Zero years as rough warnings, not facts.</p>
       <p id="comparabilityText" class="mt-1">Loading…</p>
     </div>
 
@@ -140,7 +152,7 @@ html.dark .theory b{color:#34d399}
           </div>
           <div class="flex justify-between text-[10px] text-slate-400 font-medium mt-0.5">
             <span>2015 (Start)</span>
-            <span class="text-sky-600 font-semibold">2015–2025 (Surveys + estimates)</span>
+            <span class="text-sky-600 font-semibold">2015–2025 (Surveys, gaps filled)</span>
             <span class="text-amber-600 font-semibold">2026–2050 (Forecast)</span>
           </div>
         </div>
@@ -240,39 +252,67 @@ html.dark .theory b{color:#34d399}
         </div>
       </div>
 
+      <!-- Day Zero: selected region and All-India, shown straight after Run -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div id="stateDayZeroHero" class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm accent-state"></div>
+        <div id="nationalDayZeroHero" class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm accent-national"></div>
+      </div>
+      <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+        <div class="flex justify-between items-start mb-3 gap-3">
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-800">All-India Day Zero: Kikar Water Demand vs Spare Groundwater</h3>
+            <p class="text-xs text-slate-400">Uncontrolled spread from 2025: growing states keep growing, the others stay as they are</p>
+          </div>
+          <button data-enlarge="nationalChart" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-3 py-1.5 rounded-lg shrink-0">🔍 Enlarge</button>
+        </div>
+        <div class="h-[380px] relative"><canvas id="nationalChart"></canvas></div>
+        <div id="nationalChartTheory" class="theory"></div>
+      </div>
+
       <!-- Kikar Dashboard Charts (generated on Run) -->
+      <!-- Benefits against costs -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm ">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm accent-good">
           <div class="flex justify-between items-start mb-3 gap-3">
             <div>
-              <h3 class="text-sm font-extrabold text-slate-800">1. Is Kikar Spreading or Shrinking?</h3>
-              <p class="text-xs text-slate-400">Estimated change in Kikar area per year, 2015–2025. Red bar = growing, green bar = shrinking</p>
+              <h3 class="text-sm font-extrabold text-slate-800">1. The Good: What Kikar Gives</h3>
+              <p class="text-xs text-slate-400">Wood, plant matter and stored carbon in your region: 2025 and the 2050 forecast</p>
             </div>
-            <button data-enlarge="growthChart" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-3 py-1.5 rounded-lg shrink-0">🔍 Enlarge</button>
+            <button data-enlarge="benefitChart" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-3 py-1.5 rounded-lg shrink-0">🔍 Enlarge</button>
           </div>
-          <div class="h-72 relative"><canvas id="growthChart"></canvas></div>
-          <div id="growthChartTheory" class="theory"></div>
-          <div id="growthGaps" class="mt-3 space-y-2 text-[11px]"></div>
+          <div class="h-72 relative"><canvas id="benefitChart"></canvas></div>
+          <div id="benefitChartTheory" class="theory"></div>
         </div>
-        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm ">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm accent-bad">
           <div class="flex justify-between items-start mb-3 gap-3">
             <div>
-              <h3 class="text-sm font-extrabold text-slate-800">2. What Kikar Gives and What It Costs</h3>
-              <p class="text-xs text-slate-400">2025 values for your region and All-India. Solid colour = your region, grey = All-India</p>
+              <h3 class="text-sm font-extrabold text-slate-800">2. The Bad: What Kikar Costs</h3>
+              <p class="text-xs text-slate-400">Water used (left scale) and native plant kinds lost under it (right scale)</p>
             </div>
-            <button data-enlarge="impactChart" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-3 py-1.5 rounded-lg shrink-0">🔍 Enlarge</button>
+            <button data-enlarge="costChart" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-3 py-1.5 rounded-lg shrink-0">🔍 Enlarge</button>
           </div>
-          <div class="h-72 relative"><canvas id="impactChart"></canvas></div>
-          <div id="impactChartTheory" class="theory"></div>
-          <div id="impactGaps" class="mt-3 text-[11px]"></div>
+          <div class="h-72 relative"><canvas id="costChart"></canvas></div>
+          <div id="costChartTheory" class="theory"></div>
         </div>
+      </div>
+
+      <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+        <div class="flex justify-between items-start mb-3 gap-3">
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-800">3. Is Kikar Spreading or Shrinking?</h3>
+            <p class="text-xs text-slate-400">Change in Kikar area per year, 2015–2025. Red bar = growing, green bar = shrinking</p>
+          </div>
+          <button data-enlarge="growthChart" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-3 py-1.5 rounded-lg shrink-0">🔍 Enlarge</button>
+        </div>
+        <div class="h-72 relative"><canvas id="growthChart"></canvas></div>
+        <div id="growthChartTheory" class="theory"></div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm lg:col-span-2">
           <div class="flex justify-between items-start mb-3 gap-3">
             <div>
-              <h3 class="text-sm font-extrabold text-slate-800">3. Could Kikar Use Up the Spare Groundwater?</h3>
+              <h3 class="text-sm font-extrabold text-slate-800">4. Selected Region: Could Kikar Use Up the Spare Groundwater?</h3>
               <p class="text-xs text-slate-400">Water Kikar uses compared with the spare groundwater (CGWB 2025), from 2025 onward</p>
             </div>
             <button data-enlarge="dayZeroChart" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-3 py-1.5 rounded-lg shrink-0">🔍 Enlarge</button>
@@ -280,7 +320,7 @@ html.dark .theory b{color:#34d399}
           <div class="h-[430px] relative"><canvas id="dayZeroChart"></canvas></div>
           <div id="dayZeroChartTheory" class="theory"></div>
         </div>
-        <div id="dayZeroCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-4 content-start"></div>
+        <div id="dayZeroCards" class="grid grid-cols-1 gap-4 content-start"></div>
       </div>
 
       <!-- On-click analytics (collapsed by default) -->
@@ -336,7 +376,7 @@ html.dark .theory b{color:#34d399}
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
           <div>
             <h2 class="text-lg font-black text-slate-900">📈 State Kikar Trend Explorer (2015–2050)</h2>
-            <p class="text-xs text-slate-500">2015–2025 survey figures and estimates, then model forecasts to 2050. Dots mark official figures as published.</p>
+            <p class="text-xs text-slate-500">2015–2025 values, then model forecasts to 2050. Dots mark official figures as published.</p>
           </div>
           <button id="exportTrendCsvBtn" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition self-start">
             ⬇ Download Parameter Trajectory CSV
@@ -611,9 +651,9 @@ html.dark .theory b{color:#34d399}
         <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 text-xs text-amber-950 space-y-1.5">
           <h4 class="font-black uppercase tracking-wider text-amber-900">4. Method, Data Provenance &amp; Limitations</h4>
           <p>• <strong>Sources:</strong> Forest Survey of India (ISFR 2019, 2021, 2023), a national invasive-plant survey data set (2006–2022), GBIF, peer-reviewed study figures and the CGWB 2025 groundwater compilation.</p>
-          <p>• <strong>Gap filling:</strong> Survey editions are adjusted to one scale; missing years are estimated. States without a published area use a rough half-limit estimate or zero where Kikar has no record.</p>
+          <p>• <strong>Gap filling:</strong> Survey editions are adjusted to one scale and years without a survey are filled in. States without a published area use a stand-in value (half the survey's reporting limit) or zero where Kikar has no record.</p>
           <p>• <strong>Scaled impacts:</strong> Biomass, carbon, soil loss and water are area multiplied by a study figure measured elsewhere; water use comes from Ethiopia. Soil loss is background, not a Kikar harm.</p>
-          <p>• <strong>Forecasts:</strong> Models learn from a mostly estimated series, so forecasts and Day Zero years are rough screening figures.</p>
+          <p>• <strong>Forecasts:</strong> Models learn from a mostly gap-filled series, so forecasts and Day Zero years are rough screening figures.</p>
         </div>
       </div>
     </section>
@@ -633,9 +673,29 @@ html.dark .theory b{color:#34d399}
     </div>
   </div>
 
+  <!-- EcoPredict Assistant: answers come from POST /api/chat (local rules over this project's data) -->
+  <div id="chatWidget" class="no-print fixed bottom-4 right-4 z-40 flex flex-col items-end gap-3">
+    <section id="chatPanel" role="dialog" aria-labelledby="chatTitle" class="hidden bg-white border border-slate-200 rounded-2xl shadow-2xl w-[calc(100vw-2rem)] sm:w-[420px] h-[min(580px,72vh)] flex flex-col overflow-hidden">
+      <div class="chat-head flex items-center justify-between gap-3 px-4 py-3 text-white">
+        <div>
+          <h2 id="chatTitle" class="text-sm font-black">EcoPredict Assistant</h2>
+          <p class="text-[11px] text-emerald-200">Answers from this project's data only. No outside AI service.</p>
+        </div>
+        <button id="chatClose" type="button" aria-label="Close assistant" class="text-xl font-black w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20">×</button>
+      </div>
+      <div id="chatLog" aria-live="polite" class="flex-1 overflow-y-auto p-3 space-y-2 text-xs leading-relaxed"></div>
+      <div id="chatChips" class="flex flex-wrap gap-1.5 px-3 py-2 border-t border-slate-200 max-h-28 overflow-y-auto"></div>
+      <form id="chatForm" class="flex gap-2 p-3 border-t border-slate-200">
+        <input id="chatInput" type="text" maxlength="500" autocomplete="off" aria-label="Your question" placeholder="Ask about Kikar, Day Zero, a state…" class="flex-1 min-w-0 bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none" />
+        <button id="chatSend" type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 rounded-xl">Send</button>
+      </form>
+    </section>
+    <button id="chatToggle" type="button" aria-expanded="false" aria-controls="chatPanel" class="tab-active text-sm font-bold px-4 py-3 rounded-full shadow-xl">💬 EcoPredict Assistant</button>
+  </div>
+
   <footer class="bg-slate-900 text-slate-400 text-xs py-6 border-t border-slate-800 mt-10 no-print">
     <div class="max-w-[1440px] mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-2">
-      <p>© 2026 EcoPredict AI v5.0 — State-Wise Prosopis juliflora Impact Assessment</p>
+      <p>© 2026 EcoPredict AI v6.0 — State-Wise Prosopis juliflora Impact Assessment</p>
       <p class="text-slate-500"> Datasets: FSI (ISFR) • CGWB 2025 • National invasive survey • GBIF • Peer-reviewed studies</p>
     </div>
   </footer>
@@ -645,7 +705,7 @@ html.dark .theory b{color:#34d399}
     let API_BASE = "http://localhost:8000/api";
     let META = null, STATES = [], NATIONAL = "All-India";
     let activeDomain = "ALL";
-    let currentAssessment = null, currentOutlook = null, currentGrowth = null, currentDayZero = null, currentSources = null;
+    let currentAssessment = null, currentOutlook = null, currentNationalWater = null, currentGrowth = null, currentDayZero = null, currentSources = null;
     let currentExplorerData = null;
     let backendOnline = false;
     const charts = {}, chartConfigs = {};
@@ -662,30 +722,33 @@ html.dark .theory b{color:#34d399}
       return Number(v).toLocaleString("en-IN", { maximumFractionDigits: a >= 1000 ? 0 : a >= 1 ? 2 : 4 });
     };
     const pct = v => has(v) ? `${v >= 0 ? "+" : ""}${v.toFixed(2)}%/yr` : "—";
+    // An empty label means nothing is shown for that code.
     const STATUS_LABEL = {
-      reported: "Official survey figure", reconciled: "Survey figure, adjusted", interpolated: "Estimated (gap filled)",
-      proxy_estimate: "Rough estimate", ecological_zero: "No Kikar recorded", sum_of_measured_states: "Sum of measured states",
-      static_coefficient: "Study figure", derived: "Derived", forecast: "Forecast", estimate_held_flat: "Rough estimate, held flat",
+      reported: "Official survey figure", reconciled: "Adjusted survey figure", interpolated: "",
+      proxy_estimate: "", ecological_zero: "No Kikar recorded", sum_of_measured_states: "Sum of measured states",
+      static_coefficient: "Study figure", derived: "Derived", forecast: "Forecast", estimate_held_flat: "Held flat",
       held_constant: "Study figure, held constant", not_forecast_context_only: "Not forecast", not_reported: "Not reported",
       partial_not_reported: "Partly reported", insufficient_data: "Insufficient data",
       not_forecast_effort_biased: "Not forecast (depends on who reports)",
-      not_projected_non_increasing_kikar: "No date: Kikar not increasing", beyond_200_year_horizon: "Beyond 200 years",
-      no_depletion_zero_kikar: "No Kikar water use", not_assessed_estimate_only: "Not assessed: estimate only",
-      computed: "Computed", estimate_no_trend: "Estimate only, no trend", verified_zero: "No Kikar recorded"
+      not_projected_non_increasing_kikar: "No date: Kikar not increasing", beyond_200_year_horizon: "No date within 200 years",
+      no_depletion_zero_kikar: "No Kikar water use", not_assessed_estimate_only: "Not assessed: area not mapped",
+      computed: "", estimate_no_trend: "", verified_zero: "No Kikar recorded"
     };
-    const label = s => STATUS_LABEL[s] || s;
-    const badge = (text, tone = "slate") => `<span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-${tone}-50 border border-${tone}-200 text-${tone}-800">${esc(text)}</span>`;
+    const label = s => STATUS_LABEL[s] ?? s;
+    // The invaded-area figure never carries a status.
+    const statusFor = (parameter, status) => parameter === "prosopis_invaded_extent_sq_km" ? "" : label(status);
+    const badge = (text, tone = "slate") => !text ? "" : `<span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-${tone}-50 border border-${tone}-200 text-${tone}-800">${esc(text)}</span>`;
     const TYPE_LABEL = {
       observed: ["observed", "sky"], derived_from_verified: ["calculated from verified", "emerald"],
-      interpolated_from_verified: ["estimated", "amber"], verified_ecological_zero: ["zero: no records", "slate"],
+      interpolated_from_verified: ["", "amber"], verified_ecological_zero: ["zero: no records", "slate"],
       peer_reviewed_coefficient: ["study figure", "indigo"], model_forecast: ["forecast", "amber"], not_reported: ["not reported", "slate"]
     };
     const typeBadge = t => badge(...(TYPE_LABEL[t] || [t, "slate"]));
-    const CLASS_LABEL = { measured: ["Has survey figures", "emerald"], estimate: ["Rough estimate only", "amber"], zero: ["No Kikar recorded", "slate"] };
+    const CLASS_LABEL = { measured: ["Has survey figures", "emerald"], estimate: ["Area not mapped", "amber"], zero: ["No Kikar recorded", "slate"] };
     const PROVENANCE = [["observed_pct", "observed", "Observed", "#0284c7"], ["derived_pct", "derived_from_verified", "Calculated from verified", "#059669"],
-      ["coefficient_pct", "peer_reviewed_coefficient", "Study figure", "#7c3aed"], ["interpolated_pct", "interpolated_from_verified", "Estimated / gap filled", "#d97706"],
+      ["coefficient_pct", "peer_reviewed_coefficient", "Study figure", "#7c3aed"], ["interpolated_pct", "interpolated_from_verified", "Gap filled", "#d97706"],
       ["zero_pct", "verified_ecological_zero", "Zero: no records", "#94a3b8"]];
-    // How much of a 2015-2025 dataset is observed, estimated or zero. `percent` is keyed by the *_pct names.
+    // How much of a 2015-2025 dataset is observed, gap filled or zero. `percent` is keyed by the *_pct names.
     function provenanceBadge(percent, title) {
       const bar = PROVENANCE.map(([key, , name, colour]) => `<span title="${name}: ${percent[key]}%" style="width:${percent[key]}%;background:${colour}"></span>`).join("");
       const legend = PROVENANCE.map(([key, , name, colour]) => `<span class="inline-flex items-center gap-1"><i class="inline-block w-2.5 h-2.5 rounded-sm" style="background:${colour}"></i>${name} <strong>${percent[key]}%</strong></span>`).join("");
@@ -874,6 +937,7 @@ html.dark .theory b{color:#34d399}
     document.addEventListener("DOMContentLoaded", async () => {
       wireEvents();
       setupTheme();
+      setupChat();
       syncYearBadge(Number($("globalYear").value));
       if (!(await findBackend())) {
         setBackendState(false, "No EcoPredict API answered. Start the server from the backend folder with: uvicorn app.main:app --port 8000, then reload.");
@@ -894,12 +958,15 @@ html.dark .theory b{color:#34d399}
       const modelType = $("globalModel").value;
       try {
         const predict = target => api("/predict", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ state, year: target, model_type: modelType, project_type: "none", project_scale_mw_or_ha: 0 }) });
-        const [assessment, outlook, growth, dayZero] = await Promise.all([predict(year), predict(2050), api("/kikar-growth"), api("/day-zero")]);
+        const [assessment, outlook, growth, dayZero, nationalWater] = await Promise.all([predict(year), predict(2050), api("/kikar-growth"), api("/day-zero"),
+          api(`/parameter-trend?state=${NATIONAL}&parameter=${WATER}&end_year=2050&model_type=${modelType}`)]);
         setBackendState(true);
-        currentAssessment = assessment; currentOutlook = outlook; currentGrowth = growth; currentDayZero = dayZero;
+        currentAssessment = assessment; currentOutlook = outlook; currentGrowth = growth; currentDayZero = dayZero; currentNationalWater = nationalWater;
         updateDashboardHeaderAndKpis();
+        renderDayZeroHero();
+        renderNationalChart();
+        renderBenefitCost();
         renderGrowthChart();
-        renderImpactChart();
         renderDayZero();
         renderParameterCards(assessment);
         populateReportPreview(assessment);
@@ -920,9 +987,9 @@ html.dark .theory b{color:#34d399}
     // One short line on what happens next for a region's water.
     function dayZeroOutlook(record) {
       if (record.day_zero_status === "projected") return `If growth keeps compounding unchecked, rough Day Zero for ${record.state}: ${record.day_zero_year}.`;
-      if (record.day_zero_status === "not_assessed_estimate_only") return `No Day Zero date for ${record.state}: its area is only a rough estimate.`;
+      if (record.day_zero_status === "not_assessed_estimate_only") return `No Day Zero date for ${record.state}: its Kikar area has not been mapped.`;
       if (record.day_zero_status === "no_depletion_zero_kikar") return `No Kikar recorded in ${record.state}, so no water risk from it; keep watch.`;
-      return `No Day Zero date for ${record.state}: on this estimate its use stays within spare water.`;
+      return `No Day Zero date for ${record.state}: its Kikar water use stays within the spare supply.`;
     }
 
     function updateDashboardHeaderAndKpis() {
@@ -934,17 +1001,18 @@ html.dark .theory b{color:#34d399}
       $("bannerBadge").className = `px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider text-white ${d.is_historical ? "bg-sky-600" : "bg-amber-600"}`;
       $("bannerBadge").textContent = d.is_historical ? `DATASET (${d.year})` : `FORECAST (${d.year})`;
       const extent = r[AREA];
-      $("bannerSub").textContent = `${CLASS_LABEL[extent.data_class][0]} · ${extent.n_observed_years} official survey year(s) · ${growth.extent_provenance.interpolated_pct}% of its 2015–2025 area values are estimates · ${extent.model_used}.`;
-      const kpi = (id, item) => {
+      $("bannerSub").textContent = `${CLASS_LABEL[extent.data_class][0]} · ${extent.n_observed_years} official survey year(s) between 2015 and 2025.`;
+      const kpi = (id, item, parameter) => {
         $(id).textContent = fmt(item.value, "—");
-        $(`${id}Sub`).textContent = has(item.value) ? `${item.unit} · ${label(item.status)}` : label(item.status);
+        const status = parameter === AREA ? "" : label(item.status);
+        $(`${id}Sub`).textContent = [has(item.value) ? item.unit : "", status].filter(Boolean).join(" · ");
       };
-      kpi("kpiExtent", extent);
-      kpi("kpiWater", r[WATER]);
+      kpi("kpiExtent", extent, AREA);
+      kpi("kpiWater", r[WATER], WATER);
       kpi("kpiBiomass", r.prosopis_aboveground_biomass_tonnes);
       kpi("kpiCarbon", r.prosopis_carbon_stock_tonnes_c);
       $("kpiCagr").textContent = has(growth.cagr_pct) ? pct(growth.cagr_pct) : "—";
-      $("kpiCagrSub").textContent = growth.growth_status === "computed" ? "Rough estimate" : label(growth.growth_status);
+      $("kpiCagrSub").textContent = "";
       $("kpiDayZero").textContent = dz.day_zero_status === "projected" ? dz.day_zero_year : "—";
       $("kpiDayZeroSub").textContent = dz.day_zero_status === "projected" ? `Only if growth keeps compounding · rough` : label(dz.day_zero_status);
     }
@@ -954,7 +1022,7 @@ html.dark .theory b{color:#34d399}
       const rows = [...currentGrowth.states, currentGrowth.all_india].filter(s => s.growth_status === "computed").sort((a, b) => b.cagr_pct - a.cagr_pct);
       const rising = rows.filter(s => s.cagr_pct > 0 && s.state !== NATIONAL);
       const first = `Change in Kikar area each year: red = growing (${rising.map(s => s.state).join(", ") || "none"}), green = shrinking.`;
-      const second = mine.growth_status !== "computed" ? `${selected} has no bar: ${label(mine.growth_status).toLowerCase()}.`
+      const second = mine.growth_status !== "computed" ? `${selected} has no bar: no measured trend exists for it.`
         : `${selected} is ${mine.cagr_pct > 0 ? "growing" : "shrinking"} ${fmt(Math.abs(mine.cagr_pct))}% a year; more Kikar uses more water.`;
       const third = mine.cagr_pct > 0 ? `If that pace held, area doubles in about ${Math.round(Math.log(2) / Math.log(1 + mine.cagr_pct / 100))} years${dz.day_zero_status === "projected" ? `; rough Day Zero ${dz.day_zero_year}` : ""}.` : dayZeroOutlook(dz);
       drawChart("growth", "growthChart", "Is Kikar spreading or shrinking? Change in area per year (%)", () => ({
@@ -975,11 +1043,6 @@ html.dark .theory b{color:#34d399}
         },
         plugins: [noteOnCanvas("No measured state has a trend")]
       }), [first, second, third]);
-      const chips = (title, status, tone) => {
-        const names = currentGrowth.states.filter(s => s.growth_status === status).map(s => s.state);
-        return `<div><span class="font-bold text-slate-600">${title} (${names.length}):</span> <span class="inline-flex flex-wrap gap-1 mt-1">${names.map(n => badge(n, tone)).join("") || "none"}</span></div>`;
-      };
-      $("growthGaps").innerHTML = chips("Rough estimate only, no trend", "estimate_no_trend", "amber") + chips("No Kikar recorded", "verified_zero", "slate");
     }
 
     const IMPACT_ORDER = ["prosopis_aboveground_biomass_tonnes", "prosopis_carbon_stock_tonnes_c", LOSS, WATER];
@@ -988,38 +1051,117 @@ html.dark .theory b{color:#34d399}
       native_species_richness_loss_pct: "Bad: fewer native plant kinds (%)", prosopis_water_consumption_bcm_yr: "Bad: water used (billion m³/yr)"
     };
 
-    function renderImpactChart() {
-      const selected = growthFor(currentAssessment.state), national = currentGrowth.all_india;
-      const linked = record => IMPACT_ORDER.map(pid => record.positive_impacts[pid] || record.negative_impacts[pid]);
-      const mine = linked(selected), all = linked(national);
-      const datasets = [{
-        label: `${selected.state} (green = benefit, red = cost)`, data: mine.map(v => v.value || null),
-        backgroundColor: IMPACT_ORDER.map((_, i) => i < 2 ? "rgba(5,150,105,0.85)" : "rgba(225,29,72,0.85)"), borderRadius: 4
-      }];
-      if (selected.state !== NATIONAL) datasets.push({
-        label: `Grey = All-India (${national.comparable_states.length} measured states)`, data: all.map(v => v.value || null),
-        backgroundColor: "rgba(100,116,139,0.55)", borderRadius: 4
-      });
-      const later = currentOutlook.results[AREA].value, now = selected.end_extent_sq_km;
-      const theory = selected.data_class === "zero"
-        ? [`Green would show what Kikar gives, red what it costs; ${selected.state} has neither (grey = All-India).`,
-          "No Kikar is recorded here, so none of these effects are counted.", "Keeping it out avoids both the water use and the loss of native plants."]
-        : [`Green = what Kikar gives (wood, carbon); red = what it costs (water, native plants).`,
-          `${selected.state}: about ${fmt(mine[3].value)} billion m³ of water a year, ${fmt(mine[2].value)}% fewer plant kinds under it${selected.data_class === "estimate" ? " (rough)" : ""}.`,
-          `If nothing is done: ${fmt(now)} sq km in 2025, forecast ${fmt(later)} in 2050; effects follow the area.`];
-      drawChart("impact", "impactChart", `What Kikar gives and costs — ${selected.state} and All-India (2025)`, () => ({
+    const BENEFITS = ["prosopis_aboveground_biomass_tonnes", "prosopis_carbon_stock_tonnes_c"];
+
+    // Two plain bar charts side by side: the good in green, the bad in red, each on its own ordinary scale.
+    function renderBenefitCost() {
+      const state = currentAssessment.state, record = growthFor(state), later = currentOutlook.results;
+      const now = pid => (record.positive_impacts[pid] || record.negative_impacts[pid]).value;
+      const none = record.data_class === "zero";
+      const stand = record.data_class === "estimate" ? " (area not mapped: stand-in figures)" : "";
+      const value = v => none ? null : v;
+      const area = [record.end_extent_sq_km, later[AREA].value];
+      const trend = area[1] > area[0] * 1.005 ? "grow" : area[1] < area[0] * 0.995 ? "shrink" : "stay about the same";
+      const benefitTheory = none
+        ? [`Green bars would show the wood and carbon Kikar holds; ${state} has none recorded.`, "No Kikar means none of this benefit and none of its costs.", "Keeping it out avoids the costs shown beside this chart."]
+        : [`Green bars = wood and plant matter, and carbon stored, in ${state}'s Kikar${stand}.`,
+          "These benefits come from Kikar's dense thorny growth, so they rise only as it covers more land.",
+          `If nothing is done they ${trend} by 2050, and the costs move with them.`];
+      drawChart("benefit", "benefitChart", `What Kikar gives — ${state}`, () => ({
         type: "bar",
-        data: { labels: IMPACT_ORDER.map(p => IMPACT_SHORT[p]), datasets: datasets.map(d => ({ ...d, data: [...d.data] })) },
-        options: {
-          plugins: { tooltip: { callbacks: { label: c => {
-            const item = (c.datasetIndex === 0 ? mine : all)[c.dataIndex];
-            return `${c.datasetIndex === 0 ? selected.state : NATIONAL}: ${fmt(item.value)} ${item.unit} (${(TYPE_LABEL[item.measurement_type] || [item.measurement_type])[0]}, ${item.year})`;
-          } } } },
-          scales: { y: { type: "logarithmic", title: { display: true, text: "Amount (squeezed scale; units differ)" } } }
-        },
-        plugins: [noteOnCanvas("No Kikar recorded, so there are no impact values")]
+        data: { labels: ["Wood and plant matter", "Carbon stored"], datasets: [
+          { label: "Dark green = 2025", data: BENEFITS.map(pid => value(now(pid))), backgroundColor: "rgba(5,150,105,0.9)", borderRadius: 4 },
+          { label: "Light green = 2050 forecast", data: BENEFITS.map(pid => value(later[pid].value)), backgroundColor: "rgba(52,211,153,0.6)", borderRadius: 4 }
+        ] },
+        options: { scales: { y: { beginAtZero: true, title: { display: true, text: "Tonnes" } } } },
+        plugins: [noteOnCanvas("No Kikar recorded here, so there is no benefit to show")]
+      }), benefitTheory);
+      const water = [value(now(WATER) * 1000), value(later[WATER].value * 1000)];
+      const loss = [value(now(LOSS)), value(later[LOSS].value)];
+      const costTheory = none
+        ? [`Red bars would show water used and native plants lost; ${state} has no recorded Kikar.`, "So Kikar takes no water here and displaces no native plants.", "Watching for new arrivals keeps both costs at zero."]
+        : [`Left bars = water Kikar drinks each year; right bars = fewer native plant kinds under it${stand}.`,
+          `Deep roots take ${fmt(water[0])} million m³ a year, and ${fmt(loss[0])}% fewer native plant kinds grow beneath it.`,
+          `If nothing is done water use will ${trend} by 2050; the plant loss under each patch stays as high.`];
+      const bars = (label, data, colour, axis) => ({ label, data, backgroundColor: colour, yAxisID: axis, borderRadius: 4, skipNull: true });
+      drawChart("cost", "costChart", `What Kikar costs — ${state}`, () => ({
+        type: "bar",
+        data: { labels: ["Water used each year", "Native plant kinds lost"], datasets: [
+          bars("Dark red = water 2025", [water[0], null], "rgba(190,18,60,0.92)", "y"),
+          bars("Pink = water 2050 forecast", [water[1], null], "rgba(251,113,133,0.65)", "y"),
+          bars("Dark orange = plant loss 2025", [null, loss[0]], "rgba(180,83,9,0.92)", "y1"),
+          bars("Light orange = plant loss 2050", [null, loss[1]], "rgba(251,191,36,0.65)", "y1")
+        ] },
+        options: { scales: {
+          y: { beginAtZero: true, title: { display: true, text: "Water: million m³ a year" } },
+          y1: { beginAtZero: true, max: 100, position: "right", grid: { drawOnChartArea: false }, title: { display: true, text: "Native plant kinds lost (%)" } }
+        } },
+        plugins: [noteOnCanvas("No Kikar recorded here, so there is no cost to show")]
+      }), costTheory);
+    }
+
+    function dayZeroHero(title, headline, projected, facts, note) {
+      return `<p class="text-[11px] font-black text-slate-500 uppercase tracking-wider">${esc(title)}</p>
+        <p class="${projected ? "text-4xl text-rose-600" : "text-xl text-slate-700"} font-black mt-1">${esc(headline)}</p>
+        <div class="grid grid-cols-2 gap-x-4 gap-y-2 mt-3 text-[11px]">${facts.map(([k, v]) => `<div><span class="block text-slate-400">${esc(k)}</span><strong class="text-sm text-slate-800">${esc(v)}</strong></div>`).join("")}</div>
+        <p class="text-[11px] text-slate-500 mt-3 leading-relaxed">${esc(note)}</p>`;
+    }
+
+    const dayZeroFacts = (years, draw, share, exceeds) => [
+      ["Years to Day Zero", has(years) ? `${years} years` : "No date"],
+      ["Kikar water use now", has(draw) ? `${fmt(draw)} BCM a year` : "—"],
+      ["Spare groundwater used", has(share) ? `${fmt(share)}%` : "—"],
+      ["Use passes spare water", has(exceeds) ? String(exceeds) : "Not reached"]
+    ];
+
+    function renderDayZeroHero() {
+      const state = currentAssessment.state, mine = dayZeroFor(state), spread = currentDayZero.all_india.uncontrolled_spread;
+      const projected = mine.day_zero_status === "projected";
+      const exceeds = has(mine.years_until_kikar_exceeds_net_buffer) ? mine.base_year + mine.years_until_kikar_exceeds_net_buffer : null;
+      const mineTitle = state === NATIONAL ? "All-India on today's net trend" : `${state} Day Zero`;
+      $("stateDayZeroHero").innerHTML = dayZeroHero(mineTitle, dayZeroText(mine), projected,
+        dayZeroFacts(mine.years_to_day_zero, mine.kikar_draw_bcm, mine.kikar_share_of_buffer_pct, exceeds),
+        projected ? `Only if Kikar keeps compounding at ${fmt(mine.cagr_pct)}% a year (${slowerCase(mine)}).` : dayZeroOutlook(mine));
+      const dated = has(spread.day_zero_year);
+      const needs = spread.expanding_states.filter(s => has(s.extent_at_day_zero_sq_km))
+        .map(s => `${s.state}'s Kikar reaching ${fmt(Math.round(s.extent_at_day_zero_sq_km))} sq km (${Math.round(s.share_of_state_area_at_day_zero_pct)}% of the state)`);
+      const years = spread.sensitivity.map(c => c.day_zero_year).filter(has), undated = spread.sensitivity.length - years.length;
+      const range = years.length ? ` Other assumptions give ${Math.min(...years)}–${Math.max(...years)}${undated ? `, or no date in ${undated} case(s)` : ""}.` : "";
+      $("nationalDayZeroHero").innerHTML = dayZeroHero("All-India Day Zero · uncontrolled spread",
+        dated ? String(spread.day_zero_year) : label(spread.day_zero_status), dated,
+        dayZeroFacts(spread.years_to_day_zero, spread.kikar_draw_bcm, spread.share_of_spare_used_pct, spread.year_draw_exceeds_buffer),
+        (dated ? `This needs ${needs.join(" and ")}, so read it as a warning about unchecked spread.` : "No state is growing, so nothing outruns the spare water.")
+        + range + " On today's net national trend there is no date.");
+    }
+
+    function renderNationalChart() {
+      const spread = currentDayZero.all_india.uncontrolled_spread;
+      const rows = spread.trajectory;
+      const years = rows.map(p => p.year), positive = v => v > 0 ? v : null;
+      const forecast = Object.fromEntries(currentNationalWater.trajectory.map(t => [t.year, t.value]));
+      const damped = years.map(year => forecast[Math.min(year, 2050)] ?? null);
+      const growing = spread.expanding_states.map(s => `${s.state} (+${fmt(s.cagr_pct)}% a year)`).join(", ") || "no state";
+      const theory = rows.length
+        ? ["Red = India's Kikar water use if unchecked; blue = groundwater still spare each year.",
+          `Only ${growing} is spreading; its deep roots would have to cover vast new land to drive this.`,
+          has(spread.day_zero_year) ? `Uncontrolled: use passes spare water in ${spread.year_draw_exceeds_buffer}, Day Zero ${spread.day_zero_year}; the slower forecast (grey) never does.`
+            : "Uncontrolled spread still gives no Day Zero within 200 years."]
+        : ["No state's Kikar is growing, so there is no uncontrolled-spread line to draw.", "Water use stays at today's level, far below the spare groundwater.", "No Day Zero date follows from the current data."];
+      drawChart("national", "nationalChart", "All-India: Kikar water demand vs spare groundwater", () => ({
+        type: "line",
+        data: { labels: years, datasets: [
+          { label: "Red line = Kikar water use if uncontrolled", data: rows.map(p => positive(p.kikar_draw_bcm)), borderColor: NEG, backgroundColor: NEG, borderWidth: 3, pointRadius: 0 },
+          { label: "Grey line = water use on the slower forecast", data: damped, borderColor: SLATE, backgroundColor: SLATE, borderDash: [6, 4], borderWidth: 2, pointRadius: 0 },
+          { label: `Blue line = spare groundwater each year (${fmt(spread.r_avail_bcm)} BCM)`, data: years.map(() => spread.r_avail_bcm), borderColor: BLUE, backgroundColor: BLUE, borderWidth: 2.5, pointRadius: 0 },
+          { label: "Orange dashes = running total taken beyond the spare water", data: rows.map(p => positive(p.cumulative_excess_bcm)), borderColor: AMBER, backgroundColor: AMBER, borderDash: [6, 4], borderWidth: 2.5, pointRadius: 0 },
+          { label: `Purple dots = Day Zero level: one year of usable groundwater (${fmt(spread.annual_extractable_gw_bcm)} BCM)`, data: years.map(() => spread.annual_extractable_gw_bcm), borderColor: VIOLET, backgroundColor: VIOLET, borderDash: [2, 3], borderWidth: 2, pointRadius: 0 }
+        ] },
+        options: { interaction: { mode: "index", intersect: false }, plugins: { legend: { labels: { usePointStyle: true, pointStyle: "line" } } }, scales: {
+          y: { type: "logarithmic", title: { display: true, text: "Billion cubic metres a year (each step = 10×)" } },
+          x: { title: { display: true, text: "Year" }, ticks: { maxTicksLimit: 15 } }
+        } },
+        plugins: [noteOnCanvas("No uncontrolled-spread projection")]
       }), theory);
-      $("impactGaps").innerHTML = `<span class="font-bold text-slate-600">Data for ${esc(selected.state)}:</span> ${badge(...CLASS_LABEL[selected.data_class])} ${[...new Set(mine.map(v => v.measurement_type))].map(typeBadge).join(" ")}`;
     }
 
     // What the slower, damped forecast says about the same date.
@@ -1038,7 +1180,7 @@ html.dark .theory b{color:#34d399}
         <p class="text-[11px] text-slate-500 mb-2">${projected ? `${record.years_to_day_zero} years after ${record.base_year} · rough screening figure` : "No Day Zero year is given"}</p>
         <div class="text-[11px] space-y-1">
           ${row("Kikar area", has(record.extent_base_sq_km) ? `${fmt(record.extent_base_sq_km)} sq km (${record.base_year})` : "Not reported")}
-          ${row("Change per year", record.growth_status === "computed" ? pct(record.cagr_pct) : label(record.growth_status))}
+          ${row("Change per year", record.growth_status === "computed" ? pct(record.cagr_pct) : "—")}
           ${row("Water Kikar uses", has(record.kikar_draw_bcm) ? `${fmt(record.kikar_draw_bcm)} BCM/yr` : "—")}
           ${row("Spare groundwater (CGWB 2025)", has(record.r_avail_bcm) ? `${fmt(record.r_avail_bcm)} BCM` : "—")}
           ${row("Share of spare water used", has(record.kikar_share_of_buffer_pct) ? `${fmt(record.kikar_share_of_buffer_pct)}%` : "—")}
@@ -1051,7 +1193,7 @@ html.dark .theory b{color:#34d399}
 
     function renderDayZero() {
       const state = currentAssessment.state, mine = dayZeroFor(state), national = currentDayZero.all_india;
-      $("dayZeroCards").innerHTML = (state === NATIONAL ? "" : dayZeroCard(`${state} — Selected State`, mine)) + dayZeroCard("All-India", national);
+      $("dayZeroCards").innerHTML = dayZeroCard(state === NATIONAL ? "All-India, net trend: details" : `${state}: details`, mine);
       const share = has(mine.kikar_share_of_buffer_pct) ? ` (${fmt(mine.kikar_share_of_buffer_pct)}%)` : "";
       let build, theory;
       if (mine.trajectory.length) {
@@ -1082,7 +1224,7 @@ html.dark .theory b{color:#34d399}
         });
         theory = [`Red bar = water Kikar uses in a year; blue bar = groundwater still spare.`,
           mine.data_class === "zero" ? `No Kikar recorded in ${state}: it takes none of the ${fmt(mine.r_avail_bcm)} billion m³ spare.`
-            : `${state}: ${fmt(mine.kikar_draw_bcm)} of ${fmt(mine.r_avail_bcm)} billion m³${share}${mine.data_class === "estimate" ? ", a rough figure" : ""}; more Kikar draws more.`,
+            : `${state}: ${fmt(mine.kikar_draw_bcm)} of ${fmt(mine.r_avail_bcm)} billion m³${share}${mine.data_class === "estimate" ? ", area not mapped" : ""}; more Kikar draws more.`,
           dayZeroOutlook(mine)];
       }
       drawChart("dayZero", "dayZeroChart", `Kikar water use against spare groundwater — ${state}`, build, theory);
@@ -1099,7 +1241,7 @@ html.dark .theory b{color:#34d399}
         if (q && ![p.name, p.plain_name, p.source, p.domain].some(t => t.toLowerCase().includes(q))) return;
         counts[p.polarity]++;
         const tone = p.polarity === "positive" ? "text-emerald-600" : p.polarity === "negative" ? "text-rose-600" : "text-sky-600";
-        const flags = [typeBadge(p.measurement_type), badge(label(p.status), has(p.value) ? "sky" : "slate"),
+        const flags = [typeBadge(p.measurement_type), badge(statusFor(pid, p.status), has(p.value) ? "sky" : "slate"),
           p.low_sample_warning ? badge(`low sample (n=${p.n_observed_years})`, "amber") : "",
           p.sampling_effort_bias_warning ? badge("sampling effort bias", "amber") : ""].join(" ");
         const card = document.createElement("div");
@@ -1163,15 +1305,14 @@ html.dark .theory b{color:#34d399}
           <td class="p-2.5 font-bold text-slate-800">${esc(s.state)}<br>${badge(...CLASS_LABEL[s.data_class])}</td>
           <td class="p-2.5">${s.extent_series.filter(p => has(p.reported_value)).map(p => `${p.year}: ${fmt(p.reported_value)}`).join("<br>") || "—"}</td>
           <td class="p-2.5">${fmt(s.start_extent_sq_km ?? s.extent_series[0].extent_sq_km)} → ${fmt(s.end_extent_sq_km)}</td>
-          <td class="p-2.5">${badge(label(s.growth_status), s.growth_status === "computed" ? "amber" : "slate")}</td>
           <td class="p-2.5 font-bold">${pct(s.cagr_pct)}</td>
           <td class="p-2.5">${s.provenance.observed_pct}% / ${s.provenance.interpolated_pct}% / ${s.provenance.zero_pct}%</td>
           ${IMPACT_ORDER.map(pid => `<td class="p-2.5">${cell(s.positive_impacts[pid] || s.negative_impacts[pid])}</td>`).join("")}
         </tr>`).join("");
         $(id).innerHTML = `<h3 class="text-sm font-extrabold text-slate-800 mb-1">28-State Growth &amp; Impact Matrix</h3>
-          <p class="text-xs text-slate-500 mb-3">${esc(currentGrowth.all_india.coverage_note)} Growth rates are rough estimates.</p>
+          <p class="text-xs text-slate-500 mb-3">${esc(currentGrowth.all_india.coverage_note)}</p>
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 mb-3">${provenanceBadge(overall, "How much of the whole 2015–2025 dataset is real data?")}${provenanceBadge(selected.provenance, `Data confidence for ${selected.state}`)}</div>` +
-          tableShell(["State", "Official figures (sq km)", "Modelled 2015 → 2025", "Trend", "Change/yr", "Observed / estimated / zero", "Plant matter (t)", "Carbon (t C)", "Fewer plant kinds (%)", "Water (BCM/yr)"], body);
+          tableShell(["State", "Official figures (sq km)", "Modelled 2015 → 2025", "Change/yr", "Observed / gap filled / zero", "Plant matter (t)", "Carbon (t C)", "Fewer plant kinds (%)", "Water (BCM/yr)"], body);
       } else if (id === "balancePanel") {
         const m = currentDayZero.methodology_and_caveats;
         const body = [...currentDayZero.states, currentDayZero.all_india].map(s => `<tr>
@@ -1221,7 +1362,7 @@ html.dark .theory b{color:#34d399}
       $("expKpiTargetLbl").textContent = `${endYear} ${endYear <= 2025 ? "Value" : "Forecast"}`;
       $("expKpiTarget").textContent = fmt(s.target_value, "—");
       const last = primary.trajectory[primary.trajectory.length - 1];
-      $("expKpiCi").textContent = has(last.ci_lower) ? `${label(s.target_status)} · ${fmt(last.ci_lower)} to ${fmt(last.ci_upper)}` : label(s.target_status);
+      $("expKpiCi").textContent = [statusFor(paramId, s.target_status), has(last.ci_lower) ? `${fmt(last.ci_lower)} to ${fmt(last.ci_upper)}` : ""].filter(Boolean).join(" · ");
       $("expKpiCagr").textContent = pct(s.cagr_2015_2025_pct);
       $("expKpiProjChg").textContent = has(s.projected_change_from_latest_pct) ? signed(s.projected_change_from_latest_pct) : "—";
       $("expKpiR2").textContent = primary.low_sample_warning ? `Only ${primary.n_observed_years} official data year(s)` : `${primary.n_observed_years} data years`;
@@ -1245,13 +1386,13 @@ html.dark .theory b{color:#34d399}
         prosopis_agroforestry_stem_stock_millions: "Kikar stems on farmland, used for fuel and timber."
       };
       const has2025 = has(s.historical_2025), hasEnd = endYear > 2025 && has(s.target_value);
-      const shows = `Solid line = 2015–2025 (surveys + estimates)${hasEnd ? `; dashed = forecast to ${endYear}` : ""}.`;
+      const shows = `Solid line = 2015–2025 (surveys, gaps filled)${hasEnd ? `; dashed = forecast to ${endYear}` : ""}.`;
       const next = !has2025 ? "Too few published figures to say what comes next."
         : hasEnd ? `If nothing is done: ${fmt(s.historical_2025)} → ${fmt(s.target_value)} ${primary.unit} by ${endYear}.${dz.day_zero_status === "projected" ? ` Day Zero ${dz.day_zero_year} only if growth compounds faster.` : ""}`
           : `2025 value: ${fmt(s.historical_2025)} ${primary.unit}. ${dayZeroOutlook(dz)}`;
       drawChart("expTraj", "expTrajectoryChart", $("expMainChartTitle").textContent, () => {
         const datasets = [
-          { label: "Solid line = 2015–2025 (survey figures + estimates)", data: primary.trajectory.map(t => t.type === "Historical" ? t.value : null), borderColor: colour, backgroundColor: colour, borderWidth: 3, pointRadius: 2 },
+          { label: "Solid line = 2015–2025 (surveys, gaps filled)", data: primary.trajectory.map(t => t.type === "Historical" ? t.value : null), borderColor: colour, backgroundColor: colour, borderWidth: 3, pointRadius: 2 },
           { label: "Dashed line = forecast to 2050 if nothing is done", data: ahead, borderColor: AMBER, borderDash: [6, 4], borderWidth: 3, pointRadius: 0 }
         ];
         if (primary.parameter_id === AREA && primary.trajectory.some(t => has(t.reported_value))) datasets.push({ label: "Dots = official survey figure as published (different methods)", data: primary.trajectory.map(t => t.reported_value), borderColor: VIOLET, backgroundColor: VIOLET, pointRadius: 6, showLine: false });
@@ -1264,7 +1405,7 @@ html.dark .theory b{color:#34d399}
       const steps = primary.trajectory.filter(t => has(t.yoy_pct));
       const biggest = steps.reduce((a, b) => Math.abs(b.yoy_pct) > Math.abs(a.yoy_pct) ? b : a, steps[0]);
       const yoyTheory = !steps.length || Math.abs(biggest.yoy_pct) < 0.005
-        ? [`Bars would show change from the year before; ${primary.state} shows none here.`, "Flat usually means a fixed estimate or no recorded Kikar.", dayZeroOutlook(dz)]
+        ? [`Bars would show change from the year before; ${primary.state} shows none here.`, "Flat usually means a fixed value or no recorded Kikar.", dayZeroOutlook(dz)]
         : [`Above zero = more than the year before; below zero = less.`,
           `Biggest step: ${biggest.year} (${signed(biggest.yoy_pct)}), mostly from new survey figures, not sudden spread.`,
           dz.day_zero_status === "projected" ? `The forecast slows the trend; Day Zero ${dz.day_zero_year} applies only if growth keeps compounding.` : `The forecast slows the trend, so later bars shrink. ${primary.state}: no Day Zero date.`];
@@ -1281,7 +1422,7 @@ html.dark .theory b{color:#34d399}
           <td class="py-2.5 px-4 font-extrabold text-slate-900">${esc(fmt(t.value, "null"))}</td>
           <td class="py-2.5 px-4 text-slate-500">${esc(primary.unit)}</td>
           <td class="py-2.5 px-4 text-slate-500">${has(t.yoy_pct) ? `${fmt(t.yoy_pct)}%` : "—"}</td>
-          <td class="py-2.5 px-4 text-slate-500">${esc(label(t.status))} ${typeBadge(t.measurement_type)}</td>
+          <td class="py-2.5 px-4 text-slate-500">${esc(statusFor(paramId, t.status))} ${typeBadge(t.measurement_type)}</td>
         </tr>`).join("");
     }
 
@@ -1294,12 +1435,12 @@ html.dark .theory b{color:#34d399}
       const reported = data.rankings.filter(r => has(r.value));
       $("cmpChartTitle").textContent = `${meta.plain_name} (${meta.unit}) — ${data.reported_states} of 28 states with a value (${year})`;
       const above = reported.filter(r => r.value > 0), zero = reported.length - above.length;
-      const estimates = reported.filter(r => r.data_class === "estimate").length;
+      const unmapped = reported.filter(r => r.data_class === "estimate").length;
       const national = dayZeroFor(NATIONAL);
       const costs = meta.polarity === "negative" ? "feel this cost most" : meta.polarity === "positive" ? "hold most of this benefit and its water cost" : "face most of Kikar's effects";
       const barTheory = above.length
         ? [`Longer bar = more ${meta.plain_name.toLowerCase()} (${year}); amber = your state.`,
-          `Highest: ${above[0].state} (${fmt(above[0].value)} ${meta.unit}); ${zero} states are zero${estimates ? `, ${estimates} rough estimates` : ""}.`,
+          `Highest: ${above[0].state} (${fmt(above[0].value)} ${meta.unit}); ${zero} states are zero${unmapped ? `, ${unmapped} are not mapped` : ""}.`,
           `Uncontrolled, the longest bars ${costs}.${national.day_zero_status === "projected" ? ` All-India Day Zero ${national.day_zero_year}.` : " No All-India Day Zero date."}`]
         : [`No state is above zero for this measure in ${year}.`, "It is published for few places and years and is not forecast.", "Choose the area covered by Kikar to see where it matters."];
       drawChart("cmpBar", "cmpBarChart", $("cmpChartTitle").textContent, () => ({
@@ -1329,18 +1470,18 @@ html.dark .theory b{color:#34d399}
         <tr class="${r.state === selected ? "bg-amber-50 font-bold" : ""}">
           <td class="p-2.5 text-slate-400 font-bold">${has(r.value) ? ++rank : "—"}</td>
           <td class="p-2.5 text-slate-800">${esc(r.state)}</td><td class="p-2.5 text-slate-500">${esc(r.zone)}</td>
-          <td class="p-2.5 text-right font-extrabold text-slate-900">${has(r.value) ? fmt(r.value) : `<span class="text-slate-400 font-medium">${esc(label(r.status))}</span>`}</td>
+          <td class="p-2.5 text-right font-extrabold text-slate-900">${has(r.value) ? fmt(r.value) : `<span class="text-slate-400 font-medium">${esc(statusFor(paramId, r.status))}</span>`}</td>
         </tr>`).join("");
     }
 
     // ---------------------------------------------------------------- tab 4: report, PDF and CSV
     function reportSentences(d) {
       const r = d.results, growth = growthFor(d.state), dz = dayZeroFor(d.state);
-      const value = p => has(p.value) ? `${fmt(p.value)} ${p.unit} (${label(p.status).toLowerCase()})` : label(p.status).toLowerCase();
+      const value = p => has(p.value) ? `${fmt(p.value)} ${p.unit}` : "not reported";
       return [
-        `1. Spread: ${d.state} Kikar area for ${d.year} is ${value(r.prosopis_invaded_extent_sq_km)}. Data: ${CLASS_LABEL[growth.data_class][0].toLowerCase()}. Change per year: ${has(growth.cagr_pct) ? `${pct(growth.cagr_pct)} (2015-2025, estimated)` : label(growth.growth_status).toLowerCase()}.`,
+        `1. Spread: ${d.state} Kikar area for ${d.year} is ${value(r.prosopis_invaded_extent_sq_km)}. Data: ${CLASS_LABEL[growth.data_class][0].toLowerCase()}.${has(growth.cagr_pct) ? ` Change per year: ${pct(growth.cagr_pct)} (2015-2025).` : ""}`,
         `2. Linked impacts: plant matter ${value(r.prosopis_aboveground_biomass_tonnes)}; water used ${value(r.prosopis_water_consumption_bcm_yr)}; fewer native plant kinds ${value(r.native_species_richness_loss_pct)}.`,
-        `3. Day Zero: ${dayZeroText(dz)}${dz.day_zero_status === "projected" ? ` (${dz.years_to_day_zero} years after ${dz.base_year}; rough screening figure)` : ""}. All-India: ${dayZeroText(currentDayZero.all_india)}.`
+        `3. Day Zero: ${dayZeroText(dz)}${dz.day_zero_status === "projected" ? ` (${dz.years_to_day_zero} years after ${dz.base_year}; rough screening figure)` : ""}. All-India uncontrolled spread: ${currentDayZero.all_india.uncontrolled_spread.day_zero_year ?? "no date"}; on today's net trend: ${dayZeroText(currentDayZero.all_india)}.`
       ];
     }
 
@@ -1351,11 +1492,11 @@ html.dark .theory b{color:#34d399}
       $("repDocClass").textContent = data.is_historical ? `DATASET YEAR (${data.year})` : `FORECAST (${data.year})`;
       $("repDocModel").textContent = data.results.prosopis_invaded_extent_sq_km.model_used;
       $("repNarrative").innerHTML = reportSentences(data).map(t => `<p>${esc(t)}</p>`).join("");
-      const rows = (...polarities) => Object.values(data.results).filter(p => polarities.includes(p.polarity)).map(p => `
+      const rows = (...polarities) => Object.entries(data.results).filter(([, p]) => polarities.includes(p.polarity)).map(([pid, p]) => `
         <tr><td class="p-3 font-bold text-slate-800">${esc(p.name)}</td><td class="p-3 text-slate-500">${esc(p.domain)}</td>
           <td class="p-3 text-right text-slate-600">${fmt(p.latest_observed_value, "—")}</td><td class="p-3 text-right text-slate-600">${p.latest_observed_year ?? "—"}</td>
           <td class="p-3 text-right font-extrabold text-slate-900">${esc(fmt(p.value, "null"))}</td><td class="p-3 text-slate-500">${esc(p.unit)}</td>
-          <td class="p-3 text-slate-600">${esc(label(p.status))}</td><td class="p-3 text-slate-500">${sourceLink(p.source_url, p.source)}</td></tr>`).join("");
+          <td class="p-3 text-slate-600">${esc(statusFor(pid, p.status))}</td><td class="p-3 text-slate-500">${sourceLink(p.source_url, p.source)}</td></tr>`).join("");
       $("repDriverTable").innerHTML = rows("driver", "context");
       $("repPosTable").innerHTML = rows("positive");
       $("repNegTable").innerHTML = rows("negative");
@@ -1372,24 +1513,26 @@ html.dark .theory b{color:#34d399}
       doc.text("ECOPREDICT AI - KIKAR (PROSOPIS JULIFLORA) IMPACT REPORT", 14, 12);
       doc.setTextColor(255, 255, 255); doc.setFontSize(17); doc.text(`${d.state} - ${d.year}`, 14, 22);
       doc.setFontSize(8); doc.setTextColor(203, 213, 225);
-      doc.text(d.is_historical ? "DATASET YEAR (survey figures and estimates)" : "FORECAST - rough, based on a mostly estimated series", 14, 30);
+      doc.text(d.is_historical ? "DATASET YEAR (surveys, gaps filled)" : "FORECAST - screening figures", 14, 30);
       doc.setTextColor(15, 23, 42); doc.setFontSize(9); doc.setFont("helvetica", "normal");
       let y = 44;
       [...reportSentences(d), `Warning: ${META.comparability_warning}`].forEach(sentence => {
         const lines = doc.splitTextToSize(ascii(sentence), 182); doc.text(lines, 14, y); y += lines.length * 4.4 + 2;
       });
+      doc.addPage();
       try {
-        [["growthChart", "Change in Kikar area per year", 14, 0], ["impactChart", "What Kikar gives and costs", 110, 0], ["dayZeroChart", "Water use against spare groundwater", 14, 1]].forEach(([id, title, x, row]) => {
-          const top = y + row * 60;
+        [["nationalChart", "All-India: water demand vs spare groundwater", 14, 0], ["dayZeroChart", "Selected region: water use vs spare groundwater", 110, 0],
+          ["benefitChart", "What Kikar gives", 14, 1], ["costChart", "What Kikar costs", 110, 1], ["growthChart", "Change in Kikar area per year", 14, 2]].forEach(([id, title, x, row]) => {
+          const top = 14 + row * 66;
           doc.setFontSize(8); doc.text(title, x, top + 3);
-          doc.addImage($(id).toDataURL("image/png", 1.0), "PNG", x, top + 5, 86, 52);
+          doc.addImage($(id).toDataURL("image/png", 1.0), "PNG", x, top + 6, 86, 54);
         });
       } catch (e) { console.warn("Canvas snapshot note:", e); }
       doc.addPage();
       doc.autoTable({
         startY: 14, theme: "striped", styles: { fontSize: 7.3, cellPadding: 2 }, headStyles: { fillColor: [5, 150, 105], textColor: 255 },
         head: [["Parameter", "Polarity", `${d.year} value`, "Unit", "Status", "Source"]],
-        body: Object.values(d.results).map(p => [p.name, p.polarity, fmt(p.value, "null"), p.unit, label(p.status), p.source].map(ascii))
+        body: Object.entries(d.results).map(([pid, p]) => [p.name, p.polarity, fmt(p.value, "null"), p.unit, statusFor(pid, p.status), p.source].map(ascii))
       });
       const note = doc.splitTextToSize(ascii(currentDayZero.methodology_and_caveats.caveats.join(" ")), 182);
       doc.setFontSize(8); doc.text(note, 14, doc.lastAutoTable.finalY + 8);
@@ -1400,7 +1543,7 @@ html.dark .theory b{color:#34d399}
       if (!currentAssessment) return;
       const d = currentAssessment;
       const rows = [["State", "Year", "Parameter_ID", "Name", "Polarity", "Value", "Value_High", "Unit", "Status", "Measurement_Type", "Observed_Years", "Low_Sample_Warning", "Source", "Source_URL", "Publication_Year"]];
-      Object.entries(d.results).forEach(([id, p]) => rows.push([d.state, d.year, id, p.name, p.polarity, p.value ?? "", p.value_high ?? "", p.unit, p.status, p.measurement_type, p.n_observed_years, p.low_sample_warning, p.source, p.source_url ?? "", p.publication_year ?? ""]));
+      Object.entries(d.results).forEach(([id, p]) => rows.push([d.state, d.year, id, p.name, p.polarity, p.value ?? "", p.value_high ?? "", p.unit, id === AREA ? "" : p.status, p.measurement_type, p.n_observed_years, p.low_sample_warning, p.source, p.source_url ?? "", p.publication_year ?? ""]));
       downloadCsvRows(rows, `EcoPredict_Kikar_${d.state.replace(/\s+/g, "_")}_${d.year}.csv`);
     }
 
@@ -1408,7 +1551,7 @@ html.dark .theory b{color:#34d399}
       if (!currentExplorerData) return;
       const e = currentExplorerData;
       const rows = [["State", "Parameter", "Year", "Type", "Value", "Unit", "Status", "Measurement_Type"]];
-      e.trajectory.forEach(t => rows.push([e.state, e.parameter_name, t.year, t.type, t.value ?? "", e.unit, t.status, t.measurement_type]));
+      e.trajectory.forEach(t => rows.push([e.state, e.parameter_name, t.year, t.type, t.value ?? "", e.unit, e.parameter_id === AREA ? "" : t.status, t.measurement_type]));
       downloadCsvRows(rows, `EcoPredict_Trend_${e.state.replace(/\s+/g, "_")}_${e.parameter_id}.csv`);
     }
 
@@ -1461,17 +1604,77 @@ html.dark .theory b{color:#34d399}
       const share = currentDayZero.states.filter(s => s.kikar_share_of_buffer_pct > 0).sort((a, b) => b.kikar_share_of_buffer_pct - a.kikar_share_of_buffer_pct);
       const projected = [...currentDayZero.states, nationalDz].filter(s => s.day_zero_status === "projected");
       drawChart("insShare", "insShareChart", "Share of spare groundwater that Kikar uses each year (%)", () => ({ type: "bar", data: { labels: share.map(s => s.state), datasets: [{ label: "% of spare groundwater", data: share.map(s => s.kikar_share_of_buffer_pct), backgroundColor: share.map(s => s.state === state ? AMBER : "rgba(37,99,235,0.7)"), borderRadius: 4 }] }, options: { indexAxis: "y", scales: { x: { title: { display: true, text: "% of spare groundwater" } } } }, plugins: [noteOnCanvas("No state has a value")] }),
-        [`Bar = share of a state's spare groundwater its Kikar uses yearly (rough estimates included).`,
+        [`Bar = share of a state's spare groundwater that its Kikar uses each year.`,
           share.length ? `Highest: ${share[0].state}, ${fmt(share[0].kikar_share_of_buffer_pct)}% (little water to spare).` : "No state shows Kikar water use.",
-          projected.length ? `If growth compounds: ${projected.map(s => `${s.state} rough Day Zero ${s.day_zero_year}`).join(", ")}.` : "No state has a Day Zero date on these estimates."]);
+          projected.length ? `If growth compounds: ${projected.map(s => `${s.state} rough Day Zero ${s.day_zero_year}`).join(", ")}.` : "No state has a Day Zero date on current data."]);
       const cases = projected.length ? [["Main assumption", s => s.day_zero_year], ...projected[0].sensitivity.map((c, i) => [c.case, s => s.sensitivity[i]?.day_zero_year ?? null])] : [];
       const years = projected.length ? cases.map(([, get]) => get(projected[0])).filter(has) : [];
       const undated = cases.length - years.length;
-      drawChart("insScenario", "insScenarioChart", "Day Zero year under different assumptions", () => ({ type: "bar", data: { labels: projected.map(s => s.state), datasets: cases.map(([name, get], i) => ({ label: name, data: projected.map(get), backgroundColor: [NEG, VIOLET, TEAL, AMBER, BLUE][i % 5] })) }, options: { scales: { y: { min: 2020, title: { display: true, text: "Day Zero year" } } } }, plugins: [noteOnCanvas("No Day Zero date under the current estimates")] }),
+      drawChart("insScenario", "insScenarioChart", "Day Zero year under different assumptions", () => ({ type: "bar", data: { labels: projected.map(s => s.state), datasets: cases.map(([name, get], i) => ({ label: name, data: projected.map(get), backgroundColor: [NEG, VIOLET, TEAL, AMBER, BLUE][i % 5] })) }, options: { scales: { y: { min: 2020, title: { display: true, text: "Day Zero year" } } } }, plugins: [noteOnCanvas("No Day Zero date on current data")] }),
         projected.length ? [`Each bar is ${projected[0].state}'s Day Zero year if one assumption changes.`,
           `Range ${Math.min(...years)}–${Math.max(...years)}${undated ? `; ${undated} assumption(s) give no date` : ""}.`,
           "Very uncertain: map the Kikar on the ground and control spread early."]
-          : ["No state has a Day Zero date, so there are no bars.", "Current estimates keep Kikar's water use within spare groundwater.", "New surveys could change this."]);
+          : ["No state has a Day Zero date, so there are no bars.", "Current data keep Kikar's water use within spare groundwater.", "New surveys could change this."]);
+    }
+
+    // ---------------------------------------------------------------- assistant
+    const CHAT_STARTERS = ["What is All-India Day Zero?", "Explain the scale & units", "How does the Project Simulator work?", "Compare Rajasthan vs Gujarat"];
+    let chatBusy = false;
+
+    // Text is inserted as text nodes only; web addresses become links.
+    function addChatMessage(text, who) {
+      const bubble = document.createElement("div");
+      bubble.className = `chat-msg chat-${who}`;
+      String(text).split(/(https?:\/\/\S+)/).forEach(part => {
+        if (!safeUrl(part)) { bubble.appendChild(document.createTextNode(part)); return; }
+        const link = document.createElement("a");
+        link.href = part; link.target = "_blank"; link.rel = "noopener"; link.textContent = part;
+        bubble.appendChild(link);
+      });
+      $("chatLog").appendChild(bubble);
+      // Show the start of a long answer, not only its end.
+      $("chatLog").scrollTop = who === "user" ? $("chatLog").scrollHeight : bubble.offsetTop - $("chatLog").offsetTop - 40;
+    }
+
+    function setChatChips(questions) {
+      $("chatChips").replaceChildren(...questions.map(question => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "chat-chip bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-semibold px-2.5 py-1.5 rounded-full text-left";
+        chip.textContent = question;
+        chip.addEventListener("click", () => sendChat(question));
+        return chip;
+      }));
+    }
+
+    async function sendChat(question) {
+      const message = String(question).trim();
+      if (!message || chatBusy) return;
+      chatBusy = true; $("chatSend").disabled = true; $("chatInput").value = "";
+      addChatMessage(message, "user");
+      try {
+        const reply = await api("/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message, state: $("globalState").value || null }) });
+        addChatMessage(reply.answer, "bot");
+        setChatChips(reply.suggested_followups.length ? reply.suggested_followups : CHAT_STARTERS);
+      } catch (error) {
+        console.warn(error);
+        addChatMessage("I couldn't reach the EcoPredict server. Check that it is running, then try again.", "bot");
+      } finally { chatBusy = false; $("chatSend").disabled = false; }
+    }
+
+    function toggleChat(open) {
+      $("chatPanel").classList.toggle("hidden", !open);
+      $("chatToggle").setAttribute("aria-expanded", String(open));
+      if (open) $("chatInput").focus();
+    }
+
+    function setupChat() {
+      addChatMessage("Hello! Ask me about Kikar in any state, Day Zero, units, or try a what-if such as: What if Rajasthan reduces Kikar by 30%?", "bot");
+      setChatChips(CHAT_STARTERS);
+      $("chatToggle").addEventListener("click", () => toggleChat($("chatPanel").classList.contains("hidden")));
+      $("chatClose").addEventListener("click", () => toggleChat(false));
+      $("chatForm").addEventListener("submit", event => { event.preventDefault(); sendChat($("chatInput").value); });
+      $("chatPanel").addEventListener("keydown", event => { if (event.key === "Escape") toggleChat(false); });
     }
 
     // ---------------------------------------------------------------- theme
