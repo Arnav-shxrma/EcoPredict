@@ -38,13 +38,57 @@ def test_backend_address_and_offline_banner():
     assert "location.origin" in HTML and "http://localhost:8000/api" in HTML and 'id="errorBanner"' in HTML
 
 
+CHARTS = ("growthChart", "impactChart", "dayZeroChart", "expTrajectoryChart", "expYoyChart", "cmpBarChart",
+          "cmpZoneChart")
+INSIGHT_CHARTS = ("insExtentChart", "insGbifChart", "insShareChart", "insScenarioChart")
+
+
 def test_every_chart_card_has_an_enlarge_button():
     canvases = set(re.findall(r'<canvas id="([A-Za-z]+Chart)"', HTML)) - {"chartModalCanvas"}
-    assert canvases == {"growthChart", "impactChart", "dayZeroChart", "expTrajectoryChart", "expYoyChart",
-                        "cmpBarChart", "cmpZoneChart"}
+    assert canvases == set(CHARTS)
     for canvas in canvases:
         assert f'data-enlarge="{canvas}"' in HTML, canvas
     assert 'data-enlarge="${id}"' in HTML  # the generated Insights Lab cards
+
+
+@pytest.mark.parametrize("canvas", CHARTS)
+def test_every_chart_has_a_theory_box_directly_below(canvas):
+    pattern = rf'<canvas id="{canvas}"></canvas></div>\s*<div id="{canvas}Theory" class="theory"></div>'
+    assert re.search(pattern, HTML)
+
+
+@pytest.mark.parametrize("canvas", INSIGHT_CHARTS)
+def test_every_insight_chart_is_generated_with_a_theory_box(canvas):
+    assert f'["{canvas}", ' in HTML
+    assert '<canvas id="${id}"></canvas></div><div id="${id}Theory" class="theory"></div>' in HTML
+
+
+@pytest.mark.parametrize("canvas", CHARTS + INSIGHT_CHARTS)
+def test_every_chart_passes_its_theory_to_draw_chart(canvas):
+    # drawChart(key, canvasId, title, build, theory) fills the box under the chart and in the enlarged view.
+    assert re.search(rf'drawChart\("[A-Za-z]+", "{canvas}"', HTML)
+    assert '$(`${canvasId}Theory`).innerHTML = theoryHtml(theory);' in HTML
+    assert '$("chartModalTheory").innerHTML = theoryHtml(entry.theory);' in HTML and 'id="chartModalTheory"' in HTML
+
+
+@pytest.mark.parametrize("legend", [
+    "Solid line = 2015–2025 (survey figures + estimates)", "Dashed line = forecast to 2050 if nothing is done",
+    "Dots = official survey figure as published", "Solid line = water Kikar uses each year",
+    "Red bar = water Kikar uses in a year", "Change per year (%): red = growing, green = shrinking",
+])
+def test_plain_english_legends(legend):
+    assert legend in HTML
+
+
+def test_provenance_badge_in_panels():
+    assert "function provenanceBadge" in HTML
+    for label in ("Observed", "Estimated / gap filled", "Zero: no records"):
+        assert label in HTML
+    assert HTML.count("${provenanceBadge(") >= 3
+
+
+def test_dark_mode_insight_titles_are_readable():
+    assert "html.dark .ins-panel h3{color:#e2e8f0}" in HTML
 
 
 def test_enlarge_modal_logic():
