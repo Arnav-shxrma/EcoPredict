@@ -1,4 +1,5 @@
 import warnings
+from functools import lru_cache
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import Ridge
@@ -15,6 +16,11 @@ except ImportError:
 
 warnings.filterwarnings("ignore")
 
+FORECAST_MAX_YEAR = 2050
+RF_SLOPE_WINDOW = 5
+RF_MIN_HISTORY = 2  # a slope needs two earlier values
+FIT_CACHE_SIZE = 4096  # 28 states x 22 parameters = 616 series, plus room for back-test fits
+
 PROJECT_MODIFIERS = {
     "solar_park": {"renewable_energy_generation": 2.15, "carbon_emissions": -1.75, "pm25_concentration": -0.002, "land_degradation": 0.35},
     "afforestation": {"green_cover_increase": 1.0, "biomass_obtained": 12.5, "carbon_sequestration": 22.8, "tree_population": 0.0012, "soil_organic_carbon": 0.002, "land_degradation": -0.65, "biodiversity_pressure_index": -0.003},
@@ -29,9 +35,36 @@ def _clip_bounds(val: float, bounds: list) -> float:
     if hi is not None: val = min(float(hi), val)
     return val
 
-def _forecast_series(years: np.ndarray, values: np.ndarray, target_years: list, model_type: str, bounds: list):
-    X = (years - years[0]).reshape(-1, 1).astype(float)
-    y = values.astype(float)
+def _recent_slope(past: np.ndarray) -> float:
+    """Mean first difference over the last RF_SLOPE_WINDOW values of `past` (fewer if history is shorter)."""
+    return float(np.mean(np.diff(past[-RF_SLOPE_WINDOW:])))
+
+def _rf_features(past: np.ndarray) -> list:
+    """Random Forest features for predicting the value at index len(past), built only from earlier values.
+
+    Training and forecasting both call this function, so the two can never use different definitions.
+    """
+    return [len(past), float(past[-1]), _recent_slope(past)]
+
+def _rf_training_data(y: np.ndarray):
+    """One row per index t >= RF_MIN_HISTORY: features from y[:t], target y[t]."""
+    X = np.array([_rf_features(y[:t]) for t in range(RF_MIN_HISTORY, len(y))], dtype=float)
+    return X, y[RF_MIN_HISTORY:]
+
+def _forest_predict_one(rf: RandomForestRegressor, features: list) -> float:
+    """Same result as rf.predict([features]) without sklearn's per-call overhead (matters for recursive forecasts)."""
+    x = np.asarray([features], dtype=np.float32)
+    return float(sum(est.tree_.predict(x)[0, 0] for est in rf.estimators_) / len(rf.estimators_))
+
+@lru_cache(maxsize=FIT_CACHE_SIZE)
+def _fit_series(years: tuple, values: tuple, horizon: int) -> dict:
+    """Fit all models for one series and forecast `horizon` years ahead.
+
+    Cached on the data itself, so changed data refits automatically. The result is shared between
+    requests: treat it as read-only.
+    """
+    X = (np.array(years) - years[0]).reshape(-1, 1).astype(float)
+    y = np.array(values, dtype=float)
     n = len(y)
 
     ridge_pipe = make_pipeline(PolynomialFeatures(degree=2, include_bias=False), Ridge(alpha=18.0))
@@ -51,42 +84,55 @@ def _forecast_series(years: np.ndarray, values: np.ndarray, target_years: list, 
         holt_model = None
         y_fit_holt = y_fit_ridge
 
-    slopes = np.gradient(y)
-    X_rf = np.column_stack([np.arange(n), np.roll(y, 1), np.roll(slopes, 1)])
-    X_rf[0, 1] = y[0]; X_rf[0, 2] = slopes[0]
+    X_rf, y_rf = _rf_training_data(y)
     rf = RandomForestRegressor(n_estimators=80, max_depth=4, random_state=42)
-    rf.fit(X_rf, y)
-    recent_slope = float(np.mean(np.diff(y[-5:])))
+    rf.fit(X_rf, y_rf)
+    y_fit_rf = rf.predict(X_rf)
+    recent_slope = _recent_slope(y)
 
-    if model_type == "ridge":
-        y_hat_in = y_fit_ridge
-    elif model_type == "holt":
-        y_hat_in = y_fit_holt
-    elif model_type == "random_forest":
-        y_hat_in = 0.5 * rf.predict(X_rf) + 0.5 * y_fit_ridge
-    else:
-        y_hat_in = 0.45 * y_fit_holt + 0.40 * y_fit_ridge + 0.15 * rf.predict(X_rf)
+    # The forest has no fitted value for the first RF_MIN_HISTORY years, so models that use it are scored without them.
+    s = RF_MIN_HISTORY
+    in_sample = {
+        "ridge": (y, y_fit_ridge),
+        "holt": (y, y_fit_holt),
+        "random_forest": (y[s:], 0.5 * y_fit_rf + 0.5 * y_fit_ridge[s:]),
+        "ensemble": (y[s:], 0.45 * y_fit_holt[s:] + 0.40 * y_fit_ridge[s:] + 0.15 * y_fit_rf),
+    }
+    scores = {}
+    for name, (actual, fitted) in in_sample.items():
+        r2 = float(np.clip(r2_score(actual, fitted), 0.0, 0.999)) if np.std(actual) > 1e-9 else 0.95
+        resid_std = max(float(np.std(actual - fitted, ddof=1)) if len(actual) > 2 else float(abs(y[-1]) * 0.04), abs(y[-1]) * 0.015)
+        scores[name] = (r2, resid_std)
 
-    r2 = float(np.clip(r2_score(y, y_hat_in), 0.0, 0.999)) if np.std(y) > 1e-9 else 0.95
-    resid_std = max(float(np.std(y - y_hat_in, ddof=1)) if n > 2 else float(abs(y[-1]) * 0.04), abs(y[-1]) * 0.015)
+    future_x = np.array([[float(years[-1] + h - years[0])] for h in range(1, horizon + 1)])
+    ridge_future = ridge_pipe.predict(future_x)
+    holt_future = holt_model.forecast(horizon) if holt_model is not None else np.array([y[-1] + recent_slope * h for h in range(1, horizon + 1)])
 
-    last_hist_year = int(years[-1])
-    max_h = max(1, max(target_years) - last_hist_year)
-    holt_future = holt_model.forecast(max_h) if holt_model is not None else np.array([y[-1] + recent_slope * h for h in range(1, max_h + 1)])
-
-    rf_future, prev_val = [], y[-1]
-    for h in range(1, max_h + 1):
-        rf_base = float(rf.predict([[n - 1 + h, prev_val, recent_slope]])[0])
-        rf_step = 0.35 * rf_base + 0.65 * (prev_val + recent_slope)
+    rf_future, history = [], y.copy()
+    for _ in range(horizon):
+        rf_base = _forest_predict_one(rf, _rf_features(history))
+        rf_step = 0.35 * rf_base + 0.65 * (history[-1] + recent_slope)
         rf_future.append(rf_step)
-        prev_val = rf_step
+        history = np.append(history, rf_step)
+
+    return {
+        "scores": scores,
+        "ridge": tuple(float(v) for v in ridge_future),
+        "holt": tuple(float(v) for v in holt_future),
+        "random_forest": tuple(float(v) for v in rf_future),
+    }
+
+def _forecast_series(years: np.ndarray, values: np.ndarray, target_years: list, model_type: str, bounds: list):
+    n = len(values)
+    last_hist_year = int(years[-1])
+    horizon = max(1, FORECAST_MAX_YEAR - last_hist_year, max(target_years) - last_hist_year)
+    fit = _fit_series(tuple(int(v) for v in years), tuple(float(v) for v in values), horizon)
+    r2, resid_std = fit["scores"].get(model_type, fit["scores"]["ensemble"])
 
     preds = {}
     for ty in target_years:
         h = ty - last_hist_year
-        p_ridge = float(ridge_pipe.predict([[float(ty - years[0])]])[0])
-        p_holt = float(holt_future[h - 1])
-        p_rf = float(rf_future[h - 1])
+        p_ridge, p_holt, p_rf = fit["ridge"][h - 1], fit["holt"][h - 1], fit["random_forest"][h - 1]
         pred = p_ridge if model_type == "ridge" else (p_holt if model_type == "holt" else (p_rf if model_type == "random_forest" else 0.45 * p_holt + 0.40 * p_ridge + 0.15 * p_rf))
         pred = _clip_bounds(pred, bounds)
         ci_half = 1.96 * resid_std * np.sqrt(1.0 + (h / float(n)) + 0.08 * h)
@@ -122,8 +168,8 @@ def predict_parameters(df: pd.DataFrame, state: str, year: int, metadata: dict, 
         delta = float(proj_mods.get(param_id, 0.0) * project_scale) if proj_mods else 0.0
 
         if is_historical:
-            raw_val = float(hist_row[param_id].iloc[0])
-            final_val = _clip_bounds(raw_val + delta, bounds)
+            # Observations are reported as recorded: project effects apply to forecast years only.
+            final_val = float(hist_row[param_id].iloc[0])
             chg_vs_2025 = ((final_val - val_2025) / val_2025 * 100.0) if val_2025 != 0 else 0.0
             results[param_id] = {
                 "name": meta["name"], "category": meta["category"], "domain": meta.get("domain", ""), "unit": meta["unit"],
@@ -131,7 +177,7 @@ def predict_parameters(df: pd.DataFrame, state: str, year: int, metadata: dict, 
                 "cagr_2015_2025_pct": round(cagr, 2), "change_vs_2025_pct": round(chg_vs_2025, 2),
                 "type": "Historical", "model_used": model_label, "r2_score": None,
                 "methodology": meta.get("methodology", ""), "source": f"{meta['source']} (Observed Ref: {year})",
-                "confidence_range": None, "project_delta": round(delta, 2)
+                "confidence_range": None, "project_delta": 0.0
             }
         else:
             fc = _forecast_series(years_arr, vals, [year], model_type, bounds)[year]
