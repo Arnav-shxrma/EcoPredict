@@ -4,13 +4,14 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from app import analytics
+from app.chat import ChatEngine
 from app.data.store import ROOT, Store
-from app.schemas.schemas import (DayZeroResponse, KikarGrowthResponse, ModelType, PredictionRequest,
-                                 PredictionResponse, SourcesResponse)
+from app.schemas.schemas import (ChatRequest, ChatResponse, DayZeroResponse, KikarGrowthResponse, ModelType,
+                                 PredictionRequest, PredictionResponse, SourcesResponse)
 from app.forecasting.backtest import backtest as run_backtest
 from app.forecasting.model import parameter_result, predict_parameters, get_parameter_full_trajectory
 
-VERSION = "5.0.0"
+VERSION = "6.0.0"
 app = FastAPI(title="EcoPredict AI — Verified Prosopis juliflora (Kikar) Impact API", version=VERSION)
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
 
@@ -23,6 +24,7 @@ except Exception:
     print(f"ERROR: could not load the verified datasets under {ROOT}. "
           "Run: python backend/app/data/build_datasets.py")
     raise
+assistant = ChatEngine(store)
 
 
 @app.get("/")
@@ -144,6 +146,12 @@ def sources():
                      "measurement_types": sorted(store.source_measurement_types.get(s["source_id"], []))}
                     for s in store.sources],
     }
+
+
+@app.post("/api/chat", response_model=ChatResponse)
+def chat(request: ChatRequest):
+    """Data-grounded answers from local rules; no language model or outside service is involved."""
+    return assistant.answer(request.message, request.state)
 
 
 @app.get("/api/health-index")
