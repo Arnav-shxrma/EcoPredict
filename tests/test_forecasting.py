@@ -94,7 +94,7 @@ def test_survey_holdout_scores_only_later_official_figures(store):
     assert report["status"] == "tested" and report["survey_holdout"]["n_points"] == len(points) == 8
     assert {p["state"] for p in points} == {"Andhra Pradesh", "Gujarat", "Haryana", "Rajasthan"}
     assert all(p["year"] > p["origin"] and p["year"] in (2021, 2023) for p in points)
-    assert "estimated" in report["warning"]
+    assert "gap-filled" in report["warning"]
 
 
 def test_survey_holdout_does_not_see_later_figures(store, monkeypatch):

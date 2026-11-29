@@ -50,7 +50,7 @@ def growth_record(store, region):
 def _coverage(store):
     members = store.measured_states
     return (f"'All-India' here is the sum of the {len(members)} states with a published Kikar area "
-            f"({', '.join(members)}). States with only an estimate are not added in, so it is not a full national "
+            f"({', '.join(members)}). States without a mapped area are not added in, so it is not a full national "
             "total.")
 
 
@@ -91,6 +91,71 @@ def _edition_cases(store, region):
     return cases
 
 
+def _components(store, growth_by_state):
+    return [{"state": state, "extent_sq_km": growth["end_extent_sq_km"], "cagr_pct": growth["cagr_pct"],
+             "area_limit_sq_km": store.area_limit(state)} for state, growth in growth_by_state.items()]
+
+
+def _edition_growth(store, label):
+    """Growth of every measured state under one of the alternative 2023 survey adjustments."""
+    return {state: dict(_edition_cases(store, state)).get(label, store.growth(state)) for state in store.measured_states}
+
+
+def national_spread(store, baselines=()):
+    """What happens to India's spare groundwater if the states whose Kikar is growing keep compounding."""
+    cgwb = store.cgwb[store.national]
+    coefficients = store.metadata["coefficients"]
+    water = coefficients["water_use_mm_per_year"]
+    buffer_bcm, extractable = cgwb["net_gw_availability_future_bcm"], cgwb["annual_extractable_gw_bcm"]
+    current = {state: store.growth(state) for state in store.measured_states}
+    components = _components(store, current)
+    base_year = store.growth(store.national)["end_year"]
+
+    def run(parts, millimetres):
+        return day_zero.uncontrolled_spread(parts, buffer_bcm, extractable, millimetres)
+
+    def dated(result):
+        years, exceeds = result["years_to_day_zero"], result["years_until_kikar_exceeds_net_buffer"]
+        return {"day_zero_status": result["day_zero_status"], "years_to_day_zero": years,
+                "day_zero_year": None if years is None else base_year + years,
+                "year_draw_exceeds_buffer": None if exceeds is None else base_year + exceeds}
+
+    main = run(components, water["low"])
+    at = main["years_to_day_zero"]
+    growing, held = [], []
+    for part in components:
+        if (part["cagr_pct"] or 0) <= 0:
+            held.append(part)
+            continue
+        then = None if at is None else day_zero.spread_extent(part["extent_sq_km"], part["cagr_pct"], at,
+                                                              part["area_limit_sq_km"])
+        growing.append({"state": part["state"], "cagr_pct": part["cagr_pct"],
+                        "extent_now_sq_km": part["extent_sq_km"], "extent_at_day_zero_sq_km": then,
+                        "state_area_sq_km": part["area_limit_sq_km"],
+                        "share_of_state_area_at_day_zero_pct":
+                            None if then is None else then / part["area_limit_sq_km"] * 100.0})
+    cases = [("water use: full cover, high", components, water["high"]),
+             ("water use: average over invaded area", components,
+              coefficients["water_use_invaded_average_mm_per_year"]["value"])]
+    for label in ("2023 edition shift: lower quartile", "2023 edition shift: upper quartile"):
+        cases.append((label, _components(store, _edition_growth(store, label)), water["low"]))
+    return {
+        **dated(main), "base_year": base_year,
+        "extent_now_sq_km": main["extent_now_sq_km"], "kikar_draw_bcm": main["kikar_draw_bcm"],
+        "r_avail_bcm": buffer_bcm, "annual_extractable_gw_bcm": extractable,
+        "share_of_spare_used_pct": main["kikar_draw_bcm"] / buffer_bcm * 100.0,
+        "water_coefficient_mm": water["low"], "expanding_states": growing,
+        "held_flat_states": [part["state"] for part in held],
+        "assumption": (f"{', '.join(g['state'] for g in growing) or 'No state'} keeps growing at its 2015-2025 rate, "
+                       "limited only by its land area; the other measured states stay at their 2025 area. States "
+                       "without a mapped area are not included."),
+        "trajectory": [{**point, "year": base_year + point["t"]} for point in main["trajectory"]],
+        "sensitivity": [{"case": case, "water_coefficient_mm": millimetres, **dated(run(parts, millimetres))}
+                        for case, parts, millimetres in cases],
+        "baselines": list(baselines),
+    }
+
+
 def _day_zero_record(store, region):
     growth = store.growth(region)
     cgwb = store.cgwb.get(region)
@@ -125,6 +190,12 @@ def _day_zero_record(store, region):
         record["comparable_states"] = store.measured_states
         record["coverage_note"] = (_coverage(store) + " Its water draw is compared with the whole country's "
                                    "groundwater buffer.")
+        trend = {"case": "net national trend (all measured states together)", **{k: main[k] for k in (
+            "day_zero_status", "years_to_day_zero", "day_zero_year", "cagr_pct")}}
+        slow = next(s for s in sensitivity if s["case"] == FORECAST_CASE)
+        damped = {"case": "damped 2050 forecast, then flat", **{k: slow[k] for k in (
+            "day_zero_status", "years_to_day_zero", "day_zero_year", "cagr_pct")}}
+        record["uncontrolled_spread"] = national_spread(store, (trend, damped))
     return record
 
 
@@ -132,7 +203,7 @@ def methodology(store):
     water = store.metadata["coefficients"]["water_use_mm_per_year"]
     cgwb = store.cgwb.get(store.national, {})
     return {
-        "headline_warning": ("Screening calculation only. Most yearly areas are estimates built from a few survey "
+        "headline_warning": ("Screening calculation only. Most yearly areas are filled in between a few survey "
                              "figures that are not like-for-like, so growth rates and Day Zero years are unreliable "
                              "and must not be used for decisions."),
         "formulas": [
@@ -162,7 +233,10 @@ def methodology(store):
             "Compound growth is held constant for up to 200 years, capped only by land area. This differs from the "
             "damped model forecasts shown to 2050; a sensitivity case shows the result if the area follows the "
             "forecast instead.",
-            "Only states with a published area are dated; estimate-only states are not assessed.",
+            "Only states with a published area are dated; states without a mapped area are not assessed.",
+            "All-India uncontrolled spread: growing states keep compounding (capped by land area), all other measured "
+            "states stay at their 2025 area, and the summed draw is compared with the national net availability. "
+            "Day Zero = first year the running excess reaches one year of national extractable groundwater.",
         ],
         "simulation_horizon_years": day_zero.HORIZON_YEARS,
     }

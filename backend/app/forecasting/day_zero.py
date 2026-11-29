@@ -88,6 +88,41 @@ def simulate(extent_sq_km, cagr_pct, buffer_bcm, annual_extractable_bcm, water_m
             "extent_capped_from_year": capped_at, "trajectory": trajectory}
 
 
+def spread_extent(extent_sq_km: float, cagr_pct: float, t: int, area_limit_sq_km=None) -> float:
+    """Area after t years: compound growth capped at the land area. A region that is not growing is held flat."""
+    if not extent_sq_km or cagr_pct is None or cagr_pct <= 0:
+        return extent_sq_km
+    if area_limit_sq_km:
+        if t * math.log1p(cagr_pct / 100.0) >= math.log(area_limit_sq_km / extent_sq_km):
+            return max(area_limit_sq_km, extent_sq_km)
+    return extent_sq_km * (1.0 + cagr_pct / 100.0) ** t
+
+
+def uncontrolled_spread(components: list, buffer_bcm: float, annual_extractable_bcm: float, water_mm: float,
+                        horizon=HORIZON_YEARS) -> dict:
+    """National scenario: every growing state keeps compounding; every other state is held at its current area.
+
+    components: [{"extent_sq_km", "cagr_pct", "area_limit_sq_km"}], one per state. Declining states are not allowed
+    to shrink, because the question is what happens if nothing controls the spread. Their total water draw is
+    compared with the national buffer using the same excess and Day Zero rules as a single region.
+    """
+    growing = [c for c in components if (c["cagr_pct"] or 0) > 0]
+    path = [sum(spread_extent(c["extent_sq_km"], c["cagr_pct"], t, c["area_limit_sq_km"]) for c in components)
+            for t in range(horizon + 1)]
+    run = simulate(path[0], 0.0, buffer_bcm, annual_extractable_bcm, water_mm, horizon=horizon, path=path)
+    years = run["years_to_cumulative_day_zero"]
+    if not growing:
+        status = NOT_INCREASING
+        run = {"years_until_kikar_exceeds_net_buffer": None, "years_to_cumulative_day_zero": None, "trajectory": []}
+        years = None
+    else:
+        status = BEYOND_HORIZON if years is None else PROJECTED
+    return {"day_zero_status": status, "years_to_day_zero": years,
+            "years_until_kikar_exceeds_net_buffer": run["years_until_kikar_exceeds_net_buffer"],
+            "extent_now_sq_km": path[0], "kikar_draw_bcm": kikar_water_draw_bcm(path[0], water_mm),
+            "trajectory": run["trajectory"]}
+
+
 def assess(growth: dict, cgwb: dict, water_mm: float, area_limit_sq_km=None, path=None) -> dict:
     """Day Zero result for one region from its growth record and CGWB figures."""
     result = _assess(growth, cgwb, water_mm, area_limit_sq_km, path)

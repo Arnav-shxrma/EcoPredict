@@ -187,15 +187,81 @@ class DayZeroRecord(Model):
     trajectory: List[TrajectoryPoint]
 
 
+class SpreadOutcome(Model):
+    case: str
+    day_zero_status: DayZeroStatus
+    years_to_day_zero: Optional[int]
+    day_zero_year: Optional[int]
+
+
+class BaselineCase(SpreadOutcome):
+    cagr_pct: Optional[float]
+
+
+class SpreadCase(SpreadOutcome):
+    water_coefficient_mm: float
+    year_draw_exceeds_buffer: Optional[int]
+
+
+class ExpandingState(Model):
+    state: str
+    cagr_pct: float
+    extent_now_sq_km: float
+    extent_at_day_zero_sq_km: Optional[float]
+    state_area_sq_km: float
+    share_of_state_area_at_day_zero_pct: Optional[float]
+
+
+class UncontrolledSpread(Model):
+    day_zero_status: DayZeroStatus
+    years_to_day_zero: Optional[int]
+    day_zero_year: Optional[int]
+    year_draw_exceeds_buffer: Optional[int]
+    base_year: int
+    extent_now_sq_km: float
+    kikar_draw_bcm: float
+    r_avail_bcm: float
+    annual_extractable_gw_bcm: float
+    share_of_spare_used_pct: float
+    water_coefficient_mm: float
+    expanding_states: List[ExpandingState]
+    held_flat_states: List[str]
+    assumption: str
+    trajectory: List[TrajectoryPoint]
+    sensitivity: List[SpreadCase]
+    baselines: List[BaselineCase]
+
+
 class NationalDayZeroRecord(DayZeroRecord):
     comparable_states: List[str]
     coverage_note: str
+    uncontrolled_spread: UncontrolledSpread
 
 
 class DayZeroResponse(Model):
     methodology_and_caveats: Dict[str, Any]
     all_india: NationalDayZeroRecord
     states: List[DayZeroRecord]
+
+
+ChatTopic = Literal[
+    "empty_input", "help", "kikar_info", "scale_units", "day_zero_method", "national_day_zero", "state_day_zero",
+    "state_data", "state_summary", "compare", "ranking", "what_if", "project_simulator", "sources", "limitations",
+    "out_of_scope_region", "unknown"]
+
+
+class ChatRequest(Model):
+    model_config = ConfigDict(protected_namespaces=(), extra="forbid", strict=True)
+    message: str = Field(..., max_length=500)
+    state: Optional[str] = Field(default=None, max_length=80, description="Region selected on the dashboard, if any")
+
+
+class ChatResponse(Model):
+    model_config = ConfigDict(protected_namespaces=(), extra="forbid", strict=True)
+    answer: str = Field(..., min_length=1)
+    matched_topic: ChatTopic
+    referenced_entities: List[str]
+    suggested_followups: List[str] = Field(..., max_length=4)
 
 
 class SourceRecord(Model):
