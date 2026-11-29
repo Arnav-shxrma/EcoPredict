@@ -6,7 +6,10 @@ Writes
     datasets/processed/state_environmental_data.csv   one row per region x year x parameter (long format)
     datasets/metadata/metadata.json                   parameter definitions, formulas, coefficients, citations
 
-Nothing is interpolated. A cell without a verified value is empty and says why.
+Every modelled ("active") parameter has a value for every region and year 2015-2025, and every value carries one of
+observed | derived_from_verified | interpolated_from_verified | peer_reviewed_coefficient | verified_ecological_zero.
+Official survey figures are kept unchanged in `reported_value`; see reconcile.py for how gaps are filled.
+Context parameters (occurrence counts, tree counts, agroforestry stems) are not modelled and keep their gaps.
 """
 import csv
 import json
@@ -17,7 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, "backend"))
 
-from app.forecasting.growth import national_rollup  # noqa: E402
+from app.data import reconcile  # noqa: E402
 
 VERIFIED = os.path.join(ROOT, "datasets", "verified")
 OUT_DATA = os.path.join(ROOT, "datasets", "processed", "state_environmental_data.csv")
@@ -37,13 +40,19 @@ ZONES = {
 STATE_ZONE = {state: zone for zone, states in ZONES.items() for state in states}
 STATES = sorted(STATE_ZONE)
 COLUMNS = [
-    "state", "year", "parameter", "value", "value_low", "value_high", "unit", "polarity", "measurement_type", "status",
+    "state", "year", "parameter", "value", "value_low", "value_high", "reported_value", "unit", "polarity",
+    "measurement_type", "status",
     "source_name", "source_url", "publication_year", "coefficient_source_name", "coefficient_source_url",
     "coefficient_publication_year", "data_period", "sampling_effort_bias_warning", "note",
 ]
 EXTENT = "prosopis_invaded_extent_sq_km"
-EROSION_CAVEAT = ("Gross modelled (RUSLE) erosion on land under P. juliflora stands, not erosion caused by the plant: "
-                  "the source found it LOWER than in the comparison forest.")
+EROSION_CAVEAT = ("Modelled (RUSLE) soil loss on land under P. juliflora stands. It is NOT a harm caused by Kikar: the "
+                  "source study found it lower than in the comparison forest. Shown as background only.")
+RICHNESS = "native_species_richness_loss_pct"
+EXTENT_TYPES = {"observed": ("observed", "reported"), "adjusted": ("derived_from_verified", "reconciled"),
+                "interpolated": ("interpolated_from_verified", "interpolated"),
+                "estimate": ("interpolated_from_verified", "proxy_estimate"),
+                "zero": ("verified_ecological_zero", "ecological_zero")}
 
 
 def read_csv(path):
@@ -58,6 +67,14 @@ def load_inputs():
     with open(os.path.join(VERIFIED, "gbif_snapshot.json"), encoding="utf-8") as handle:
         gbif = json.load(handle)
     return catalog, sources, gbif
+
+
+def load_survey_inputs():
+    tables = read_csv(os.path.join(VERIFIED, "isfr_invasive_tables.csv"))
+    occupancy = read_csv(os.path.join(VERIFIED, "prosopis_occupancy_wii.csv"))
+    # The 2006 cycle detects Prosopis in about twice as many cells as every later one, so it is not used.
+    survey = {int(r["survey_year"]): float(r["naive_occupancy"]) for r in occupancy if int(r["survey_year"]) >= 2010}
+    return tables, occupancy, survey
 
 
 def find(catalog, metric, state=None, source_id=None, measured=True):
@@ -110,11 +127,11 @@ def build_coefficients(catalog):
 
 
 def row(state, year, parameter, spec, value="", low="", high="", mtype="not_reported", status="not_reported",
-        source=None, coef=None, period="", note=""):
+        source=None, coef=None, period="", note="", reported=""):
     source, coef = source or {}, coef or {}
     return {
         "state": state, "year": year, "parameter": parameter, "value": value, "value_low": low, "value_high": high,
-        "unit": spec["unit"], "polarity": spec["polarity"], "measurement_type": mtype, "status": status,
+        "reported_value": reported, "unit": spec["unit"], "polarity": spec["polarity"], "measurement_type": mtype, "status": status,
         "source_name": source.get("source_name", ""), "source_url": source.get("source_url", ""),
         "publication_year": source.get("publication_year", ""),
         "coefficient_source_name": coef.get("source_name", ""), "coefficient_source_url": coef.get("source_url", ""),
@@ -136,9 +153,12 @@ def parameter_specs(coefficients):
     specs = {
         EXTENT: dict(name="Kikar Invaded Extent (inside forest area)", polarity="driver", unit="sq km",
                      domain="Spread", measurement_type="observed", forecast="extent",
-                     formula="Published ISFR estimate inside Recorded Forest Area / Green Wash. All-India = sum of the "
-                             "states with comparable first and last surveys (derived_from_verified).",
-                     source=fsi, citations=["isfr2019_v2", "isfr2021", "isfr2023_v2"]),
+                     plain_name="Area covered by Kikar",
+                     formula="ISFR figures divided by the typical shift of their edition (2019 scale), interpolated "
+                             "between surveys and shaped by national survey occupancy outside them; half the reporting "
+                             "limit where Kikar is documented without an area; zero where there is no record. "
+                             "All-India = sum of the states with a published figure.",
+                     source=fsi, citations=["isfr2019_v2", "isfr2021", "isfr2023_v2", "mungi2025", "gbif"]),
         "prosopis_trees_outside_forest_millions": dict(
             name="Kikar Trees Outside Forests", polarity="driver", unit="million stems", domain="Spread",
             measurement_type="observed", forecast="none",
@@ -152,11 +172,13 @@ def parameter_specs(coefficients):
             source="GBIF.org", citations=["gbif"]),
         "prosopis_aboveground_biomass_tonnes": dict(
             name="Kikar Above-ground Biomass", polarity="positive", unit="tonnes", domain="Biomass & Carbon",
+            plain_name="Wood and plant matter in Kikar",
             measurement_type="derived_from_verified", forecast="derived_from_extent", coefficient="aboveground_biomass_t_per_ha",
             formula=f"extent_sq_km x {SQ_KM_TO_HA} ha x {biomass['value']} t/ha (SD 35; Tamil Nadu monodominant stands)",
             source="ISFR extent x Akil Prasath et al. 2024", citations=["akilprasath2024"]),
         "prosopis_carbon_stock_tonnes_c": dict(
             name="Kikar Vegetation Carbon Stock", polarity="positive", unit="tonnes C", domain="Biomass & Carbon",
+            plain_name="Carbon stored in Kikar",
             measurement_type="derived_from_verified", forecast="derived_from_extent", coefficient="carbon_stock_t_c_per_ha",
             formula=f"extent_sq_km x {SQ_KM_TO_HA} ha x {carbon['value']} t C/ha (SD 20.6; Tamil Nadu)",
             source="ISFR extent x Akil Prasath et al. 2024", citations=["akilprasath2024"]),
@@ -168,23 +190,31 @@ def parameter_specs(coefficients):
         "native_species_richness_loss_pct": dict(
             name="Native Understory Species Richness Loss", polarity="negative", unit="%", domain="Biodiversity",
             measurement_type="peer_reviewed_coefficient", forecast="static",
+            plain_name="Fewer native plant kinds under Kikar",
             formula="Lower understory species richness under Kikar canopy than in open areas. A time-invariant study "
-                    "coefficient (field sites sampled 2008-2010), not an annual observation.",
+                    "coefficient (field sites sampled 2008-2010), not an annual observation. States without a study "
+                    "site use the study's overall figure as a stand-in; zero where Kikar has no record.",
             source="Kaur et al. 2012", citations=["kaur2012"]),
         "prosopis_soil_erosion_tonnes_per_yr": dict(
-            name="Soil Erosion on Kikar Land (modelled, gross)", polarity="negative", unit="tonnes/year",
-            domain="Soil & Water", measurement_type="derived_from_verified", forecast="derived_from_extent",
+            name="Soil Loss on Kikar Land (background, not a Kikar harm)", polarity="context", unit="tonnes/year",
+            domain="Soil & Water", plain_name="Soil washed off land under Kikar (not caused by Kikar)", measurement_type="derived_from_verified", forecast="derived_from_extent",
             coefficient="soil_erosion_t_per_ha_yr",
             formula=f"extent_sq_km x {SQ_KM_TO_HA} ha x {erosion['value']} t/ha/yr", caveat=EROSION_CAVEAT,
             source="ISFR extent x Akil Prasath et al. 2024", citations=["akilprasath2024"]),
         "prosopis_water_consumption_bcm_yr": dict(
             name="Kikar Water Consumption", polarity="negative", unit="BCM/year", domain="Soil & Water",
+            plain_name="Water used up by Kikar",
             measurement_type="derived_from_verified", forecast="derived_from_extent", coefficient="water_use_mm_per_year",
             formula=f"extent_sq_km x W_mm x 1000 / 1e9; W = {water['low']:.0f} (headline) to {water['high']:.0f} mm/yr",
             caveat=water["caveat"], source="ISFR extent x Shiferaw et al. 2021", citations=["shiferaw2021"]),
     }
-    for spec in specs.values():
+    plain = {"prosopis_trees_outside_forest_millions": "Kikar trees on farms and towns",
+             "prosopis_gbif_occurrences": "Public sighting records",
+             "prosopis_agroforestry_stem_stock_millions": "Kikar stems on farmland"}
+    for pid, spec in specs.items():
         spec["category"] = spec["polarity"]
+        spec["active"] = spec["forecast"] != "none"  # active = modelled, gap-free and forecast to 2050
+        spec.setdefault("plain_name", plain.get(pid, spec["name"]))
     return specs
 
 
@@ -197,54 +227,104 @@ def derived_values(extent, spec, coefficients):
     return extent * SQ_KM_TO_HA * coef["value"], None, None
 
 
+def extent_cells(catalog, tables, survey):
+    """({state: {year: cell}}, {state: classification}, factors, limits). A cell holds the extent and its provenance."""
+    factors = reconcile.edition_factors(tables)
+    limits = reconcile.reporting_limits(tables, factors)
+    index = reconcile.occupancy_index(survey)
+    listed = {r["state"] for r in tables if reconcile.species_key(r["species"]) == reconcile.species_key(reconcile.KIKAR)}
+    cells, classes = {}, {}
+    for state in STATES:
+        published = {int(r["year"]): r for r in find(catalog, "invasive_extent_forest", state)}
+        values = {year: float(r["value"]) for year, r in published.items()}
+        sightings = sum(int(r["value"]) for r in find(catalog, "gbif_occurrence_records", state))
+        kind, evidence = reconcile.classify(state, values, sightings, state in listed)
+        limit = limits[state]
+        classes[state] = {"data_class": kind, "evidence": evidence, "gbif_records_2015_2025": sightings,
+                          "published_extent_sq_km": {str(y): v for y, v in sorted(values.items())},
+                          "reporting_limit": limit}
+        cells[state] = {}
+        series = reconcile.measured_series(values, factors, index) if kind == "measured" else None
+        for year in YEARS:
+            if series:
+                value, how = series[year]
+                anchor = published[year] if year in published else published[min(values, key=lambda y: abs(y - year))]
+                if how == "observed":
+                    note = anchor["notes"]
+                elif how == "adjusted":
+                    note = (f"ISFR {year} published {anchor['value']} sq km; divided by the {year} edition shift "
+                            f"({factors[year]['factor']:.3f}, from {factors[year]['n_pairs']} other-species figures).")
+                else:
+                    note = ("Estimated between or beyond survey figures (interpolation, or national survey-grid "
+                            f"occupancy trend), anchored on ISFR {', '.join(str(y) for y in sorted(values))}.")
+                cells[state][year] = {"value": value, "low": None, "high": None, "how": how, "source": cite(anchor),
+                                      "note": note, "reported": published[year]["value"] if year in published else "",
+                                      "period": published[year]["data_period"] if year in published else ""}
+            else:
+                source = {"source_name": f"ISFR {limit['edition']} state invasive table, {state}",
+                          "source_url": limit["source_url"], "publication_year": limit["publication_year"]}
+                bound = (f"The smallest reporting limit is {limit['published']:g} sq km (ISFR {limit['edition']}, rank "
+                         f"{limit['rank']}), {limit['limit']:.2f} sq km on the 2019 scale.")
+                lead = "Not measured: half the reporting limit." if kind == "estimate" else "Recorded as zero."
+                cells[state][year] = {"value": limit["limit"] / 2 if kind == "estimate" else 0.0, "low": 0.0,
+                                      "high": limit["limit"], "how": kind, "source": source,
+                                      "note": f"{lead} {evidence} {bound}", "reported": "", "period": ""}
+    return cells, classes, factors, limits
+
+
+def national_cell(cells, classes, year):
+    """All-India extent: the measured states only. Estimates are shown per state but never added in."""
+    members = [s for s in STATES if classes[s]["data_class"] == "measured"]
+    parts = [cells[s][year] for s in members]
+    source = {k: " | ".join(dict.fromkeys(str(p["source"][k]) for p in parts))
+              for k in ("source_name", "source_url", "publication_year")}
+    how = "interpolated" if any(p["how"] == "interpolated" for p in parts) else "adjusted"
+    return {"value": sum(p["value"] for p in parts), "low": None, "high": None, "how": how, "source": source,
+            "reported": "", "period": "",
+            "note": f"Sum of the {len(members)} states with a published figure ({', '.join(members)}). States with "
+                    "only an estimate are not added in. Not a full national total."}
+
+
 def build():
     catalog, sources, gbif = load_inputs()
+    tables, occupancy, survey = load_survey_inputs()
     coefficients = build_coefficients(catalog)
     specs = parameter_specs(coefficients)
-
-    extents = {state: {int(r["year"]): r for r in find(catalog, "invasive_extent_forest", state)} for state in STATES}
-    series = {state: {year: float(r["value"]) for year, r in rows.items()} for state, rows in extents.items()}
-    rollup = national_rollup(series)
-    members = rollup["comparable_states"]
-    national_extent = {p["year"]: p["extent_sq_km"] for p in rollup["extent_series"]}
+    study_mean = one(catalog, "understory_species_richness_change_vs_open", "All India", "kaur2012")
+    cells, classes, factors, limits = extent_cells(catalog, tables, survey)
 
     records = []
     for region in STATES + [NATIONAL]:
         national = region == NATIONAL
+        data_class = "measured" if national else classes[region]["data_class"]
         for year in YEARS:
             # driver: extent
             spec = specs[EXTENT]
-            extent = extent_source = extent_note = None
-            if national and year in national_extent:
-                extent = national_extent[year]
-                parts = [extents[s][year] for s in members]
-                extent_source = {k: " | ".join(dict.fromkeys(str(p[k]) for p in parts))
-                                 for k in ("source_name", "source_url", "publication_year")}
-                extent_note = (f"Sum of {', '.join(members)} only: not a national total. "
-                               "Editions are not like-for-like.")
-                records.append(row(region, year, EXTENT, spec, number(extent), mtype="derived_from_verified",
-                                   status="derived", source=extent_source, note=extent_note))
-            elif not national and year in extents[region]:
-                item = extents[region][year]
-                extent, extent_source = float(item["value"]), cite(item)
-                records.append(row(region, year, EXTENT, spec, item["value"], mtype="observed", status="reported",
-                                   source=extent_source, period=item["data_period"], note=item["notes"]))
-            else:
-                records.append(row(region, year, EXTENT, spec))
+            cell = national_cell(cells, classes, year) if national else cells[region][year]
+            mtype, status = EXTENT_TYPES[cell["how"]]
+            if national:
+                status = "sum_of_measured_states"
+            bounded = cell["low"] is not None
+            records.append(row(region, year, EXTENT, spec, number(cell["value"]),
+                               number(cell["low"]) if bounded else "", number(cell["high"]) if bounded else "",
+                               mtype, status, cell["source"], period=cell["period"], note=cell["note"],
+                               reported=cell["reported"]))
 
             # derived from extent
+            derived_type = "derived_from_verified" if mtype == "observed" else mtype
             for pid, spec in specs.items():
                 if spec["forecast"] != "derived_from_extent":
                     continue
-                if extent is None:
-                    records.append(row(region, year, pid, spec, note="No extent survey value."))
-                    continue
-                value, low, high = derived_values(extent, spec, coefficients)
+                value, low, high = derived_values(cell["value"], spec, coefficients)
+                if bounded:
+                    low = derived_values(cell["low"], spec, coefficients)[0]
+                    top = derived_values(cell["high"], spec, coefficients)
+                    high = top[0] if top[2] is None else top[2]
                 records.append(row(
                     region, year, pid, spec, number(value), "" if low is None else number(low),
-                    "" if high is None else number(high), "derived_from_verified", "derived", extent_source,
+                    "" if high is None else number(high), derived_type, status, cell["source"],
                     coefficients[spec["coefficient"]],
-                    note=" ".join(filter(None, [extent_note, spec.get("caveat")]))))
+                    note=" ".join(filter(None, [cell["note"], spec.get("caveat")]))))
 
             # trees outside forests
             pid, spec = "prosopis_trees_outside_forest_millions", None
@@ -300,16 +380,23 @@ def build():
                 records.append(row(region, year, pid, spec))
 
             # species richness coefficient
-            pid = "native_species_richness_loss_pct"
+            pid = RICHNESS
             spec = specs[pid]
             study = coefficients[pid].get(region)
+            mean_value = abs(float(study_mean["value"]))
             if study:
                 records.append(row(region, year, pid, spec, number(study["value"]), mtype="peer_reviewed_coefficient",
                                    status="static_coefficient", source=study, period=f"study year {study['study_year']}",
                                    note=f"{study['site']}; not an observation for this year."))
+            elif data_class == "zero":
+                records.append(row(region, year, pid, spec, "0", mtype="verified_ecological_zero",
+                                   status="ecological_zero", source=cells[region][year]["source"],
+                                   note="No Kikar recorded, so no loss is attributed to it."))
             else:
-                note = "The study's 56% is a mean of three sites, not a national value." if national else ""
-                records.append(row(region, year, pid, spec, note=note))
+                records.append(row(region, year, pid, spec, number(mean_value), mtype="interpolated_from_verified",
+                                   status="proxy_estimate", source=cite(study_mean),
+                                   note=f"The study's overall figure ({mean_value:g}%) used as a stand-in; there is no "
+                                        "study site here."))
 
     order = list(specs)
     regions = STATES + [NATIONAL]
@@ -321,13 +408,26 @@ def build():
     with open(os.path.join(VERIFIED, "sources_catalog.json"), encoding="utf-8") as handle:
         catalog_meta = json.load(handle)
     metadata = {
-        "system_version": "4.0.0",
+        "system_version": "5.0.0",
         "species": catalog_meta["species"],
         "historical_start_year": 2015, "historical_end_year": 2025,
         "forecast_start_year": 2026, "forecast_max_year": 2050,
         "national_region": NATIONAL,
         "states": [{"state": s, "zone": STATE_ZONE[s]} for s in STATES],
         "comparability_warning": catalog_meta["edition_comparability"],
+        "state_classes": classes,
+        "reconciliation": {
+            "reference_edition": reconcile.REFERENCE_EDITION,
+            "edition_factors": {str(k): v for k, v in sorted(factors.items())},
+            "survey_occupancy": [{"survey_year": int(r["survey_year"]), "occupancy": float(r["naive_occupancy"]),
+                                  "grid_cells": int(r["grid_cells_surveyed"]), "used": int(r["survey_year"]) >= 2010}
+                                 for r in occupancy],
+            "occupancy_source_url": occupancy[0]["source_url"],
+            "method": "Each ISFR figure is divided by the median ratio of that edition to ISFR 2019 over invasive "
+                      "species other than Prosopis. Years between figures are interpolated linearly; years outside "
+                      "them follow the national tiger-reserve survey occupancy of Prosopis (2014, 2018, 2022 cycles, "
+                      "held flat after 2022).",
+        },
         "parameters": specs,
         "coefficients": coefficients,
         "reference_area_sq_km": areas,

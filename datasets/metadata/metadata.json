@@ -1,5 +1,5 @@
 {
- "system_version": "4.0.0",
+ "system_version": "5.0.0",
  "species": "Prosopis juliflora (Sw.) DC. (synonym Neltuma juliflora)",
  "historical_start_year": 2015,
  "historical_end_year": 2025,
@@ -120,7 +120,506 @@
    "zone": "East"
   }
  ],
- "comparability_warning": "ISFR invasive-extent estimates are not like-for-like between editions. From 2019 to 2021 all 20 estimates checked (five species each in Andhra Pradesh, Gujarat, Haryana and Rajasthan) fell to 49-57% of the 2019 value, which points to a change of method or scaling rather than of vegetation. Changes from 2021 to 2023 are large and uneven. Growth rates computed across editions are unreliable.",
+ "comparability_warning": "ISFR invasive-extent estimates are not like-for-like between editions. From 2019 to 2021 all 20 estimates checked (five species each in Andhra Pradesh, Gujarat, Haryana and Rajasthan) fell to 49-57% of the 2019 value, which points to a change of method or scaling rather than of vegetation. Across 89 non-Prosopis estimates in all 28 states, 2023 figures are also typically about twice the 2019 figures, with a wide spread. Raw editions must not be compared directly; the modelled series divides each edition by the typical shift measured on other species (isfr_invasive_tables.csv), which is an adjustment, not a measurement.",
+ "state_classes": {
+  "Andhra Pradesh": {
+   "data_class": "measured",
+   "evidence": "Published invaded extent in ISFR 2019, 2021.",
+   "gbif_records_2015_2025": 146,
+   "published_extent_sq_km": {
+    "2019": 94.0,
+    "2021": 46.0
+   },
+   "reporting_limit": {
+    "limit": 39.686821206155955,
+    "edition": 2023,
+    "published": 86.24,
+    "rank": 5,
+    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf",
+    "source_locator": "PDF page 50",
+    "publication_year": 2023
+   }
+  },
+  "Arunachal Pradesh": {
+   "data_class": "zero",
+   "evidence": "No GBIF occurrence record 2015-2025 and not listed in the state's ISFR invasive tables. Absence of records, not a survey showing absence.",
+   "gbif_records_2015_2025": 0,
+   "published_extent_sq_km": {},
+   "reporting_limit": {
+    "limit": 90.0,
+    "edition": 2019,
+    "published": 90.0,
+    "rank": 5,
+    "source_url": "https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-arunachal-pradesh.pdf",
+    "source_locator": "PDF page 10 of the state chapter",
+    "publication_year": 2019
+   }
+  },
+  "Assam": {
+   "data_class": "zero",
+   "evidence": "No GBIF occurrence record 2015-2025 and not listed in the state's ISFR invasive tables. Absence of records, not a survey showing absence.",
+   "gbif_records_2015_2025": 0,
+   "published_extent_sq_km": {},
+   "reporting_limit": {
+    "limit": 39.40150315017478,
+    "edition": 2023,
+    "published": 85.62,
+    "rank": 5,
+    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf",
+    "source_locator": "PDF page 73",
+    "publication_year": 2023
+   }
+  },
+  "Bihar": {
+   "data_class": "estimate",
+   "evidence": "Prosopis juliflora is reported in the state (FAO technical manual cited in a search summary); no area published.",
+   "gbif_records_2015_2025": 0,
+   "published_extent_sq_km": {},
+   "reporting_limit": {
+    "limit": 8.177583636750827,
+    "edition": 2023,
+    "published": 17.77,
+    "rank": 5,
+    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf",
+    "source_locator": "PDF page 84",
+    "publication_year": 2023
+   }
+  },
+  "Chhattisgarh": {
+   "data_class": "estimate",
+   "evidence": "1 GBIF occurrence records 2015-2025, but no published area.",
+   "gbif_records_2015_2025": 1,
+   "published_extent_sq_km": {},
+   "reporting_limit": {
+    "limit": 318.9027523126386,
+    "edition": 2023,
+    "published": 692.98,
+    "rank": 5,
+    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf",
+    "source_locator": "PDF page 95",
+    "publication_year": 2023
+   }
+  },
+  "Goa": {
+   "data_class": "zero",
+   "evidence": "No GBIF occurrence record 2015-2025 and not listed in the state's ISFR invasive tables. Absence of records, not a survey showing absence.",
+   "gbif_records_2015_2025": 0,
+   "published_extent_sq_km": {},
+   "reporting_limit": {
+    "limit": 1.0,
+    "edition": 2019,
+    "published": 1.0,
+    "rank": 5,
+    "source_url": "https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-goa.pdf",
+    "source_locator": "PDF page 9 of the state chapter",
+    "publication_year": 2019
+   }
+  },
+  "Gujarat": {
+   "data_class": "measured",
+   "evidence": "Published invaded extent in ISFR 2019, 2021.",
+   "gbif_records_2015_2025": 127,
+   "published_extent_sq_km": {
+    "2019": 290.0,
+    "2021": 143.0
+   },
+   "reporting_limit": {
+    "limit": 61.292761090537006,
+    "edition": 2023,
+    "published": 133.19,
+    "rank": 5,
+    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf",
+    "source_locator": "PDF page 121",
+    "publication_year": 2023
+   }
+  },
+  "Haryana": {
+   "data_class": "measured",
+   "evidence": "Published invaded extent in ISFR 2019, 2021, 2023.",
+   "gbif_records_2015_2025": 8,
+   "published_extent_sq_km": {
+    "2019": 54.0,
+    "2021": 29.0,
+    "2023": 61.3
+   },
+   "reporting_limit": {
+    "limit": 3.8932108929044458,
+    "edition": 2023,
+    "published": 8.46,
+    "rank": 5,
+    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf",
+    "source_locator": "PDF page 132",
+    "publication_year": 2023
+   }
+  },
+  "Himachal Pradesh": {
+   "data_class": "zero",
+   "evidence": "No GBIF occurrence record 2015-2025 and not listed in the state's ISFR invasive tables. Absence of records, not a survey showing absence.",
+   "gbif_records_2015_2025": 0,
+   "published_extent_sq_km": {},
+   "reporting_limit": {
+    "limit": 29.0,
+    "edition": 2019,
+    "published": 29.0,
+    "rank": 5,
+    "source_url": "https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-himachal-pradesh.pdf",
+    "source_locator": "PDF page 10 of the state chapter",
+    "publication_year": 2019
+   }
+  },
+  "Jharkhand": {
+   "data_class": "estimate",
+   "evidence": "Prosopis juliflora is listed among forest invaders in Jharkhand inventory studies; no area published.",
+   "gbif_records_2015_2025": 0,
+   "published_extent_sq_km": {},
+   "reporting_limit": {
+    "limit": 6.0,
+    "edition": 2019,
+    "published": 6.0,
+    "rank": 5,
+    "source_url": "https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-jharkhand.pdf",
+    "source_locator": "PDF page 9 of the state chapter",
+    "publication_year": 2019
+   }
+  },
+  "Karnataka": {
+   "data_class": "estimate",
+   "evidence": "26 GBIF occurrence records 2015-2025, but no published area.",
+   "gbif_records_2015_2025": 26,
+   "published_extent_sq_km": {},
+   "reporting_limit": {
+    "limit": 46.54365835796166,
+    "edition": 2023,
+    "published": 101.14,
+    "rank": 5,
+    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf",
+    "source_locator": "PDF page 176",
+    "publication_year": 2023
+   }
+  },
+  "Kerala": {
+   "data_class": "estimate",
+   "evidence": "37 GBIF occurrence records 2015-2025, but no published area.",
+   "gbif_records_2015_2025": 37,
+   "published_extent_sq_km": {},
+   "reporting_limit": {
+    "limit": 7.284814235777468,
+    "edition": 2023,
+    "published": 15.83,
+    "rank": 5,
+    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf",
+    "source_locator": "PDF page 190",
+    "publication_year": 2023
+   }
+  },
+  "Madhya Pradesh": {
+   "data_class": "estimate",
+   "evidence": "4 GBIF occurrence records 2015-2025, but no published area.",
+   "gbif_records_2015_2025": 4,
+   "published_extent_sq_km": {},
+   "reporting_limit": {
+    "limit": 176.501430953259,
+    "edition": 2023,
+    "published": 383.54,
+    "rank": 5,
+    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf",
+    "source_locator": "PDF page 208",
+    "publication_year": 2023
+   }
+  },
+  "Maharashtra": {
+   "data_class": "estimate",
+   "evidence": "24 GBIF occurrence records 2015-2025, but no published area.",
+   "gbif_records_2015_2025": 24,
+   "published_extent_sq_km": {},
+   "reporting_limit": {
+    "limit": 145.0,
+    "edition": 2019,
+    "published": 145.0,
+    "rank": 5,
+    "source_url": "https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-maharashtra.pdf",
+    "source_locator": "PDF page 10 of the state chapter",
+    "publication_year": 2019
+   }
+  },
+  "Manipur": {
+   "data_class": "zero",
+   "evidence": "No GBIF occurrence record 2015-2025 and not listed in the state's ISFR invasive tables. Absence of records, not a survey showing absence.",
+   "gbif_records_2015_2025": 0,
+   "published_extent_sq_km": {},
+   "reporting_limit": {
+    "limit": 15.0,
+    "edition": 2019,
+    "published": 15.0,
+    "rank": 3,
+    "source_url": "https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-manipur.pdf",
+    "source_locator": "PDF page 10 of the state chapter",
+    "publication_year": 2019
+   }
+  },
+  "Meghalaya": {
+   "data_class": "zero",
+   "evidence": "No GBIF occurrence record 2015-2025 and not listed in the state's ISFR invasive tables. Absence of records, not a survey showing absence.",
+   "gbif_records_2015_2025": 0,
+   "published_extent_sq_km": {},
+   "reporting_limit": {
+    "limit": 1.0,
+    "edition": 2019,
+    "published": 1.0,
+    "rank": 4,
+    "source_url": "https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-meghalaya.pdf",
+    "source_locator": "PDF page 9 of the state chapter",
+    "publication_year": 2019
+   }
+  },
+  "Mizoram": {
+   "data_class": "zero",
+   "evidence": "No GBIF occurrence record 2015-2025 and not listed in the state's ISFR invasive tables. Absence of records, not a survey showing absence.",
+   "gbif_records_2015_2025": 0,
+   "published_extent_sq_km": {},
+   "reporting_limit": {
+    "limit": 5.0,
+    "edition": 2019,
+    "published": 5.0,
+    "rank": 3,
+    "source_url": "https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-mizoram.pdf",
+    "source_locator": "PDF page 9 of the state chapter",
+    "publication_year": 2019
+   }
+  },
+  "Nagaland": {
+   "data_class": "zero",
+   "evidence": "No GBIF occurrence record 2015-2025 and not listed in the state's ISFR invasive tables. Absence of records, not a survey showing absence.",
+   "gbif_records_2015_2025": 0,
+   "published_extent_sq_km": {},
+   "reporting_limit": {
+    "limit": 2.0,
+    "edition": 2019,
+    "published": 2.0,
+    "rank": 4,
+    "source_url": "https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-nagaland.pdf",
+    "source_locator": "PDF page 10 of the state chapter",
+    "publication_year": 2019
+   }
+  },
+  "Odisha": {
+   "data_class": "estimate",
+   "evidence": "3 GBIF occurrence records 2015-2025, but no published area.",
+   "gbif_records_2015_2025": 3,
+   "published_extent_sq_km": {},
+   "reporting_limit": {
+    "limit": 15.0,
+    "edition": 2019,
+    "published": 15.0,
+    "rank": 5,
+    "source_url": "https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-odisha.pdf",
+    "source_locator": "PDF page 10 of the state chapter",
+    "publication_year": 2019
+   }
+  },
+  "Punjab": {
+   "data_class": "measured",
+   "evidence": "Published invaded extent in ISFR 2023.",
+   "gbif_records_2015_2025": 2,
+   "published_extent_sq_km": {
+    "2023": 43.09
+   },
+   "reporting_limit": {
+    "limit": 9.282040627645706,
+    "edition": 2023,
+    "published": 20.17,
+    "rank": 5,
+    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf",
+    "source_locator": "PDF page 278",
+    "publication_year": 2023
+   }
+  },
+  "Rajasthan": {
+   "data_class": "measured",
+   "evidence": "Published invaded extent in ISFR 2019, 2021, 2023.",
+   "gbif_records_2015_2025": 122,
+   "published_extent_sq_km": {
+    "2019": 162.0,
+    "2021": 83.0,
+    "2023": 642.73
+   },
+   "reporting_limit": {
+    "limit": 55.0,
+    "edition": 2019,
+    "published": 55.0,
+    "rank": 5,
+    "source_url": "https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-rajasthan.pdf",
+    "source_locator": "PDF page 11 of the state chapter",
+    "publication_year": 2019
+   }
+  },
+  "Sikkim": {
+   "data_class": "zero",
+   "evidence": "No GBIF occurrence record 2015-2025 and not listed in the state's ISFR invasive tables. Absence of records, not a survey showing absence.",
+   "gbif_records_2015_2025": 0,
+   "published_extent_sq_km": {},
+   "reporting_limit": {
+    "limit": 1.0,
+    "edition": 2019,
+    "published": 1.0,
+    "rank": 5,
+    "source_url": "https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-sikkim.pdf",
+    "source_locator": "PDF page 9 of the state chapter",
+    "publication_year": 2019
+   }
+  },
+  "Tamil Nadu": {
+   "data_class": "measured",
+   "evidence": "Published invaded extent in ISFR 2023.",
+   "gbif_records_2015_2025": 213,
+   "published_extent_sq_km": {
+    "2023": 166.42
+   },
+   "reporting_limit": {
+    "limit": 51.1271548701754,
+    "edition": 2023,
+    "published": 111.1,
+    "rank": 5,
+    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf",
+    "source_locator": "PDF page 311",
+    "publication_year": 2023
+   }
+  },
+  "Telangana": {
+   "data_class": "estimate",
+   "evidence": "70 GBIF occurrence records 2015-2025, but no published area.",
+   "gbif_records_2015_2025": 70,
+   "published_extent_sq_km": {},
+   "reporting_limit": {
+    "limit": 39.04255462813394,
+    "edition": 2023,
+    "published": 84.84,
+    "rank": 5,
+    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf",
+    "source_locator": "PDF page 322",
+    "publication_year": 2023
+   }
+  },
+  "Tripura": {
+   "data_class": "zero",
+   "evidence": "No GBIF occurrence record 2015-2025 and not listed in the state's ISFR invasive tables. Absence of records, not a survey showing absence.",
+   "gbif_records_2015_2025": 0,
+   "published_extent_sq_km": {},
+   "reporting_limit": {
+    "limit": 3.0,
+    "edition": 2019,
+    "published": 3.0,
+    "rank": 5,
+    "source_url": "https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-tripura.pdf",
+    "source_locator": "PDF page 10 of the state chapter",
+    "publication_year": 2019
+   }
+  },
+  "Uttar Pradesh": {
+   "data_class": "measured",
+   "evidence": "Published invaded extent in ISFR 2023.",
+   "gbif_records_2015_2025": 88,
+   "published_extent_sq_km": {
+    "2023": 448.92
+   },
+   "reporting_limit": {
+    "limit": 29.148460751367328,
+    "edition": 2023,
+    "published": 63.34,
+    "rank": 5,
+    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf",
+    "source_locator": "PDF page 344",
+    "publication_year": 2023
+   }
+  },
+  "Uttarakhand": {
+   "data_class": "zero",
+   "evidence": "No GBIF occurrence record 2015-2025 and not listed in the state's ISFR invasive tables. Absence of records, not a survey showing absence.",
+   "gbif_records_2015_2025": 0,
+   "published_extent_sq_km": {},
+   "reporting_limit": {
+    "limit": 28.702076050880645,
+    "edition": 2023,
+    "published": 62.37,
+    "rank": 5,
+    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf",
+    "source_locator": "PDF page 355",
+    "publication_year": 2023
+   }
+  },
+  "West Bengal": {
+   "data_class": "estimate",
+   "evidence": "38 GBIF occurrence records 2015-2025, but no published area.",
+   "gbif_records_2015_2025": 38,
+   "published_extent_sq_km": {},
+   "reporting_limit": {
+    "limit": 13.0,
+    "edition": 2019,
+    "published": 13.0,
+    "rank": 5,
+    "source_url": "https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-west-bengal.pdf",
+    "source_locator": "PDF page 10 of the state chapter",
+    "publication_year": 2019
+   }
+  }
+ },
+ "reconciliation": {
+  "reference_edition": 2019,
+  "edition_factors": {
+   "2019": {
+    "factor": 1.0,
+    "n_pairs": 0,
+    "lower_quartile": 1.0,
+    "upper_quartile": 1.0
+   },
+   "2021": {
+    "factor": 0.5028676021964612,
+    "n_pairs": 16,
+    "lower_quartile": 0.4900247524752475,
+    "upper_quartile": 0.5230967486122126
+   },
+   "2023": {
+    "factor": 2.1730135440180587,
+    "n_pairs": 89,
+    "lower_quartile": 1.2128055555555555,
+    "upper_quartile": 3.6025431822800247
+   }
+  },
+  "survey_occupancy": [
+   {
+    "survey_year": 2006,
+    "occupancy": 0.41856,
+    "grid_cells": 21703,
+    "used": false
+   },
+   {
+    "survey_year": 2010,
+    "occupancy": 0.220753,
+    "grid_cells": 21703,
+    "used": true
+   },
+   {
+    "survey_year": 2014,
+    "occupancy": 0.264526,
+    "grid_cells": 21703,
+    "used": true
+   },
+   {
+    "survey_year": 2018,
+    "occupancy": 0.21679,
+    "grid_cells": 21703,
+    "used": true
+   },
+   {
+    "survey_year": 2022,
+    "occupancy": 0.227342,
+    "grid_cells": 21703,
+    "used": true
+   }
+  ],
+  "occupancy_source_url": "https://doi.org/10.5281/zenodo.17287410",
+  "method": "Each ISFR figure is divided by the median ratio of that edition to ISFR 2019 over invasive species other than Prosopis. Years between figures are interpolated linearly; years outside them follow the national tiger-reserve survey occupancy of Prosopis (2014, 2018, 2022 cycles, held flat after 2022)."
+ },
  "parameters": {
   "prosopis_invaded_extent_sq_km": {
    "name": "Kikar Invaded Extent (inside forest area)",
@@ -129,14 +628,18 @@
    "domain": "Spread",
    "measurement_type": "observed",
    "forecast": "extent",
-   "formula": "Published ISFR estimate inside Recorded Forest Area / Green Wash. All-India = sum of the states with comparable first and last surveys (derived_from_verified).",
+   "plain_name": "Area covered by Kikar",
+   "formula": "ISFR figures divided by the typical shift of their edition (2019 scale), interpolated between surveys and shaped by national survey occupancy outside them; half the reporting limit where Kikar is documented without an area; zero where there is no record. All-India = sum of the states with a published figure.",
    "source": "Forest Survey of India, India State of Forest Report",
    "citations": [
     "isfr2019_v2",
     "isfr2021",
-    "isfr2023_v2"
+    "isfr2023_v2",
+    "mungi2025",
+    "gbif"
    ],
-   "category": "driver"
+   "category": "driver",
+   "active": true
   },
   "prosopis_trees_outside_forest_millions": {
    "name": "Kikar Trees Outside Forests",
@@ -152,7 +655,9 @@
     "isfr2023_v1",
     "isfr2023_v2"
    ],
-   "category": "driver"
+   "category": "driver",
+   "active": false,
+   "plain_name": "Kikar trees on farms and towns"
   },
   "prosopis_gbif_occurrences": {
    "name": "Kikar GBIF Occurrence Records",
@@ -167,13 +672,16 @@
    "citations": [
     "gbif"
    ],
-   "category": "driver"
+   "category": "driver",
+   "active": false,
+   "plain_name": "Public sighting records"
   },
   "prosopis_aboveground_biomass_tonnes": {
    "name": "Kikar Above-ground Biomass",
    "polarity": "positive",
    "unit": "tonnes",
    "domain": "Biomass & Carbon",
+   "plain_name": "Wood and plant matter in Kikar",
    "measurement_type": "derived_from_verified",
    "forecast": "derived_from_extent",
    "coefficient": "aboveground_biomass_t_per_ha",
@@ -182,13 +690,15 @@
    "citations": [
     "akilprasath2024"
    ],
-   "category": "positive"
+   "category": "positive",
+   "active": true
   },
   "prosopis_carbon_stock_tonnes_c": {
    "name": "Kikar Vegetation Carbon Stock",
    "polarity": "positive",
    "unit": "tonnes C",
    "domain": "Biomass & Carbon",
+   "plain_name": "Carbon stored in Kikar",
    "measurement_type": "derived_from_verified",
    "forecast": "derived_from_extent",
    "coefficient": "carbon_stock_t_c_per_ha",
@@ -197,7 +707,8 @@
    "citations": [
     "akilprasath2024"
    ],
-   "category": "positive"
+   "category": "positive",
+   "active": true
   },
   "prosopis_agroforestry_stem_stock_millions": {
    "name": "Kikar Agroforestry Stem Stock",
@@ -211,7 +722,9 @@
    "citations": [
     "isfr2023_v1"
    ],
-   "category": "positive"
+   "category": "positive",
+   "active": false,
+   "plain_name": "Kikar stems on farmland"
   },
   "native_species_richness_loss_pct": {
    "name": "Native Understory Species Richness Loss",
@@ -220,34 +733,39 @@
    "domain": "Biodiversity",
    "measurement_type": "peer_reviewed_coefficient",
    "forecast": "static",
-   "formula": "Lower understory species richness under Kikar canopy than in open areas. A time-invariant study coefficient (field sites sampled 2008-2010), not an annual observation.",
+   "plain_name": "Fewer native plant kinds under Kikar",
+   "formula": "Lower understory species richness under Kikar canopy than in open areas. A time-invariant study coefficient (field sites sampled 2008-2010), not an annual observation. States without a study site use the study's overall figure as a stand-in; zero where Kikar has no record.",
    "source": "Kaur et al. 2012",
    "citations": [
     "kaur2012"
    ],
-   "category": "negative"
+   "category": "negative",
+   "active": true
   },
   "prosopis_soil_erosion_tonnes_per_yr": {
-   "name": "Soil Erosion on Kikar Land (modelled, gross)",
-   "polarity": "negative",
+   "name": "Soil Loss on Kikar Land (background, not a Kikar harm)",
+   "polarity": "context",
    "unit": "tonnes/year",
    "domain": "Soil & Water",
+   "plain_name": "Soil washed off land under Kikar (not caused by Kikar)",
    "measurement_type": "derived_from_verified",
    "forecast": "derived_from_extent",
    "coefficient": "soil_erosion_t_per_ha_yr",
    "formula": "extent_sq_km x 100 ha x 7.52 t/ha/yr",
-   "caveat": "Gross modelled (RUSLE) erosion on land under P. juliflora stands, not erosion caused by the plant: the source found it LOWER than in the comparison forest.",
+   "caveat": "Modelled (RUSLE) soil loss on land under P. juliflora stands. It is NOT a harm caused by Kikar: the source study found it lower than in the comparison forest. Shown as background only.",
    "source": "ISFR extent x Akil Prasath et al. 2024",
    "citations": [
     "akilprasath2024"
    ],
-   "category": "negative"
+   "category": "context",
+   "active": true
   },
   "prosopis_water_consumption_bcm_yr": {
    "name": "Kikar Water Consumption",
    "polarity": "negative",
    "unit": "BCM/year",
    "domain": "Soil & Water",
+   "plain_name": "Water used up by Kikar",
    "measurement_type": "derived_from_verified",
    "forecast": "derived_from_extent",
    "coefficient": "water_use_mm_per_year",
@@ -257,7 +775,8 @@
    "citations": [
     "shiferaw2021"
    ],
-   "category": "negative"
+   "category": "negative",
+   "active": true
   }
  },
  "coefficients": {
@@ -276,7 +795,7 @@
    "unit": "t C/ha",
    "uncertainty": "SD 20.6",
    "geography": "50 monodominant stands, six central Tamil Nadu districts",
-   "record_id": "PJ-00895",
+   "record_id": "PJ-00897",
    "source_name": "Characterization of carbon fluxes, stock and nutrients in the sacred forest groves and invasive vegetation stands within the human dominated landscapes of a tropical semi-arid region",
    "source_url": "https://doi.org/10.1038/s41598-024-55294-0",
    "publication_year": 2024
@@ -286,11 +805,11 @@
    "unit": "t/ha/year",
    "uncertainty": "SD 2.55",
    "geography": "50 monodominant stands, six central Tamil Nadu districts",
-   "record_id": "PJ-00762",
+   "record_id": "PJ-00764",
    "source_name": "Characterization of carbon fluxes, stock and nutrients in the sacred forest groves and invasive vegetation stands within the human dominated landscapes of a tropical semi-arid region",
    "source_url": "https://doi.org/10.1038/s41598-024-55294-0",
    "publication_year": 2024,
-   "caveat": "Gross modelled (RUSLE) erosion on land under P. juliflora stands, not erosion caused by the plant: the source found it LOWER than in the comparison forest."
+   "caveat": "Modelled (RUSLE) soil loss on land under P. juliflora stands. It is NOT a harm caused by Kikar: the source study found it lower than in the comparison forest. Shown as background only."
   },
   "water_use_mm_per_year": {
    "low": 1241.0,
@@ -298,7 +817,7 @@
    "unit": "mm/year",
    "uncertainty": "",
    "geography": "Afar Region, Ethiopia",
-   "record_id": "PJ-00049",
+   "record_id": "PJ-00051",
    "source_name": "Water use of Prosopis juliflora and its impacts on catchment water budget and rural livelihoods in Afar Region, Ethiopia",
    "source_url": "https://doi.org/10.1038/s41598-021-81776-6",
    "publication_year": 2021,
@@ -309,7 +828,7 @@
    "unit": "mm/year",
    "uncertainty": "",
    "geography": "Afar Region, Ethiopia",
-   "record_id": "PJ-00898",
+   "record_id": "PJ-00900",
    "source_name": "Water use of Prosopis juliflora and its impacts on catchment water budget and rural livelihoods in Afar Region, Ethiopia",
    "source_url": "https://doi.org/10.1038/s41598-021-81776-6",
    "publication_year": 2021,
@@ -320,7 +839,7 @@
     "value": 54.0,
     "study_year": 2008,
     "site": "Kutch site",
-    "record_id": "PJ-00892",
+    "record_id": "PJ-00894",
     "source_name": "Community Impacts of Prosopis juliflora Invasion: Biogeographic and Congeneric Comparisons",
     "source_url": "https://doi.org/10.1371/journal.pone.0044966",
     "publication_year": 2012
@@ -329,7 +848,7 @@
     "value": 63.0,
     "study_year": 2010,
     "site": "Deer Park, Patiala",
-    "record_id": "PJ-00893",
+    "record_id": "PJ-00895",
     "source_name": "Community Impacts of Prosopis juliflora Invasion: Biogeographic and Congeneric Comparisons",
     "source_url": "https://doi.org/10.1371/journal.pone.0044966",
     "publication_year": 2012
@@ -338,7 +857,7 @@
     "value": 78.0,
     "study_year": 2010,
     "site": "Jaipur site",
-    "record_id": "PJ-00894",
+    "record_id": "PJ-00896",
     "source_name": "Community Impacts of Prosopis juliflora Invasion: Biogeographic and Congeneric Comparisons",
     "source_url": "https://doi.org/10.1371/journal.pone.0044966",
     "publication_year": 2012
@@ -348,203 +867,203 @@
  "reference_area_sq_km": {
   "All-India": {
    "value": 3287469.0,
-   "record_id": "PJ-00730",
+   "record_id": "PJ-00732",
    "source_name": "India State of Forest Report 2023, Volume I",
    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
    "publication_year": 2023
   },
   "Andhra Pradesh": {
    "value": 162923.0,
-   "record_id": "PJ-00731",
+   "record_id": "PJ-00733",
    "source_name": "India State of Forest Report 2023, Volume I",
    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
    "publication_year": 2023
   },
   "Arunachal Pradesh": {
    "value": 83743.0,
-   "record_id": "PJ-00732",
+   "record_id": "PJ-00734",
    "source_name": "India State of Forest Report 2023, Volume I",
    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
    "publication_year": 2023
   },
   "Assam": {
    "value": 78438.0,
-   "record_id": "PJ-00733",
+   "record_id": "PJ-00735",
    "source_name": "India State of Forest Report 2023, Volume I",
    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
    "publication_year": 2023
   },
   "Bihar": {
    "value": 94163.0,
-   "record_id": "PJ-00734",
+   "record_id": "PJ-00736",
    "source_name": "India State of Forest Report 2023, Volume I",
    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
    "publication_year": 2023
   },
   "Chhattisgarh": {
    "value": 135192.0,
-   "record_id": "PJ-00735",
+   "record_id": "PJ-00737",
    "source_name": "India State of Forest Report 2023, Volume I",
    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
    "publication_year": 2023
   },
   "Goa": {
    "value": 3702.0,
-   "record_id": "PJ-00736",
+   "record_id": "PJ-00738",
    "source_name": "India State of Forest Report 2023, Volume I",
    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
    "publication_year": 2023
   },
   "Gujarat": {
    "value": 196244.0,
-   "record_id": "PJ-00737",
+   "record_id": "PJ-00739",
    "source_name": "India State of Forest Report 2023, Volume I",
    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
    "publication_year": 2023
   },
   "Haryana": {
    "value": 44212.0,
-   "record_id": "PJ-00738",
+   "record_id": "PJ-00740",
    "source_name": "India State of Forest Report 2023, Volume I",
    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
    "publication_year": 2023
   },
   "Himachal Pradesh": {
    "value": 55673.0,
-   "record_id": "PJ-00739",
+   "record_id": "PJ-00741",
    "source_name": "India State of Forest Report 2023, Volume I",
    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
    "publication_year": 2023
   },
   "Jharkhand": {
    "value": 79716.0,
-   "record_id": "PJ-00740",
+   "record_id": "PJ-00742",
    "source_name": "India State of Forest Report 2023, Volume I",
    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
    "publication_year": 2023
   },
   "Karnataka": {
    "value": 191791.0,
-   "record_id": "PJ-00741",
+   "record_id": "PJ-00743",
    "source_name": "India State of Forest Report 2023, Volume I",
    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
    "publication_year": 2023
   },
   "Kerala": {
    "value": 38852.0,
-   "record_id": "PJ-00742",
+   "record_id": "PJ-00744",
    "source_name": "India State of Forest Report 2023, Volume I",
    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
    "publication_year": 2023
   },
   "Madhya Pradesh": {
    "value": 308252.0,
-   "record_id": "PJ-00743",
+   "record_id": "PJ-00745",
    "source_name": "India State of Forest Report 2023, Volume I",
    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
    "publication_year": 2023
   },
   "Maharashtra": {
    "value": 307713.0,
-   "record_id": "PJ-00744",
+   "record_id": "PJ-00746",
    "source_name": "India State of Forest Report 2023, Volume I",
    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
    "publication_year": 2023
   },
   "Manipur": {
    "value": 22327.0,
-   "record_id": "PJ-00745",
+   "record_id": "PJ-00747",
    "source_name": "India State of Forest Report 2023, Volume I",
    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
    "publication_year": 2023
   },
   "Meghalaya": {
    "value": 22429.0,
-   "record_id": "PJ-00746",
+   "record_id": "PJ-00748",
    "source_name": "India State of Forest Report 2023, Volume I",
    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
    "publication_year": 2023
   },
   "Mizoram": {
    "value": 21081.0,
-   "record_id": "PJ-00747",
+   "record_id": "PJ-00749",
    "source_name": "India State of Forest Report 2023, Volume I",
    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
    "publication_year": 2023
   },
   "Nagaland": {
    "value": 16579.0,
-   "record_id": "PJ-00748",
+   "record_id": "PJ-00750",
    "source_name": "India State of Forest Report 2023, Volume I",
    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
    "publication_year": 2023
   },
   "Odisha": {
    "value": 155707.0,
-   "record_id": "PJ-00749",
+   "record_id": "PJ-00751",
    "source_name": "India State of Forest Report 2023, Volume I",
    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
    "publication_year": 2023
   },
   "Punjab": {
    "value": 50362.0,
-   "record_id": "PJ-00750",
+   "record_id": "PJ-00752",
    "source_name": "India State of Forest Report 2023, Volume I",
    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
    "publication_year": 2023
   },
   "Rajasthan": {
    "value": 342239.0,
-   "record_id": "PJ-00751",
+   "record_id": "PJ-00753",
    "source_name": "India State of Forest Report 2023, Volume I",
    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
    "publication_year": 2023
   },
   "Sikkim": {
    "value": 7096.0,
-   "record_id": "PJ-00752",
+   "record_id": "PJ-00754",
    "source_name": "India State of Forest Report 2023, Volume I",
    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
    "publication_year": 2023
   },
   "Tamil Nadu": {
    "value": 130060.0,
-   "record_id": "PJ-00753",
+   "record_id": "PJ-00755",
    "source_name": "India State of Forest Report 2023, Volume I",
    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
    "publication_year": 2023
   },
   "Telangana": {
    "value": 112122.0,
-   "record_id": "PJ-00754",
+   "record_id": "PJ-00756",
    "source_name": "India State of Forest Report 2023, Volume I",
    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
    "publication_year": 2023
   },
   "Tripura": {
    "value": 10486.0,
-   "record_id": "PJ-00755",
+   "record_id": "PJ-00757",
    "source_name": "India State of Forest Report 2023, Volume I",
    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
    "publication_year": 2023
   },
   "Uttar Pradesh": {
    "value": 240928.0,
-   "record_id": "PJ-00756",
+   "record_id": "PJ-00758",
    "source_name": "India State of Forest Report 2023, Volume I",
    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
    "publication_year": 2023
   },
   "Uttarakhand": {
    "value": 53483.0,
-   "record_id": "PJ-00757",
+   "record_id": "PJ-00759",
    "source_name": "India State of Forest Report 2023, Volume I",
    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
    "publication_year": 2023
   },
   "West Bengal": {
    "value": 88752.0,
-   "record_id": "PJ-00758",
+   "record_id": "PJ-00760",
    "source_name": "India State of Forest Report 2023, Volume I",
    "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
    "publication_year": 2023

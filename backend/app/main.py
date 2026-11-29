@@ -7,10 +7,10 @@ from app import analytics
 from app.data.store import ROOT, Store
 from app.schemas.schemas import (DayZeroResponse, KikarGrowthResponse, ModelType, PredictionRequest,
                                  PredictionResponse, SourcesResponse)
-from app.forecasting.model import (MIN_MODEL_YEARS, models_applicable, parameter_result, predict_parameters,
-                                   get_parameter_full_trajectory, _forecast_series)
+from app.forecasting.backtest import backtest as run_backtest
+from app.forecasting.model import parameter_result, predict_parameters, get_parameter_full_trajectory
 
-VERSION = "4.0.0"
+VERSION = "5.0.0"
 app = FastAPI(title="EcoPredict AI — Verified Prosopis juliflora (Kikar) Impact API", version=VERSION)
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
 
@@ -61,12 +61,13 @@ def get_history(state: str):
     region = _region_or_404(state)
     history = []
     for year in range(2015, 2026):
-        entry = {"state": region, "year": year, "zone": store.zone(region), "details": {}}
+        entry = {"state": region, "year": year, "zone": store.zone(region),
+                 "data_class": store.data_class(region), "details": {}}
         for pid in store.metadata["parameters"]:
             cell = store.cell(region, pid, year)
             entry[pid] = cell["value"]
             entry["details"][pid] = {k: cell[k] for k in (
-                "status", "measurement_type", "value_low", "value_high", "source_name", "source_url",
+                "status", "measurement_type", "value_low", "value_high", "reported_value", "source_name", "source_url",
                 "publication_year", "note")}
         history.append(entry)
     return history
@@ -92,7 +93,7 @@ def _comparison(parameter: str, year: int, model_type: str) -> dict:
         return {"state": region, "zone": store.zone(region), "year": year,
                 **{k: item[k] for k in ("value", "unit", "type", "status", "measurement_type", "cagr_2015_2025_pct",
                                         "n_observed_years", "low_sample_warning", "latest_observed_value",
-                                        "latest_observed_year")}}
+                                        "latest_observed_year", "data_class")}}
 
     rows = [entry(s) for s in store.states]
     rows.sort(key=lambda r: (r["value"] is None, -(r["value"] or 0.0), r["state"]))
@@ -153,28 +154,5 @@ def health_index():
 
 @app.get("/api/backtest")
 def backtest(state: str = Query(...)):
-    """Hold-out accuracy per parameter, reported only where a series is long enough to test."""
-    region = _region_or_404(state)
-    required = MIN_MODEL_YEARS + 1
-    methods = ["naive", "ensemble", "holt", "ridge", "random_forest"]
-    report, errors = {}, {m: [] for m in methods}
-    for pid, spec in store.metadata["parameters"].items():
-        series = store.series(region, pid)
-        years = sorted(series)
-        entry = {"n_observed_years": len(years), "status": "insufficient_data"}
-        if spec["forecast"] in ("none", "static"):
-            entry["status"] = "not_forecast"
-        elif len(years) >= required and models_applicable({y: series[y] for y in years[:-1]}):
-            target = years[-1]
-            train = years[:-1]
-            actual = series[target]
-            for method in methods:
-                predicted = series[train[-1]] if method == "naive" else _forecast_series(
-                    train, [series[y] for y in train], [target], method, [0, None])[target][0]
-                errors[method].append(abs(predicted - actual) / abs(actual) * 100.0)
-            entry["status"] = "tested"
-        report[pid] = entry
-    tested = any(errors["naive"])
-    return {"state": region, "status": "tested" if tested else "insufficient_data",
-            "min_observed_years_required": required, "parameters": report,
-            "mape_pct": {m: (round(sum(v) / len(v), 2) if v else None) for m, v in errors.items()}}
+    """Hold-out accuracy of the area forecasts. See forecasting/backtest.py for what each test means."""
+    return run_backtest(store, _region_or_404(state))

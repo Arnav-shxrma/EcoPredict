@@ -38,7 +38,7 @@ def test_depleting_state_matches_an_independent_calculation():
     growth = growing()
     result = dz.assess(growth, cgwb(), 1241)
     exceed, zero = brute_force(200, growth["cagr_pct"] / 100, 2.0, 10.0, 1241)
-    assert result["day_zero_status"] == "projected"
+    assert result["day_zero_status"] == "projected" and result["risk_class"] == "active_depletion_risk"
     assert result["years_until_kikar_exceeds_net_buffer"] == exceed
     assert result["years_to_cumulative_day_zero"] == result["years_to_day_zero"] == zero
     assert result["day_zero_year"] == 2023 + zero
@@ -66,6 +66,7 @@ def test_published_net_availability_is_preferred():
 def test_non_increasing_kikar_is_not_projected(end):
     result = dz.assess(growing(100.0, end), cgwb(), 1241)
     assert result["day_zero_status"] == "not_projected_non_increasing_kikar"
+    assert result["risk_class"] == "no_projected_depletion"
     assert result["years_to_day_zero"] is None and result["day_zero_year"] is None and result["trajectory"] == []
 
 
@@ -74,6 +75,19 @@ def test_missing_inputs_are_insufficient(series, water):
     result = dz.assess(compute_growth(series), water, 1241)
     assert result["day_zero_status"] == "insufficient_data"
     assert result["years_to_day_zero"] is None and result["day_zero_year"] is None
+
+
+@pytest.mark.parametrize("data_class,status,risk", [
+    ("zero", "no_depletion_zero_kikar", "zero_kikar_water_draw"),
+    ("estimate", "not_assessed_estimate_only", "not_assessed_estimate_only"),
+])
+def test_zero_and_estimate_states_get_no_date(data_class, status, risk):
+    extent = 0.0 if data_class == "zero" else 50.0
+    growth = compute_growth({year: extent for year in range(2015, 2026)}, [], data_class)
+    result = dz.assess(growth, cgwb(), 1241)
+    assert (result["day_zero_status"], result["risk_class"]) == (status, risk)
+    assert result["day_zero_year"] is None and result["trajectory"] == []
+    assert result["kikar_draw_bcm"] == pytest.approx(extent * 1241 / 1e6)
 
 
 def test_beyond_200_years():
@@ -88,17 +102,50 @@ def test_extent_cannot_exceed_land_area():
     assert result["day_zero_status"] == "beyond_200_year_horizon"
 
 
+def test_a_given_area_path_replaces_compound_growth():
+    result = dz.assess(growing(), cgwb(10.0, 8.0, published=0.1), 1241, path=[200.0, 300.0, 400.0])
+    assert [p["extent_sq_km"] for p in result["trajectory"][:4]] == [200.0, 300.0, 400.0, 400.0]
+    excess = [max(0.0, e * 1241 / 1e6 - 0.1) for e in [200, 300] + [400] * 199]
+    running = [sum(excess[:i + 1]) for i in range(len(excess))]
+    assert result["years_to_day_zero"] == next(i for i, v in enumerate(running) if v >= 10.0)
+
+
+def test_gwra_2025_net_availability_drives_day_zero(store):
+    report = analytics.day_zero_report(store)
+    for record in [report["all_india"], *report["states"]]:
+        published = store.cgwb[record["state"]]["net_gw_availability_future_bcm"]
+        assert record["cgwb_assessment_year"] == 2025
+        assert record["r_avail_basis"] == "net_gw_availability_future_bcm" and record["r_avail_bcm"] == published
+    rajasthan = next(r for r in report["states"] if r["state"] == "Rajasthan")
+    assert (rajasthan["r_avail_bcm"], rajasthan["annual_extractable_gw_bcm"]) == (0.93, 11.62)
+    growth = store.growth("Rajasthan")
+    exceed, zero = brute_force(growth["end_extent_sq_km"], growth["cagr_pct"] / 100, 0.93, 11.62, 1241)
+    assert (rajasthan["years_until_kikar_exceeds_net_buffer"], rajasthan["years_to_day_zero"]) == (exceed, zero)
+    assert report["all_india"]["r_avail_bcm"] == 186.49
+
+
 def test_all_india_is_computed_separately(store):
     report = analytics.day_zero_report(store)
     national = report["all_india"]
     expected = dz.assess(store.growth("All-India"), store.cgwb["All-India"], 1241, store.area_limit("All-India"))
-    assert national["years_to_day_zero"] == expected["years_to_day_zero"]
-    assert national["extent_base_sq_km"] == pytest.approx(704.03)
+    assert national["day_zero_status"] == expected["day_zero_status"]
+    assert national["extent_base_sq_km"] == pytest.approx(store.series("All-India", "prosopis_invaded_extent_sq_km")[2025])
     assert len(report["states"]) == 28 and all(s["state"] != "All-India" for s in report["states"])
 
 
 def test_verified_results(store):
     report = analytics.day_zero_report(store)
-    projected = {s["state"]: s["day_zero_year"] for s in report["states"] if s["day_zero_status"] == "projected"}
-    assert projected == {"Haryana": 2073, "Rajasthan": 2028}
-    assert report["all_india"]["day_zero_year"] == 2044
+    states = {s["state"]: s for s in report["states"]}
+    assert {n: s["day_zero_year"] for n, s in states.items() if s["day_zero_status"] == "projected"} == {"Rajasthan": 2065}
+    risks = [s["risk_class"] for s in states.values()]
+    assert (risks.count("active_depletion_risk"), risks.count("no_projected_depletion"),
+            risks.count("not_assessed_estimate_only"), risks.count("zero_kikar_water_draw")) == (1, 6, 10, 11)
+    assert report["all_india"]["day_zero_status"] == "not_projected_non_increasing_kikar"
+
+
+def test_rajasthan_date_depends_on_the_assumptions(store):
+    record = next(s for s in analytics.day_zero_report(store)["states"] if s["state"] == "Rajasthan")
+    cases = {c["case"]: c for c in record["sensitivity"]}
+    assert cases["area follows the damped 2050 forecast, then stays flat"]["day_zero_year"] is None
+    assert cases["2023 edition shift: upper quartile"]["day_zero_status"] == "not_projected_non_increasing_kikar"
+    assert cases["2023 edition shift: lower quartile"]["day_zero_year"] < record["day_zero_year"]

@@ -1,14 +1,14 @@
 {
  "species": "Prosopis juliflora (Sw.) DC. (synonym Neltuma juliflora)",
  "compiled": "2026-11-29",
- "edition_comparability": "ISFR invasive-extent estimates are not like-for-like between editions. From 2019 to 2021 all 20 estimates checked (five species each in Andhra Pradesh, Gujarat, Haryana and Rajasthan) fell to 49-57% of the 2019 value, which points to a change of method or scaling rather than of vegetation. Changes from 2021 to 2023 are large and uneven. Growth rates computed across editions are unreliable.",
+ "edition_comparability": "ISFR invasive-extent estimates are not like-for-like between editions. From 2019 to 2021 all 20 estimates checked (five species each in Andhra Pradesh, Gujarat, Haryana and Rajasthan) fell to 49-57% of the 2019 value, which points to a change of method or scaling rather than of vegetation. Across 89 non-Prosopis estimates in all 28 states, 2023 figures are also typically about twice the 2019 figures, with a wide spread. Raw editions must not be compared directly; the modelled series divides each edition by the typical shift measured on other species (isfr_invasive_tables.csv), which is an adjustment, not a measurement.",
  "measurement_types": {
   "observed": "Survey, database or administrative figure as published.",
   "peer_reviewed_coefficient": "Value from a peer-reviewed field, remote-sensing or model study.",
   "not_reported": "No verified value; see not_reported_reason. Never treat as zero."
  },
  "global_limitations": [
-  "No source gives a complete annual state series for 2015-2025.",
+  "No source gives a complete annual state series for 2015-2025; gap years in the processed dataset are estimates and are tagged as such.",
   "No verified Indian value for P. juliflora water use per hectare or groundwater change.",
   "Year is the report edition or sampling year given by the source; see data_period.",
   "ISFR invasive-extent estimates are not comparable between editions; see edition_comparability."
@@ -388,11 +388,62 @@
    ],
    "limitations": [
     "Republication of CGWB figures; 'net ground water availability for future use' is not included.",
-    "CGWB, PIB and Jal Shakti pages refused automated requests, so the original compilation was not read.",
+    "The 2025 assessment is taken from the original compilation instead (source gwra2025).",
     "West Bengal 2017 and 2020 carry the 2013 assessment.",
     "Punjab 2022 is printed inconsistently (17.07 extractable, 28.02 extraction, stage 165.99); copied as printed."
    ],
    "publisher": "Reserve Bank of India"
+  },
+  {
+   "source_id": "gwra2025",
+   "title": "CGWB National Compilation on Dynamic Ground Water Resources of India, 2025",
+   "publication_year": 2025,
+   "url": "https://cgwb.gov.in/GWRA/GWRA_2025.pdf",
+   "accessed": "2026-11-29",
+   "access_level": "PDF supplied by the user (datasets/raw/GWRA_2025.pdf, not stored in the repository); Annexure I state-wise table parsed from PDF page 169 (printed page 143) and compared with the page image",
+   "supports": [
+    "annual extractable resource, annual extraction, net availability for future use and stage of extraction by state, assessment year 2025 (cgwb_groundwater_data.csv)"
+   ],
+   "limitations": [
+    "The All-India row is the table's grand total, which includes union territories.",
+    "The table notes minor rounding discrepancies, and a 0.02 BCM lateral-flow contribution in Punjab."
+   ],
+   "publisher": "Central Ground Water Board, Ministry of Jal Shakti",
+   "sha256": "f2453ccf635761707926610e5d96300ae0ab1abf748a860bc3b3a998a32f7b8a"
+  },
+  {
+   "source_id": "mungi2025",
+   "title": "Jhala, Qureshi and Mungi: Trends in invasive plants in India (data set)",
+   "publication_year": 2025,
+   "url": "https://doi.org/10.5281/zenodo.17287410",
+   "accessed": "2026-11-29",
+   "access_level": "open data file (CC BY 4.0) downloaded and summarised (prosopis_occupancy_wii.csv)",
+   "supports": [
+    "national grid-cell detections of P. juliflora in the 2006, 2010, 2014, 2018 and 2022 survey cycles"
+   ],
+   "limitations": [
+    "Grid-cell numbers only: no coordinates or state names, so no state value can be derived.",
+    "Occupancy (share of 25 sq km cells with a detection) is not invaded area.",
+    "Replicates per cell differ between cycles; the 2006 cycle is far higher than later ones and is not used."
+   ],
+   "authors": "Jhala YV, Qureshi Q, Mungi NA",
+   "journal": "Zenodo"
+  },
+  {
+   "source_id": "tnpiper2022",
+   "title": "Tamil Nadu Policy on Invasive Plants and Ecological Restoration of Habitats (TN PIPER)",
+   "publication_year": 2022,
+   "url": "https://era-india.org/wp-content/uploads/2022/05/TN-PIPER_plants-invasive-species-list.pdf",
+   "accessed": "2026-11-29",
+   "access_level": "PDF text read (copy hosted by ERA-India)",
+   "supports": [
+    "two Tamil Nadu Forest Department estimates of area under P. juliflora (PDF page 17)"
+   ],
+   "limitations": [
+    "The document calls published statewide estimates unavailable and the two figures broad approximations.",
+    "Survey years and method are not stated; forest divisions only. Not used in the modelled series."
+   ],
+   "publisher": "Government of Tamil Nadu"
   },
   {
    "source_id": "isfr2015",
