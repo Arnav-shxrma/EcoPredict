@@ -1,0 +1,9 @@
+{
+  "name": "environmental-impact-predictor-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dashboard for the AI-Based Environmental Impact Prediction and Assessment System",
+  "scripts": {
+    "start": "npx http-server public -p 3000"
+  }
+}

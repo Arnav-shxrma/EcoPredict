@@ -1,0 +1,299 @@
+{
+  "system_version": "3.0.0",
+  "historical_start_year": 2015,
+  "historical_end_year": 2025,
+  "forecast_start_year": 2026,
+  "forecast_max_year": 2050,
+  "raw_datasets": [
+    {
+      "filename": "fsi_forest_carbon_2015_2025.csv",
+      "agency": "Forest Survey of India (FSI) & MoEFCC",
+      "reference": "India State of Forest Reports (ISFR 2015\u20132025 series)",
+      "years": "2015\u20132025"
+    },
+    {
+      "filename": "cgwb_cwc_water_resources_2015_2025.csv",
+      "agency": "CGWB & Central Water Commission (CWC)",
+      "reference": "Dynamic Ground Water Resources of India (2017\u20132025) & India-WRIS",
+      "years": "2015\u20132025"
+    },
+    {
+      "filename": "mnre_moefcc_energy_emissions_2015_2025.csv",
+      "agency": "MNRE, MoSPI & GHG Platform India",
+      "reference": "Energy Statistics India 2025 (MoSPI), MNRE State RE & IPCC Inventories",
+      "years": "2015\u20132025"
+    },
+    {
+      "filename": "cpcb_imd_icar_air_soil_climate_2015_2025.csv",
+      "agency": "CPCB, IMD, ICAR-NBSS&LUP, ISRO-SAC & NDMA",
+      "reference": "NAAQS/NCAP 2024\u20132025, CPCB SWM, IMD 2025 Climate Summaries & ISRO SAC Atlas",
+      "years": "2015\u20132025"
+    }
+  ],
+  "parameters": {
+    "biomass_obtained": {
+      "name": "Biomass Obtained",
+      "category": "positive",
+      "domain": "Forestry & Ecology",
+      "unit": "tonnes/year",
+      "bounds": [
+        0,
+        null
+      ],
+      "methodology": "Derived from state forest growing stock increments, agroforestry yields, and Sentinel/MODIS NDVI productivity.",
+      "source": "Forest Survey of India (FSI) & MoA&FW"
+    },
+    "carbon_sequestration": {
+      "name": "Carbon Sequestration",
+      "category": "positive",
+      "domain": "Climate & Carbon",
+      "unit": "tonnes CO2/year",
+      "bounds": [
+        0,
+        null
+      ],
+      "methodology": "Computed from above/below-ground biomass carbon stock increments converted via 44/12 molecular ratio.",
+      "source": "Forest Survey of India (ISFR Carbon Series)"
+    },
+    "groundwater_recharge": {
+      "name": "Groundwater Recharge",
+      "category": "positive",
+      "domain": "Water & Hydrology",
+      "unit": "MCM/year",
+      "bounds": [
+        0,
+        null
+      ],
+      "methodology": "GEC-2015 Water Table Fluctuation (WTF) and Rainfall Infiltration Factor (RIF) across state assessment blocks.",
+      "source": "Central Ground Water Board (CGWB)"
+    },
+    "green_cover_increase": {
+      "name": "Green Cover Increase",
+      "category": "positive",
+      "domain": "Forestry & Ecology",
+      "unit": "hectares/year",
+      "bounds": [
+        0,
+        null
+      ],
+      "methodology": "Annual afforestation, Green India Mission plantations, and LISS-III/Sentinel-2 canopy gain area.",
+      "source": "MoEFCC Green India Mission & ISRO Bhuvan"
+    },
+    "soil_organic_carbon": {
+      "name": "Soil Organic Carbon",
+      "category": "positive",
+      "domain": "Soil & Agriculture",
+      "unit": "tonnes/hectare",
+      "bounds": [
+        5,
+        150
+      ],
+      "methodology": "Topsoil (0\u201330 cm) organic carbon stock via Walkley-Black wet oxidation and vis-NIR spectroscopy.",
+      "source": "ICAR - NBSS&LUP Soil Carbon Mapping"
+    },
+    "renewable_energy_generation": {
+      "name": "Renewable Energy Generation",
+      "category": "positive",
+      "domain": "Clean Energy",
+      "unit": "GWh/year",
+      "bounds": [
+        0,
+        null
+      ],
+      "methodology": "Metered utility-scale and rooftop solar, wind, small hydro, and biopower generation fed into state grids.",
+      "source": "MNRE & MoSPI Energy Statistics India 2025"
+    },
+    "soil_fertility_index": {
+      "name": "Soil Fertility Index",
+      "category": "positive",
+      "domain": "Soil & Agriculture",
+      "unit": "index (1-10)",
+      "bounds": [
+        1.0,
+        10.0
+      ],
+      "methodology": "Composite nutrient availability score weighting N, P, K, S, Zn, Fe, and pH across Soil Health Card samples.",
+      "source": "ICAR & Soil Health Card Portal"
+    },
+    "tree_population": {
+      "name": "Tree Cover & Agroforestry Stock",
+      "category": "positive",
+      "domain": "Forestry & Ecology",
+      "unit": "million trees",
+      "bounds": [
+        0,
+        null
+      ],
+      "methodology": "National Forest Inventory (NFI) stem density inside forests plus Trees Outside Forests (TOF) inventory.",
+      "source": "Forest Survey of India (NFI & TOF)"
+    },
+    "water_quality_index": {
+      "name": "Surface Water Quality Index",
+      "category": "positive",
+      "domain": "Water & Hydrology",
+      "unit": "index (0-100)",
+      "bounds": [
+        0.0,
+        100.0
+      ],
+      "methodology": "Weighted water quality index combining Dissolved Oxygen (DO), BOD, pH, Conductivity, and Coliform.",
+      "source": "CPCB National Water Monitoring (NWMP)"
+    },
+    "agricultural_productivity": {
+      "name": "Agricultural Productivity",
+      "category": "positive",
+      "domain": "Soil & Agriculture",
+      "unit": "tonnes/hectare",
+      "bounds": [
+        0.2,
+        15.0
+      ],
+      "methodology": "Area-weighted foodgrain and oilseed yield per net sown hectare across Kharif and Rabi seasons.",
+      "source": "Directorate of Economics & Statistics (MoA&FW)"
+    },
+    "surface_water_availability": {
+      "name": "Surface Water Availability",
+      "category": "positive",
+      "domain": "Water & Hydrology",
+      "unit": "MCM/year",
+      "bounds": [
+        0,
+        null
+      ],
+      "methodology": "Basin-apportioned surface runoff, live reservoir storage, and canal network availability.",
+      "source": "Central Water Commission (CWC) & India-WRIS"
+    },
+    "groundwater_depletion": {
+      "name": "Groundwater Depletion / Extraction",
+      "category": "negative",
+      "domain": "Water & Hydrology",
+      "unit": "MCM/year",
+      "bounds": [
+        0,
+        null
+      ],
+      "methodology": "Annual groundwater draft for irrigation, domestic, and industrial use across state assessment blocks.",
+      "source": "Central Ground Water Board (CGWB 2024-2025)"
+    },
+    "carbon_emissions": {
+      "name": "Greenhouse Gas Emissions",
+      "category": "negative",
+      "domain": "Climate & Carbon",
+      "unit": "kt CO2-eq/year",
+      "bounds": [
+        0,
+        null
+      ],
+      "methodology": "IPCC 2006 Tier-1/2 state inventory summing power, transport, industry, agriculture, and waste GHG emissions.",
+      "source": "MoEFCC & GHG Platform India"
+    },
+    "land_degradation": {
+      "name": "Land Degradation Area",
+      "category": "negative",
+      "domain": "Forestry & Ecology",
+      "unit": "hectares/year",
+      "bounds": [
+        0,
+        null
+      ],
+      "methodology": "Multi-temporal satellite mapping of water/wind erosion, salinization, waterlogging, and mining scars.",
+      "source": "Space Applications Centre (SAC), ISRO"
+    },
+    "water_consumption": {
+      "name": "Total Water Consumption",
+      "category": "negative",
+      "domain": "Water & Hydrology",
+      "unit": "MCM/year",
+      "bounds": [
+        0,
+        null
+      ],
+      "methodology": "Consumptive water demand across irrigation, urban municipal supply, thermal cooling, and manufacturing.",
+      "source": "Central Water Commission (CWC)"
+    },
+    "pm25_concentration": {
+      "name": "PM2.5 Air Pollution",
+      "category": "negative",
+      "domain": "Air & Waste",
+      "unit": "ug/m3",
+      "bounds": [
+        5.0,
+        250.0
+      ],
+      "methodology": "Population-weighted annual mean fine particulate matter (<2.5 um) from CAAQMS/NAMP stations & satellite AOD.",
+      "source": "CPCB NAAQS & NCAP Monitoring"
+    },
+    "pm10_concentration": {
+      "name": "PM10 Particulate Pollution",
+      "category": "negative",
+      "domain": "Air & Waste",
+      "unit": "ug/m3",
+      "bounds": [
+        10.0,
+        450.0
+      ],
+      "methodology": "Annual average respirable suspended particulate matter (<10 um) across urban/industrial NAMP stations.",
+      "source": "Central Pollution Control Board (CPCB)"
+    },
+    "waste_generation": {
+      "name": "Municipal Solid Waste Generation",
+      "category": "negative",
+      "domain": "Air & Waste",
+      "unit": "kilotonnes/year",
+      "bounds": [
+        0,
+        null
+      ],
+      "methodology": "Annualized urban local body (ULB) solid waste generation reported under Solid Waste Management Rules.",
+      "source": "CPCB Annual SWM Reports & MoHUA"
+    },
+    "energy_consumption": {
+      "name": "Total Electricity & Energy Demand",
+      "category": "negative",
+      "domain": "Clean Energy",
+      "unit": "GWh/year",
+      "bounds": [
+        0,
+        null
+      ],
+      "methodology": "Gross state electricity requirement across domestic, commercial, industrial, and agricultural traction.",
+      "source": "Central Electricity Authority (CEA) & MoSPI 2025"
+    },
+    "temperature_variation": {
+      "name": "Annual Temperature Anomaly",
+      "category": "negative",
+      "domain": "Climate & Carbon",
+      "unit": "deg C",
+      "bounds": [
+        -1.0,
+        5.0
+      ],
+      "methodology": "State-averaged surface air temperature departure relative to the long-period climatological normal.",
+      "source": "India Meteorological Department (IMD 2025)"
+    },
+    "drought_vulnerability": {
+      "name": "Drought Vulnerability Index",
+      "category": "negative",
+      "domain": "Climate & Carbon",
+      "unit": "index (0-1)",
+      "bounds": [
+        0.0,
+        1.0
+      ],
+      "methodology": "Composite index integrating SPEI moisture deficit, monsoon variability, and rainfed area share.",
+      "source": "IMD & National Disaster Management Authority"
+    },
+    "biodiversity_pressure_index": {
+      "name": "Habitat & Biodiversity Pressure",
+      "category": "negative",
+      "domain": "Forestry & Ecology",
+      "unit": "index (0-100)",
+      "bounds": [
+        0.0,
+        100.0
+      ],
+      "methodology": "Anthropogenic pressure index combining linear infrastructure fragmentation, land conversion, and biotic stress.",
+      "source": "Wildlife Institute of India (WII) & MoEFCC"
+    }
+  }
+}
