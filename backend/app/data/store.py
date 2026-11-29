@@ -3,13 +3,17 @@ import csv
 import json
 import os
 
-from app.forecasting.growth import compute_growth, national_rollup
+from app.forecasting.growth import compute_growth
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 EXTENT = "prosopis_invaded_extent_sq_km"
-NUMERIC = ("value", "value_low", "value_high")
+NUMERIC = ("value", "value_low", "value_high", "reported_value")
 CGWB_NUMERIC = ("annual_extractable_gw_bcm", "current_annual_extraction_bcm", "net_gw_availability_future_bcm",
                 "stage_of_extraction_pct")
+# Provenance share names, keyed by measurement type.
+SHARES = {"observed": "observed_pct", "derived_from_verified": "derived_pct",
+          "peer_reviewed_coefficient": "coefficient_pct", "interpolated_from_verified": "interpolated_pct",
+          "verified_ecological_zero": "zero_pct"}
 
 
 def _csv(path):
@@ -36,10 +40,13 @@ class Store:
         self.zones = {s["state"]: s["zone"] for s in self.metadata["states"]}
         self.states = sorted(self.zones)
         self.regions = self.states + [self.national]
+        self.classes = self.metadata["state_classes"]
+        self.measured_states = [s for s in self.states if self.classes[s]["data_class"] == "measured"]
         self._region_lookup = {r.lower(): r for r in self.regions}
 
         self.rows = _csv(os.path.join(data, "processed", "state_environmental_data.csv"))
         self.cells = {}
+        self._series = {}
         for row in self.rows:
             row["year"] = int(row["year"])
             for key in NUMERIC:
@@ -47,6 +54,8 @@ class Store:
             row["publication_year"] = row["publication_year"] or None
             row["sampling_effort_bias_warning"] = row["sampling_effort_bias_warning"] == "true"
             self.cells[(row["state"], row["parameter"], row["year"])] = row
+            if row["value"] is not None:
+                self._series.setdefault((row["state"], row["parameter"]), {})[row["year"]] = row["value"]
 
         self.cgwb = {}
         for row in _csv(os.path.join(data, "verified", "cgwb_groundwater_data.csv")):
@@ -62,10 +71,12 @@ class Store:
         for row in catalog_rows:
             if row["source_id"] and row["measurement_type"] != "not_reported":
                 self.source_measurement_types.setdefault(row["source_id"], set()).add(row["measurement_type"])
-        self.source_measurement_types.setdefault("rbi_hsis_t107", set()).add("observed")
+        for source_id, kind in (("rbi_hsis_t107", "observed"), ("gwra2025", "observed"),
+                                ("mungi2025", "derived_from_verified")):
+            self.source_measurement_types.setdefault(source_id, set()).add(kind)
 
-        self.extent_series = {state: self.series(state, EXTENT) for state in self.states}
-        self.national_growth = national_rollup(self.extent_series)
+        self._growth = {region: compute_growth(self.series(region, EXTENT), self.survey_years(region),
+                                               self.data_class(region)) for region in self.regions}
 
     # ------------------------------------------------------------------ lookups
     def region(self, name: str):
@@ -75,23 +86,39 @@ class Store:
     def zone(self, region: str) -> str:
         return self.zones.get(region, "National")
 
+    def data_class(self, region: str) -> str:
+        """measured | estimate | zero. All-India is the sum of the measured states."""
+        return "measured" if region == self.national else self.classes[region]["data_class"]
+
     def cell(self, region, parameter, year):
         return self.cells.get((region, parameter, year))
 
     def series(self, region, parameter) -> dict:
         """{year: value} for years that hold a value."""
-        return {year: row["value"] for (r, p, year), row in self.cells.items()
-                if r == region and p == parameter and row["value"] is not None}
+        return dict(self._series.get((region, parameter), {}))
+
+    def survey_years(self, region) -> list:
+        """Years with an official invaded-extent figure (for All-India: in any of its member states)."""
+        members = self.measured_states if region == self.national else [region]
+        return sorted({year for state in members for year in range(2015, 2026)
+                       if self.cells[(state, EXTENT, year)]["reported_value"] is not None})
 
     def growth(self, region: str) -> dict:
-        if region == self.national:
-            return self.national_growth
-        return compute_growth(self.extent_series[region])
+        return self._growth[region]
+
+    def provenance(self, region: str, parameter: str = None) -> dict:
+        """Share of the region's 2015-2025 values by measurement type (all modelled parameters by default)."""
+        active = [parameter] if parameter else [p for p, s in self.metadata["parameters"].items() if s["active"]]
+        kinds = [self.cells[(region, p, year)]["measurement_type"] for p in active for year in range(2015, 2026)]
+        result = {name: round(100.0 * kinds.count(kind) / len(kinds), 2) for kind, name in SHARES.items()}
+        result["null_pct"] = round(100.0 * kinds.count("not_reported") / len(kinds), 2)
+        result["counts"] = {kind: kinds.count(kind) for kind in SHARES}
+        result["total_values"] = len(kinds)
+        return result
 
     def area_limit(self, region: str):
-        """Geographic area bounding a projected extent (for All-India: the states in the roll-up)."""
+        """Geographic area bounding a projected extent (for All-India: the measured states)."""
         areas = self.metadata["reference_area_sq_km"]
         if region == self.national:
-            members = self.national_growth["comparable_states"]
-            return sum(areas[s]["value"] for s in members) if members else None
+            return sum(areas[s]["value"] for s in self.measured_states)
         return areas.get(region, {}).get("value")

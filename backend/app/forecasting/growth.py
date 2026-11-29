@@ -1,24 +1,31 @@
-"""Prosopis juliflora growth rates from observed invaded-extent survey points.
+"""Prosopis juliflora growth rates from the modelled 2015-2025 area series.
 
-A series is {year: extent_sq_km}. Only observed values are passed in; nothing is filled between surveys.
+A series is {year: extent_sq_km}. The series mixes survey figures and estimates, so every result also says how
+many years have an official survey figure behind them, and no rate is given where there is no trend information.
 """
-from collections import defaultdict
-
-LOW_SAMPLE_YEARS = 4  # fewer observed years than this always carries a low-sample warning
+LOW_SAMPLE_YEARS = 4  # fewer survey years than this always carries a low-sample warning
 
 COMPUTED = "computed"
+ESTIMATE = "estimate_no_trend"
+ZERO = "verified_zero"
 INSUFFICIENT = "insufficient_data"
 NOT_REPORTED = "not_reported"
 
 
-def compute_growth(series: dict) -> dict:
-    """Absolute change and compound annual growth between the earliest and latest observation."""
+def compute_growth(series: dict, survey_years=None, data_class: str = "measured") -> dict:
+    """Absolute change and compound annual growth between the first and last year of a series.
+
+    survey_years: years with an official survey figure (defaults to every year in the series).
+    data_class:   measured | estimate | zero. Only a measured series has a trend to report.
+    """
     points = sorted((int(year), float(value)) for year, value in series.items() if value is not None)
+    surveys = [year for year, _ in points] if survey_years is None else sorted(survey_years)
     result = {
-        "survey_years": [year for year, _ in points],
+        "survey_years": surveys,
         "extent_series": [{"year": year, "extent_sq_km": value} for year, value in points],
-        "n_observed_years": len(points),
-        "low_sample_warning": len(points) < LOW_SAMPLE_YEARS,
+        "n_observed_years": len(surveys),
+        "low_sample_warning": len(surveys) < LOW_SAMPLE_YEARS,
+        "data_class": data_class,
         "start_year": None, "start_extent_sq_km": None, "end_year": None, "end_extent_sq_km": None,
         "abs_change_sq_km_yr": None, "cagr_pct": None,
         "growth_status": NOT_REPORTED if not points else INSUFFICIENT,
@@ -27,6 +34,9 @@ def compute_growth(series: dict) -> dict:
         return result
     (start_year, start), (end_year, end) = points[0], points[-1]
     result.update(end_year=end_year, end_extent_sq_km=end)
+    if data_class != "measured":
+        result["growth_status"] = ESTIMATE if data_class == "estimate" else ZERO
+        return result
     if len(points) < 2 or start <= 0:
         return result
     span = end_year - start_year
@@ -36,32 +46,3 @@ def compute_growth(series: dict) -> dict:
         cagr_pct=((end / start) ** (1.0 / span) - 1.0) * 100.0,
     )
     return result
-
-
-def national_rollup(state_series: dict) -> dict:
-    """All-India growth from states that share the same first and last survey year.
-
-    Summing every state's value year by year would show "growth" whenever the set of reporting
-    states changes, so only one like-for-like group is summed: the (start, end) pair covering the
-    most states (ties: the longer span, then the later end year).
-    """
-    groups = defaultdict(list)
-    with_data = []
-    for state, series in state_series.items():
-        growth = compute_growth(series)
-        if growth["n_observed_years"]:
-            with_data.append(state)
-        if growth["growth_status"] == COMPUTED:
-            groups[(growth["start_year"], growth["end_year"])].append(state)
-    if not groups:
-        return {**compute_growth({}), "comparable_states": [], "excluded_states_with_data": sorted(with_data),
-                "growth_status": INSUFFICIENT if with_data else NOT_REPORTED}
-    start, end = max(groups, key=lambda pair: (len(groups[pair]), pair[1] - pair[0], pair[1]))
-    members = sorted(groups[(start, end)])
-    shared_years = set.intersection(*(
-        {year for year, value in state_series[s].items() if value is not None and start <= year <= end}
-        for s in members
-    ))
-    totals = {year: round(sum(state_series[s][year] for s in members), 4) for year in shared_years}
-    return {**compute_growth(totals), "comparable_states": members,
-            "excluded_states_with_data": sorted(set(with_data) - set(members))}

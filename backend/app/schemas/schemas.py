@@ -3,9 +3,10 @@ from typing import Any, List, Literal, Optional, Dict
 
 ModelType = Literal["ensemble", "holt", "ridge", "random_forest"]
 ProjectType = Literal["none", "solar_park", "afforestation", "watershed", "industrial", "smart_agri"]
-GrowthStatus = Literal["computed", "insufficient_data", "not_reported"]
+GrowthStatus = Literal["computed", "estimate_no_trend", "verified_zero", "insufficient_data", "not_reported"]
 DayZeroStatus = Literal["projected", "insufficient_data", "not_projected_non_increasing_kikar",
-                        "beyond_200_year_horizon"]
+                        "beyond_200_year_horizon", "no_depletion_zero_kikar", "not_assessed_estimate_only"]
+DataClass = Literal["measured", "estimate", "zero"]
 
 
 class Model(BaseModel):
@@ -23,10 +24,13 @@ class PredictionRequest(Model):
 
 class ParameterResult(Model):
     name: str
+    plain_name: str
     category: str
     polarity: str
     domain: str
     unit: str
+    data_class: DataClass
+    reported_value: Optional[float]
     value: Optional[float]
     value_low: Optional[float]
     value_high: Optional[float]
@@ -73,21 +77,35 @@ class ExtentPoint(Model):
     extent_sq_km: float
     measurement_type: str
     source_url: str
+    reported_value: Optional[float]
 
 
 class LinkedValue(Model):
     name: str
+    plain_name: str
     value: Optional[float]
     unit: str
     year: Optional[int]
-    basis: Literal["observed", "coefficient_scaled", "not_reported"]
     annual_change: Optional[float]
     measurement_type: str
+
+
+class Provenance(Model):
+    observed_pct: float
+    derived_pct: float
+    coefficient_pct: float
+    interpolated_pct: float
+    zero_pct: float
+    null_pct: float
+    counts: Dict[str, int]
+    total_values: int
 
 
 class GrowthRecord(Model):
     state: str
     zone: str
+    data_class: DataClass
+    evidence: str
     survey_years: List[int]
     extent_series: List[ExtentPoint]
     n_observed_years: int
@@ -100,19 +118,22 @@ class GrowthRecord(Model):
     growth_status: GrowthStatus
     low_sample_warning: bool
     comparability_warning: Optional[str]
+    provenance: Provenance
+    extent_provenance: Provenance
     positive_impacts: Dict[str, LinkedValue]
     negative_impacts: Dict[str, LinkedValue]
+    context_impacts: Dict[str, LinkedValue]
 
 
 class NationalGrowthRecord(GrowthRecord):
     comparable_states: List[str]
-    excluded_states_with_data: List[str]
     coverage_note: str
 
 
 class KikarGrowthResponse(Model):
     all_india: NationalGrowthRecord
     states: List[GrowthRecord]
+    provenance: Dict[str, Any]
 
 
 class TrajectoryPoint(Model):
@@ -126,6 +147,7 @@ class TrajectoryPoint(Model):
 class Sensitivity(Model):
     case: str
     water_coefficient_mm: float
+    cagr_pct: Optional[float]
     day_zero_status: DayZeroStatus
     years_to_day_zero: Optional[int]
     day_zero_year: Optional[int]
@@ -135,6 +157,8 @@ class Sensitivity(Model):
 
 class DayZeroRecord(Model):
     state: str
+    data_class: DataClass
+    risk_class: str
     day_zero_status: DayZeroStatus
     years_to_day_zero: Optional[int]
     day_zero_year: Optional[int]
