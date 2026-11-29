@@ -26,3 +26,6 @@ node_modules/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Large source documents kept locally; URL and SHA-256 are recorded in datasets/verified/sources_catalog.json
+datasets/raw/*.pdf
