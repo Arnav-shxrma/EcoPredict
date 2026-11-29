@@ -1,0 +1,493 @@
+{
+ "accessed": "2026-11-29",
+ "taxon_key": 5358460,
+ "country": "IN",
+ "years": {
+  "2015": {
+   "total": 7,
+   "query_url": "https://api.gbif.org/v1/occurrence/search?taxonKey=5358460&country=IN&year=2015&limit=0&facet=GADM_LEVEL_1_GID&facetLimit=200",
+   "states": {
+    "Gujarat": {
+     "gadm_gid": "IND.11_1",
+     "records": 1
+    },
+    "Karnataka": {
+     "gadm_gid": "IND.16_1",
+     "records": 3
+    },
+    "Rajasthan": {
+     "gadm_gid": "IND.29_1",
+     "records": 1
+    },
+    "Tamil Nadu": {
+     "gadm_gid": "IND.31_1",
+     "records": 2
+    }
+   }
+  },
+  "2016": {
+   "total": 1,
+   "query_url": "https://api.gbif.org/v1/occurrence/search?taxonKey=5358460&country=IN&year=2016&limit=0&facet=GADM_LEVEL_1_GID&facetLimit=200",
+   "states": {
+    "Gujarat": {
+     "gadm_gid": "IND.11_1",
+     "records": 1
+    }
+   }
+  },
+  "2017": {
+   "total": 4,
+   "query_url": "https://api.gbif.org/v1/occurrence/search?taxonKey=5358460&country=IN&year=2017&limit=0&facet=GADM_LEVEL_1_GID&facetLimit=200",
+   "states": {
+    "Gujarat": {
+     "gadm_gid": "IND.11_1",
+     "records": 2
+    },
+    "Rajasthan": {
+     "gadm_gid": "IND.29_1",
+     "records": 1
+    },
+    "Telangana": {
+     "gadm_gid": "IND.32_1",
+     "records": 1
+    }
+   }
+  },
+  "2018": {
+   "total": 13,
+   "query_url": "https://api.gbif.org/v1/occurrence/search?taxonKey=5358460&country=IN&year=2018&limit=0&facet=GADM_LEVEL_1_GID&facetLimit=200",
+   "states": {
+    "Haryana": {
+     "gadm_gid": "IND.12_1",
+     "records": 1
+    },
+    "Karnataka": {
+     "gadm_gid": "IND.16_1",
+     "records": 7
+    },
+    "Kerala": {
+     "gadm_gid": "IND.17_1",
+     "records": 1
+    },
+    "Maharashtra": {
+     "gadm_gid": "IND.20_1",
+     "records": 1
+    },
+    "Rajasthan": {
+     "gadm_gid": "IND.29_1",
+     "records": 1
+    },
+    "Andhra Pradesh": {
+     "gadm_gid": "IND.2_1",
+     "records": 1
+    },
+    "Tamil Nadu": {
+     "gadm_gid": "IND.31_1",
+     "records": 1
+    }
+   }
+  },
+  "2019": {
+   "total": 55,
+   "query_url": "https://api.gbif.org/v1/occurrence/search?taxonKey=5358460&country=IN&year=2019&limit=0&facet=GADM_LEVEL_1_GID&facetLimit=200",
+   "states": {
+    "Gujarat": {
+     "gadm_gid": "IND.11_1",
+     "records": 1
+    },
+    "Karnataka": {
+     "gadm_gid": "IND.16_1",
+     "records": 4
+    },
+    "Kerala": {
+     "gadm_gid": "IND.17_1",
+     "records": 5
+    },
+    "Maharashtra": {
+     "gadm_gid": "IND.20_1",
+     "records": 1
+    },
+    "NCT of Delhi": {
+     "gadm_gid": "IND.25_1",
+     "records": 1
+    },
+    "Punjab": {
+     "gadm_gid": "IND.28_1",
+     "records": 2
+    },
+    "Rajasthan": {
+     "gadm_gid": "IND.29_1",
+     "records": 4
+    },
+    "Andhra Pradesh": {
+     "gadm_gid": "IND.2_1",
+     "records": 7
+    },
+    "Tamil Nadu": {
+     "gadm_gid": "IND.31_1",
+     "records": 29
+    },
+    "Telangana": {
+     "gadm_gid": "IND.32_1",
+     "records": 1
+    }
+   }
+  },
+  "2020": {
+   "total": 15,
+   "query_url": "https://api.gbif.org/v1/occurrence/search?taxonKey=5358460&country=IN&year=2020&limit=0&facet=GADM_LEVEL_1_GID&facetLimit=200",
+   "states": {
+    "Haryana": {
+     "gadm_gid": "IND.12_1",
+     "records": 1
+    },
+    "Karnataka": {
+     "gadm_gid": "IND.16_1",
+     "records": 2
+    },
+    "Kerala": {
+     "gadm_gid": "IND.17_1",
+     "records": 1
+    },
+    "Rajasthan": {
+     "gadm_gid": "IND.29_1",
+     "records": 2
+    },
+    "Tamil Nadu": {
+     "gadm_gid": "IND.31_1",
+     "records": 9
+    }
+   }
+  },
+  "2021": {
+   "total": 26,
+   "query_url": "https://api.gbif.org/v1/occurrence/search?taxonKey=5358460&country=IN&year=2021&limit=0&facet=GADM_LEVEL_1_GID&facetLimit=200",
+   "states": {
+    "Gujarat": {
+     "gadm_gid": "IND.11_1",
+     "records": 2
+    },
+    "Karnataka": {
+     "gadm_gid": "IND.16_1",
+     "records": 2
+    },
+    "Rajasthan": {
+     "gadm_gid": "IND.29_1",
+     "records": 3
+    },
+    "Andhra Pradesh": {
+     "gadm_gid": "IND.2_1",
+     "records": 1
+    },
+    "Tamil Nadu": {
+     "gadm_gid": "IND.31_1",
+     "records": 15
+    },
+    "Telangana": {
+     "gadm_gid": "IND.32_1",
+     "records": 1
+    },
+    "Uttar Pradesh": {
+     "gadm_gid": "IND.34_1",
+     "records": 1
+    },
+    "Chhattisgarh": {
+     "gadm_gid": "IND.7_1",
+     "records": 1
+    }
+   }
+  },
+  "2022": {
+   "total": 99,
+   "query_url": "https://api.gbif.org/v1/occurrence/search?taxonKey=5358460&country=IN&year=2022&limit=0&facet=GADM_LEVEL_1_GID&facetLimit=200",
+   "states": {
+    "Gujarat": {
+     "gadm_gid": "IND.11_1",
+     "records": 5
+    },
+    "Karnataka": {
+     "gadm_gid": "IND.16_1",
+     "records": 4
+    },
+    "Kerala": {
+     "gadm_gid": "IND.17_1",
+     "records": 2
+    },
+    "Maharashtra": {
+     "gadm_gid": "IND.20_1",
+     "records": 7
+    },
+    "NCT of Delhi": {
+     "gadm_gid": "IND.25_1",
+     "records": 1
+    },
+    "Rajasthan": {
+     "gadm_gid": "IND.29_1",
+     "records": 11
+    },
+    "Andhra Pradesh": {
+     "gadm_gid": "IND.2_1",
+     "records": 50
+    },
+    "Tamil Nadu": {
+     "gadm_gid": "IND.31_1",
+     "records": 9
+    },
+    "Telangana": {
+     "gadm_gid": "IND.32_1",
+     "records": 5
+    },
+    "Uttar Pradesh": {
+     "gadm_gid": "IND.34_1",
+     "records": 2
+    },
+    "West Bengal": {
+     "gadm_gid": "IND.36_1",
+     "records": 3
+    }
+   }
+  },
+  "2023": {
+   "total": 188,
+   "query_url": "https://api.gbif.org/v1/occurrence/search?taxonKey=5358460&country=IN&year=2023&limit=0&facet=GADM_LEVEL_1_GID&facetLimit=200",
+   "states": {
+    "Gujarat": {
+     "gadm_gid": "IND.11_1",
+     "records": 77
+    },
+    "Haryana": {
+     "gadm_gid": "IND.12_1",
+     "records": 2
+    },
+    "Karnataka": {
+     "gadm_gid": "IND.16_1",
+     "records": 1
+    },
+    "Kerala": {
+     "gadm_gid": "IND.17_1",
+     "records": 2
+    },
+    "Madhya Pradesh": {
+     "gadm_gid": "IND.19_1",
+     "records": 4
+    },
+    "NCT of Delhi": {
+     "gadm_gid": "IND.25_1",
+     "records": 2
+    },
+    "Rajasthan": {
+     "gadm_gid": "IND.29_1",
+     "records": 24
+    },
+    "Andhra Pradesh": {
+     "gadm_gid": "IND.2_1",
+     "records": 10
+    },
+    "Tamil Nadu": {
+     "gadm_gid": "IND.31_1",
+     "records": 56
+    },
+    "Telangana": {
+     "gadm_gid": "IND.32_1",
+     "records": 7
+    },
+    "Uttar Pradesh": {
+     "gadm_gid": "IND.34_1",
+     "records": 2
+    }
+   }
+  },
+  "2024": {
+   "total": 250,
+   "query_url": "https://api.gbif.org/v1/occurrence/search?taxonKey=5358460&country=IN&year=2024&limit=0&facet=GADM_LEVEL_1_GID&facetLimit=200",
+   "states": {
+    "Gujarat": {
+     "gadm_gid": "IND.11_1",
+     "records": 14
+    },
+    "Haryana": {
+     "gadm_gid": "IND.12_1",
+     "records": 2
+    },
+    "Karnataka": {
+     "gadm_gid": "IND.16_1",
+     "records": 3
+    },
+    "Kerala": {
+     "gadm_gid": "IND.17_1",
+     "records": 20
+    },
+    "Maharashtra": {
+     "gadm_gid": "IND.20_1",
+     "records": 8
+    },
+    "NCT of Delhi": {
+     "gadm_gid": "IND.25_1",
+     "records": 5
+    },
+    "Odisha": {
+     "gadm_gid": "IND.26_1",
+     "records": 1
+    },
+    "Puducherry": {
+     "gadm_gid": "IND.27_1",
+     "records": 1
+    },
+    "Rajasthan": {
+     "gadm_gid": "IND.29_1",
+     "records": 32
+    },
+    "Andhra Pradesh": {
+     "gadm_gid": "IND.2_1",
+     "records": 36
+    },
+    "Tamil Nadu": {
+     "gadm_gid": "IND.31_1",
+     "records": 61
+    },
+    "Telangana": {
+     "gadm_gid": "IND.32_1",
+     "records": 29
+    },
+    "Uttar Pradesh": {
+     "gadm_gid": "IND.34_1",
+     "records": 35
+    },
+    "West Bengal": {
+     "gadm_gid": "IND.36_1",
+     "records": 2
+    },
+    "Chandigarh": {
+     "gadm_gid": "IND.6_1",
+     "records": 1
+    }
+   }
+  },
+  "2025": {
+   "total": 273,
+   "query_url": "https://api.gbif.org/v1/occurrence/search?taxonKey=5358460&country=IN&year=2025&limit=0&facet=GADM_LEVEL_1_GID&facetLimit=200",
+   "states": {
+    "Gujarat": {
+     "gadm_gid": "IND.11_1",
+     "records": 24
+    },
+    "Haryana": {
+     "gadm_gid": "IND.12_1",
+     "records": 2
+    },
+    "Kerala": {
+     "gadm_gid": "IND.17_1",
+     "records": 6
+    },
+    "Maharashtra": {
+     "gadm_gid": "IND.20_1",
+     "records": 7
+    },
+    "NCT of Delhi": {
+     "gadm_gid": "IND.25_1",
+     "records": 10
+    },
+    "Odisha": {
+     "gadm_gid": "IND.26_1",
+     "records": 2
+    },
+    "Rajasthan": {
+     "gadm_gid": "IND.29_1",
+     "records": 43
+    },
+    "Andhra Pradesh": {
+     "gadm_gid": "IND.2_1",
+     "records": 41
+    },
+    "Tamil Nadu": {
+     "gadm_gid": "IND.31_1",
+     "records": 31
+    },
+    "Telangana": {
+     "gadm_gid": "IND.32_1",
+     "records": 26
+    },
+    "Uttar Pradesh": {
+     "gadm_gid": "IND.34_1",
+     "records": 48
+    },
+    "West Bengal": {
+     "gadm_gid": "IND.36_1",
+     "records": 33
+    }
+   }
+  }
+ },
+ "datasets": [
+  {
+   "key": "50c9509d-22c7-4a22-a47d-8c48425ef4a7",
+   "title": "iNaturalist Research-grade Observations",
+   "doi": "10.15468/ab3s5x",
+   "license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+   "records_2015_2025": 463
+  },
+  {
+   "key": "d85d848d-791e-4055-bda5-32c16619ab21",
+   "title": "SeasonWatch - Tree Phenology Dataset (India)",
+   "doi": "10.15468/kdtw96",
+   "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "records_2015_2025": 346
+  },
+  {
+   "key": "af91b0f7-276a-46cb-a82a-17637bfc0f7a",
+   "title": "Floral Survey of Ahmedabad Metro Phase II",
+   "doi": "10.15468/4yu93r",
+   "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "records_2015_2025": 46
+  },
+  {
+   "key": "c6b86c40-ff71-4e5e-902c-111f400d0d56",
+   "title": "India Biodiversity Portal publication grade dataset",
+   "doi": "10.15468/rs5upd",
+   "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "records_2015_2025": 30
+  },
+  {
+   "key": "b0c10ea1-bff9-4148-80e9-35b8e1fec6e2",
+   "title": "Floral Survey of Surat Metro Rail Phase I",
+   "doi": "10.15468/acd9cw",
+   "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "records_2015_2025": 22
+  },
+  {
+   "key": "7a3679ef-5582-4aaa-81f0-8c2545cafc81",
+   "title": "Pl@ntNet observations",
+   "doi": "10.15468/gtebaa",
+   "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "records_2015_2025": 17
+  },
+  {
+   "key": "a9c678ab-e764-4f40-aadf-d605ce122ceb",
+   "title": "Hyderabad Annual Tree Biodiversity Survey - 2024",
+   "doi": "10.15468/6z2par",
+   "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "records_2015_2025": 4
+  },
+  {
+   "key": "040c5662-da76-4782-a48e-cdea1892d14c",
+   "title": "International Barcode of Life project (iBOL)",
+   "doi": "10.15468/inygc6",
+   "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "records_2015_2025": 1
+  },
+  {
+   "key": "6ac3f774-d9fb-4796-b3e9-92bf6c81c084",
+   "title": "NABU|naturgucker",
+   "doi": "10.15468/uc1apo",
+   "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
+   "records_2015_2025": 1
+  },
+  {
+   "key": "e3ce628e-9683-4af7-b7a9-47eef785d3bb",
+   "title": "Earth Guardians Weekly Feed",
+   "doi": "10.15468/slqqt8",
+   "license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
+   "records_2015_2025": 1
+  }
+ ]
+}
