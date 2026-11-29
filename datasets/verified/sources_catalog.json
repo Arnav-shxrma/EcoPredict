@@ -1,6 +1,7 @@
 {
  "species": "Prosopis juliflora (Sw.) DC. (synonym Neltuma juliflora)",
  "compiled": "2026-11-29",
+ "edition_comparability": "ISFR invasive-extent estimates are not like-for-like between editions. From 2019 to 2021 all 20 estimates checked (five species each in Andhra Pradesh, Gujarat, Haryana and Rajasthan) fell to 49-57% of the 2019 value, which points to a change of method or scaling rather than of vegetation. Changes from 2021 to 2023 are large and uneven. Growth rates computed across editions are unreliable.",
  "measurement_types": {
   "observed": "Survey, database or administrative figure as published.",
   "peer_reviewed_coefficient": "Value from a peer-reviewed field, remote-sensing or model study.",
@@ -9,10 +10,11 @@
  "global_limitations": [
   "No source gives a complete annual state series for 2015-2025.",
   "No verified Indian value for P. juliflora water use per hectare or groundwater change.",
-  "Year is the report edition or sampling year given by the source; see data_period."
+  "Year is the report edition or sampling year given by the source; see data_period.",
+  "ISFR invasive-extent estimates are not comparable between editions; see edition_comparability."
  ],
  "legacy_dataset_audit": {
-  "file": "datasets/raw/data.csv",
+  "file": "datasets/archive/legacy_22_parameters/data.csv",
   "verdict": "Synthetic or formula-generated. Do not use any record or coefficient.",
   "evidence": [
    "Carbon_Seq_MT, Charcoal_Yield_MT, Bioethanol_2G_KL and Water_Consumed_ML are exactly 0.47, 0.30, 0.24 and 4.15 times Biomass_Yield_MT in all 1,240 rows; Economic_Value_USD is exactly 150 times Charcoal_Yield_MT.",
@@ -27,70 +29,110 @@
    "title": "iNaturalist Research-grade Observations",
    "doi": "10.15468/ab3s5x",
    "license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
-   "records_2015_2025": 463
+   "records_2015_2025": 463,
+   "source_name": "iNaturalist Research-grade Observations",
+   "publication_year": 2026,
+   "source_url": "https://doi.org/10.15468/ab3s5x",
+   "measurement_type": "observed"
   },
   {
    "key": "d85d848d-791e-4055-bda5-32c16619ab21",
    "title": "SeasonWatch - Tree Phenology Dataset (India)",
    "doi": "10.15468/kdtw96",
    "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
-   "records_2015_2025": 346
+   "records_2015_2025": 346,
+   "source_name": "SeasonWatch - Tree Phenology Dataset (India)",
+   "publication_year": 2026,
+   "source_url": "https://doi.org/10.15468/kdtw96",
+   "measurement_type": "observed"
   },
   {
    "key": "af91b0f7-276a-46cb-a82a-17637bfc0f7a",
    "title": "Floral Survey of Ahmedabad Metro Phase II",
    "doi": "10.15468/4yu93r",
    "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
-   "records_2015_2025": 46
+   "records_2015_2025": 46,
+   "source_name": "Floral Survey of Ahmedabad Metro Phase II",
+   "publication_year": 2026,
+   "source_url": "https://doi.org/10.15468/4yu93r",
+   "measurement_type": "observed"
   },
   {
    "key": "c6b86c40-ff71-4e5e-902c-111f400d0d56",
    "title": "India Biodiversity Portal publication grade dataset",
    "doi": "10.15468/rs5upd",
    "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
-   "records_2015_2025": 30
+   "records_2015_2025": 30,
+   "source_name": "India Biodiversity Portal publication grade dataset",
+   "publication_year": 2026,
+   "source_url": "https://doi.org/10.15468/rs5upd",
+   "measurement_type": "observed"
   },
   {
    "key": "b0c10ea1-bff9-4148-80e9-35b8e1fec6e2",
    "title": "Floral Survey of Surat Metro Rail Phase I",
    "doi": "10.15468/acd9cw",
    "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
-   "records_2015_2025": 22
+   "records_2015_2025": 22,
+   "source_name": "Floral Survey of Surat Metro Rail Phase I",
+   "publication_year": 2026,
+   "source_url": "https://doi.org/10.15468/acd9cw",
+   "measurement_type": "observed"
   },
   {
    "key": "7a3679ef-5582-4aaa-81f0-8c2545cafc81",
    "title": "Pl@ntNet observations",
    "doi": "10.15468/gtebaa",
    "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
-   "records_2015_2025": 17
+   "records_2015_2025": 17,
+   "source_name": "Pl@ntNet observations",
+   "publication_year": 2026,
+   "source_url": "https://doi.org/10.15468/gtebaa",
+   "measurement_type": "observed"
   },
   {
    "key": "a9c678ab-e764-4f40-aadf-d605ce122ceb",
    "title": "Hyderabad Annual Tree Biodiversity Survey - 2024",
    "doi": "10.15468/6z2par",
    "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
-   "records_2015_2025": 4
+   "records_2015_2025": 4,
+   "source_name": "Hyderabad Annual Tree Biodiversity Survey - 2024",
+   "publication_year": 2026,
+   "source_url": "https://doi.org/10.15468/6z2par",
+   "measurement_type": "observed"
   },
   {
    "key": "040c5662-da76-4782-a48e-cdea1892d14c",
    "title": "International Barcode of Life project (iBOL)",
    "doi": "10.15468/inygc6",
    "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
-   "records_2015_2025": 1
+   "records_2015_2025": 1,
+   "source_name": "International Barcode of Life project (iBOL)",
+   "publication_year": 2026,
+   "source_url": "https://doi.org/10.15468/inygc6",
+   "measurement_type": "observed"
   },
   {
    "key": "6ac3f774-d9fb-4796-b3e9-92bf6c81c084",
    "title": "NABU|naturgucker",
    "doi": "10.15468/uc1apo",
    "license": "http://creativecommons.org/licenses/by/4.0/legalcode",
-   "records_2015_2025": 1
+   "records_2015_2025": 1,
+   "source_name": "NABU|naturgucker",
+   "publication_year": 2026,
+   "source_url": "https://doi.org/10.15468/uc1apo",
+   "measurement_type": "observed"
   },
   {
    "key": "e3ce628e-9683-4af7-b7a9-47eef785d3bb",
    "title": "Earth Guardians Weekly Feed",
    "doi": "10.15468/slqqt8",
    "license": "http://creativecommons.org/licenses/by-nc/4.0/legalcode",
-   "records_2015_2025": 1
+   "records_2015_2025": 1,
+   "source_name": "Earth Guardians Weekly Feed",
+   "publication_year": 2026,
+   "source_url": "https://doi.org/10.15468/slqqt8",
+   "measurement_type": "observed"
   }
  ],
  "sources": [
@@ -110,7 +152,7 @@
     "Only the top five species of each table are published: absence from a table is not absence from the state.",
     "Invasive extent is a sample-plot estimate for Recorded Forest Area / Green Wash only, not the whole state.",
     "State chapters do not state the inventory years behind these tables.",
-    "Not comparable with ISFR 2023 figures without checking method changes."
+    "Not like-for-like with ISFR 2021 or 2023: see the isfr2021 entry."
    ],
    "publisher": "Forest Survey of India (FSI), MoEFCC",
    "pdf_url_pattern": "http://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-{slug}.pdf"
@@ -311,17 +353,59 @@
    "journal": "Scientific Reports 10: 20391"
   },
   {
+   "source_id": "isfr2021",
+   "title": "India State of Forest Report 2021 (chapter 13 state chapters and annexures)",
+   "publication_year": 2021,
+   "url": "https://fsi.nic.in/isfr-2021/chapter-13.pdf",
+   "accessed": "2026-11-29",
+   "access_level": "page images searched with OCR; every Prosopis juliflora value read from the page image",
+   "supports": [
+    "invasive extent inside RFA/Green Wash",
+    "stems inside RFA by diameter class",
+    "TOF relative abundance",
+    "national TOF stems and volume (diameter 10 cm and above)"
+   ],
+   "limitations": [
+    "Only the top five species of each table are published: absence from a table is not absence from the state.",
+    "From 2019 to 2021 every one of 20 invasive-species estimates checked in Andhra Pradesh, Gujarat, Haryana and Rajasthan fell to 49-57% of its 2019 value, so the two editions are not like-for-like.",
+    "The Delhi diameter-class table prints its unit as sq km, apparently in error, and is not recorded."
+   ],
+   "publisher": "Forest Survey of India (FSI), MoEFCC",
+   "pdf_urls": [
+    "https://fsi.nic.in/isfr-2021/chapter-13.pdf",
+    "https://fsi.nic.in/isfr-2021/refference-annxure-contribute.pdf"
+   ]
+  },
+  {
+   "source_id": "rbi_hsis_t107",
+   "title": "RBI Handbook of Statistics on Indian States 2024-25, Table 107: State-wise Status of Ground Water Extraction in India (source: CGWB National Compilation)",
+   "publication_year": 2025,
+   "url": "https://www.rbi.org.in/scripts/PublicationsView.aspx?id=23556",
+   "accessed": "2026-11-29",
+   "access_level": "web table parsed",
+   "supports": [
+    "annual extractable groundwater resource, annual extraction and stage of extraction by state (cgwb_groundwater_data.csv), assessment years 2017, 2020, 2022, 2023, 2024"
+   ],
+   "limitations": [
+    "Republication of CGWB figures; 'net ground water availability for future use' is not included.",
+    "CGWB, PIB and Jal Shakti pages refused automated requests, so the original compilation was not read.",
+    "West Bengal 2017 and 2020 carry the 2013 assessment.",
+    "Punjab 2022 is printed inconsistently (17.07 extractable, 28.02 extraction, stage 165.99); copied as printed."
+   ],
+   "publisher": "Reserve Bank of India"
+  },
+  {
    "source_id": "isfr2015",
    "title": "India State of Forest Report 2015",
    "publication_year": 2015,
    "url": "http://fsi.nic.in/forest-report-2015",
    "accessed": "2026-11-29",
-   "access_level": "not examined",
+   "access_level": "state chapters (181 pages), growing stock, tree cover and annexure searched as page images",
    "supports": [],
    "limitations": [
-    "The state chapters file (35 MB) was outside the download limit and was not examined.",
-    "The tree cover chapter downloaded has no extractable text.",
-    "A gap in this catalog, not in the report."
+    "No state table or figure for Prosopis juliflora found. The Rajasthan chapter mentions its plantation and regeneration as a reason for forest cover change, without a value.",
+    "The national trees-outside-forests annexure lists 40 leading species and does not include it.",
+    "The forest cover chapter was not examined."
    ],
    "publisher": "Forest Survey of India (FSI), MoEFCC"
   },
@@ -331,25 +415,11 @@
    "publication_year": 2017,
    "url": "http://fsi.nic.in/forest-report-2017",
    "accessed": "2026-11-29",
-   "access_level": "state chapters for Gujarat, Haryana and Rajasthan inspected as page images",
+   "access_level": "all 28 state chapters, growing stock and tree cover chapters searched as page images",
    "supports": [],
    "limitations": [
-    "Pages are images. The three chapters inspected cover land use, forest cover, growing stock, carbon stock and water bodies, with no species or invasive-species table.",
-    "Other state chapters and the national chapters were not examined."
-   ],
-   "publisher": "Forest Survey of India (FSI), MoEFCC"
-  },
-  {
-   "source_id": "isfr2021",
-   "title": "India State of Forest Report 2021",
-   "publication_year": 2021,
-   "url": "http://fsi.nic.in/forest-report-2021-details",
-   "accessed": "2026-11-29",
-   "access_level": "chapters 1-7 downloaded; no extractable text",
-   "supports": [],
-   "limitations": [
-    "Page text could not be extracted (no OCR or PDF renderer available); chapters 8-13 not downloaded.",
-    "A gap in this catalog, not evidence that the report omits Prosopis juliflora."
+    "No mention of Prosopis juliflora or invasive species found in the state chapters.",
+    "Forest cover, carbon, introduction and annexure chapters were not examined."
    ],
    "publisher": "Forest Survey of India (FSI), MoEFCC"
   },

@@ -47,7 +47,7 @@ SOURCES = [
            ["Only the top five species of each table are published: absence from a table is not absence from the state.",
             "Invasive extent is a sample-plot estimate for Recorded Forest Area / Green Wash only, not the whole state.",
             "State chapters do not state the inventory years behind these tables.",
-            "Not comparable with ISFR 2023 figures without checking method changes."],
+            "Not like-for-like with ISFR 2021 or 2023: see the isfr2021 entry."],
            publisher=FSI, pdf_url_pattern=ISFR19_STATE_URL),
     source("isfr2023_v1", "India State of Forest Report 2023, Volume I", 2023, ISFR23_V1_URL,
            "text and tables read (chapter 7 and annexures)",
@@ -135,21 +135,37 @@ SOURCES = [
             "Soil sampled 2017 and 2018 dry seasons."],
            authors="Mbaabu PR, Olago D, Gichaba M, Eckert S, Eschen R, Oriaso S, Choge SK, Linders TEW, Schaffner U",
            journal="Scientific Reports 10: 20391"),
+    source("isfr2021", "India State of Forest Report 2021 (chapter 13 state chapters and annexures)", 2021,
+           "https://fsi.nic.in/isfr-2021/chapter-13.pdf",
+           "page images searched with OCR; every Prosopis juliflora value read from the page image",
+           ["invasive extent inside RFA/Green Wash", "stems inside RFA by diameter class", "TOF relative abundance",
+            "national TOF stems and volume (diameter 10 cm and above)"],
+           ["Only the top five species of each table are published: absence from a table is not absence from the state.",
+            "From 2019 to 2021 every one of 20 invasive-species estimates checked in Andhra Pradesh, Gujarat, Haryana "
+            "and Rajasthan fell to 49-57% of its 2019 value, so the two editions are not like-for-like.",
+            "The Delhi diameter-class table prints its unit as sq km, apparently in error, and is not recorded."],
+           publisher=FSI, pdf_urls=["https://fsi.nic.in/isfr-2021/chapter-13.pdf",
+                                    "https://fsi.nic.in/isfr-2021/refference-annxure-contribute.pdf"]),
+    source("rbi_hsis_t107", "RBI Handbook of Statistics on Indian States 2024-25, Table 107: State-wise Status of "
+           "Ground Water Extraction in India (source: CGWB National Compilation)", 2025,
+           "https://www.rbi.org.in/scripts/PublicationsView.aspx?id=23556", "web table parsed",
+           ["annual extractable groundwater resource, annual extraction and stage of extraction by state "
+            "(cgwb_groundwater_data.csv), assessment years 2017, 2020, 2022, 2023, 2024"],
+           ["Republication of CGWB figures; 'net ground water availability for future use' is not included.",
+            "CGWB, PIB and Jal Shakti pages refused automated requests, so the original compilation was not read.",
+            "West Bengal 2017 and 2020 carry the 2013 assessment.",
+            "Punjab 2022 is printed inconsistently (17.07 extractable, 28.02 extraction, stage 165.99); copied as printed."], publisher="Reserve Bank of India"),
     # ---- consulted, but contributing no values -----------------------------------------------------
     source("isfr2015", "India State of Forest Report 2015", 2015, "http://fsi.nic.in/forest-report-2015",
-           "not examined", [],
-           ["The state chapters file (35 MB) was outside the download limit and was not examined.",
-            "The tree cover chapter downloaded has no extractable text.", "A gap in this catalog, not in the report."],
-           publisher=FSI),
+           "state chapters (181 pages), growing stock, tree cover and annexure searched as page images", [],
+           ["No state table or figure for Prosopis juliflora found. The Rajasthan chapter mentions its plantation and "
+            "regeneration as a reason for forest cover change, without a value.",
+            "The national trees-outside-forests annexure lists 40 leading species and does not include it.",
+            "The forest cover chapter was not examined."], publisher=FSI),
     source("isfr2017", "India State of Forest Report 2017", 2017, "http://fsi.nic.in/forest-report-2017",
-           "state chapters for Gujarat, Haryana and Rajasthan inspected as page images", [],
-           ["Pages are images. The three chapters inspected cover land use, forest cover, growing stock, carbon stock "
-            "and water bodies, with no species or invasive-species table.",
-            "Other state chapters and the national chapters were not examined."], publisher=FSI),
-    source("isfr2021", "India State of Forest Report 2021", 2021, "http://fsi.nic.in/forest-report-2021-details",
-           "chapters 1-7 downloaded; no extractable text", [],
-           ["Page text could not be extracted (no OCR or PDF renderer available); chapters 8-13 not downloaded.",
-            "A gap in this catalog, not evidence that the report omits Prosopis juliflora."], publisher=FSI),
+           "all 28 state chapters, growing stock and tree cover chapters searched as page images", [],
+           ["No mention of Prosopis juliflora or invasive species found in the state chapters.",
+            "Forest cover, carbon, introduction and annexure chapters were not examined."], publisher=FSI),
     source("bhojvaid1998", "Soil dynamics in an age sequence of Prosopis juliflora planted for sodic soil restoration "
            "in India", 1998, "https://doi.org/10.1016/s0378-1127(97)00310-1", "not accessed (record only)", [],
            ["Likely holds Haryana soil carbon values by plantation age; obtain the full text before use."],
@@ -316,6 +332,49 @@ for metric, value, unit, scope, locator in NATIONAL:
                        period="NFI data 2016-2022",
                        notes="Agroforestry and trees-outside-forests totals overlap in coverage; do not add them."))
 
+# ISFR 2021, chapter 13 (page numbers are pages of chapter-13.pdf)
+IMAGE = "page_image_read"
+for state, value, table, page in (("Andhra Pradesh", "46", "13.1.19", 12), ("Gujarat", "143", "13.8.19", 71),
+                                  ("Haryana", "29", "13.9.19", 80), ("Rajasthan", "83", "13.22.19", 192),
+                                  ("Delhi", "3.00", "13.6.18", 54)):
+    ROWS.append(record("invasive_extent_forest", state, 2021, "isfr2021", f"Table {table}, PDF page {page}", "sq km",
+                       value, scope=RFA, evidence=IMAGE))
+for state, values, table, page in (("Haryana", ("2250", "105", "0"), "13.9.13", 79),
+                                   ("Punjab", ("14136", "835", "56"), "13.21.13", 181)):
+    for band, count in zip(("10_30cm", "30_60cm", "over_60cm"), values):
+        ROWS.append(record(f"stems_forest_dbh_{band}", state, 2021, "isfr2021", f"Table {table}, PDF page {page}",
+                           "thousand stems", count, scope=RFA, evidence=IMAGE))
+for state, area, value, table, page in (
+    ("Delhi", "rural", "29.52", "13.6.14", 53), ("Delhi", "urban", "8.11", "13.6.15", 53),
+    ("Gujarat", "rural", "6.34", "13.8.14", 69), ("Haryana", "urban", "6.30", "13.9.15", 79),
+    ("Rajasthan", "rural", "10.13", "13.22.14", 190), ("Rajasthan", "urban", "14.89", "13.22.15", 190),
+    ("Uttar Pradesh", "urban", "4.12", "13.27.15", 235), ("Chandigarh", "rural", "8.17", "13.31.14", 273),
+):
+    ROWS.append(record(f"tof_{area}_relative_abundance", state, 2021, "isfr2021", f"Table {table}, PDF page {page}",
+                       "percent", value, scope=f"Trees outside forests, {area}", evidence=IMAGE,
+                       notes="Share of tree numbers among species outside forests."))
+ANNEX21 = "https://fsi.nic.in/isfr-2021/refference-annxure-contribute.pdf"
+for metric, value, unit, locator in (
+    ("tof_stems_total", "133119", "thousand stems", "Annexure III C, PDF page 18"),
+    ("tof_stems_dbh_10_30cm", "129250", "thousand stems", "Annexure III C, PDF page 18"),
+    ("tof_stems_dbh_30_60cm", "3549", "thousand stems", "Annexure III C, PDF page 18"),
+    ("tof_stems_dbh_over_60cm", "320", "thousand stems", "Annexure III C, PDF page 18"),
+    ("tof_growing_stock", "10.94", "million cubic m", "Annexure III D, PDF page 19"),
+):
+    ROWS.append(record(metric, "All India", 2021, "isfr2021", locator, unit, value, scope="Trees outside forests",
+                       evidence=IMAGE, url=ANNEX21,
+                       notes="Counts diameter 10 cm and above; ISFR 2023 also counts 5-10 cm."))
+
+# Reference constant: physical upper bound for projections, not a Prosopis measurement
+AREAS = (162923, 83743, 78438, 94163, 135192, 3702, 196244, 44212, 55673, 79716, 191791, 38852, 308252, 307713, 22327,
+         22429, 21081, 16579, 155707, 50362, 342239, 7096, 130060, 112122, 10486, 240928, 53483, 88752)
+AREA_NOTE = "Reference constant used to bound projections; not a Prosopis juliflora measurement."
+for state, area in zip(STATES, AREAS):
+    ROWS.append(record("reference_geographical_area", state, 2023, "isfr2023_v1", "Table 7.4, PDF page 245", "sq km",
+                       str(area), scope="Notified geographical area", notes=AREA_NOTE))
+ROWS.append(record("reference_geographical_area", "All India", 2023, "isfr2023_v1", "Table 7.4, PDF page 246", "sq km",
+                   "3287469", scope="Notified geographical area", notes=AREA_NOTE))
+
 # Administrative figures, Tamil Nadu
 for metric, value in (("forest_dept_infested_area", "14563"), ("forest_dept_removed_area", "4548"),
                       ("forest_dept_remaining_area", "10015")):
@@ -410,40 +469,27 @@ for year in YEARS:
                                "records", mtype="not_reported", reason="no_gbif_records", url=entry["query_url"]))
 
 # One invasive-extent row for every state and year.
-EDITION_CHECKED = {2019: ("isfr2019_v2", ISFR19), 2023: ("isfr2023_v2", ISFR23)}
-INSPECTED_2017 = {"Gujarat", "Haryana", "Rajasthan"}
-
-
-def unusable_edition(year, state):
-    """(source_id, reason, note) for ISFR editions that could not supply a value."""
-    if year == 2015:
-        return "isfr2015", "edition_not_examined", "State chapters not examined (download limit)."
-    if year == 2021:
-        return "isfr2021", "edition_text_not_readable", "No extractable text; not examined."
-    if state in INSPECTED_2017:
-        return "isfr2017", "no_species_table_in_state_chapter", "Chapter inspected: no species or invasive table."
-    return ("isfr2017", "edition_not_examined",
-            "Chapter not inspected; the three inspected chapters have no species table.")
-
-
+EDITION_GAPS = {
+    2015: ("isfr2015", "no_species_table_in_state_chapter", "State chapter searched: no species or invasive table."),
+    2017: ("isfr2017", "no_species_table_in_state_chapter", "State chapter searched: no species or invasive table."),
+    2019: ("isfr2019_v2", "not_in_published_top_five", None),
+    2021: ("isfr2021", "not_in_published_top_five", None),
+    2023: ("isfr2023_v2", "not_in_published_top_five", None),
+}
+TOP_FIVE_NOTE = "Table checked; it lists only leading species. This is not evidence of absence."
 have = {(r["state"], r["year"]) for r in ROWS if r["metric"] == "invasive_extent_forest"}
 for state in STATES:
     for year in YEARS:
         if (state, year) in have:
             continue
-        if year in EDITION_CHECKED:
-            sid = EDITION_CHECKED[year][0]
+        if year in EDITION_GAPS:
+            sid, reason, note = EDITION_GAPS[year]
             url = None
             if year == 2019:
                 slug = "tamilnadu" if state == "Tamil Nadu" else state.lower().replace(" ", "-")
                 url = ISFR19_STATE_URL.format(slug=slug)
-            ROWS.append(record("invasive_extent_forest", state, year, sid, "state invasive species table", "sq km",
-                               mtype="not_reported", reason="not_in_published_top_five", url=url, scope=RFA,
-                               notes="Table checked; it lists only leading species. This is not evidence of absence."))
-        elif year in (2015, 2017, 2021):
-            sid, reason, note = unusable_edition(year, state)
-            ROWS.append(record("invasive_extent_forest", state, year, sid, "", "sq km", mtype="not_reported",
-                               reason=reason, scope=RFA, notes=note))
+            ROWS.append(record("invasive_extent_forest", state, year, sid, "state chapter", "sq km",
+                               mtype="not_reported", reason=reason, url=url, scope=RFA, notes=note or TOP_FIVE_NOTE))
         else:
             ROWS.append(record("invasive_extent_forest", state, year, "", "", "sq km", mtype="not_reported",
                                reason="no_isfr_edition_for_year", scope=RFA,
@@ -481,6 +527,7 @@ def main():
     catalog = {
         "species": "Prosopis juliflora (Sw.) DC. (synonym Neltuma juliflora)",
         "compiled": ACCESSED,
+        "edition_comparability": COMPARABILITY,
         "measurement_types": {
             "observed": "Survey, database or administrative figure as published.",
             "peer_reviewed_coefficient": "Value from a peer-reviewed field, remote-sensing or model study.",
@@ -490,9 +537,15 @@ def main():
             "No source gives a complete annual state series for 2015-2025.",
             "No verified Indian value for P. juliflora water use per hectare or groundwater change.",
             "Year is the report edition or sampling year given by the source; see data_period.",
+            "ISFR invasive-extent estimates are not comparable between editions; see edition_comparability.",
         ],
         "legacy_dataset_audit": LEGACY_AUDIT,
-        "gbif_datasets": GBIF["datasets"],
+        "gbif_datasets": [
+            {**d, "source_name": d["title"], "publication_year": GBIF["publication_year"],
+             "source_url": f"https://doi.org/{d['doi']}" if d["doi"] else GBIF["source_url"],
+             "measurement_type": "observed"}
+            for d in GBIF["datasets"]
+        ],
         "sources": SOURCES,
     }
     with open(os.path.join(HERE, "sources_catalog.json"), "w", encoding="utf-8", newline="\n") as handle:
@@ -504,8 +557,15 @@ def main():
     print(f"{len(ordered)} records {kinds}")
 
 
+COMPARABILITY = (
+    "ISFR invasive-extent estimates are not like-for-like between editions. From 2019 to 2021 all 20 estimates checked "
+    "(five species each in Andhra Pradesh, Gujarat, Haryana and Rajasthan) fell to 49-57% of the 2019 value, which "
+    "points to a change of method or scaling rather than of vegetation. Changes from 2021 to 2023 are large and uneven. "
+    "Growth rates computed across editions are unreliable."
+)
+
 LEGACY_AUDIT = {
-    "file": "datasets/raw/data.csv",
+    "file": "datasets/archive/legacy_22_parameters/data.csv",
     "verdict": "Synthetic or formula-generated. Do not use any record or coefficient.",
     "evidence": [
         "Carbon_Seq_MT, Charcoal_Yield_MT, Bioethanol_2G_KL and Water_Consumed_ML are exactly 0.47, 0.30, 0.24 and "

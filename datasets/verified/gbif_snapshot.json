@@ -1,4 +1,8 @@
 {
+ "source_name": "GBIF occurrence records, Prosopis juliflora, India",
+ "source_url": "https://www.gbif.org/occurrence/search?country=IN&taxon_key=5358460",
+ "publication_year": 2026,
+ "measurement_type": "observed",
  "accessed": "2026-11-29",
  "taxon_key": 5358460,
  "country": "IN",

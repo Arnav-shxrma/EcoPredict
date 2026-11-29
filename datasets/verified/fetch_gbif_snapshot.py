@@ -45,7 +45,11 @@ def main():
         meta, _ = get(f"/dataset/{key}")
         datasets.append({"key": key, "title": meta.get("title"), "doi": meta.get("doi"),
                          "license": meta.get("license"), "records_2015_2025": count})
-    snapshot = {"accessed": datetime.date.today().isoformat(), "taxon_key": TAXON_KEY, "country": "IN",
+    accessed = datetime.date.today()
+    snapshot = {"source_name": "GBIF occurrence records, Prosopis juliflora, India",
+                "source_url": f"https://www.gbif.org/occurrence/search?country=IN&taxon_key={TAXON_KEY}",
+                "publication_year": accessed.year, "measurement_type": "observed",
+                "accessed": accessed.isoformat(), "taxon_key": TAXON_KEY, "country": "IN",
                 "years": years, "datasets": datasets}
     with open(OUT, "w", encoding="utf-8", newline="\n") as handle:
         json.dump(snapshot, handle, indent=1, ensure_ascii=False)
