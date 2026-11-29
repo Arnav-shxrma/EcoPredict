@@ -125,9 +125,15 @@ def test_invaded_area_never_shows_a_status():
     assert 'const statusFor = (parameter, status) => parameter === "prosopis_invaded_extent_sq_km" ? "" : label(status);' in HTML
     assert '$("kpiCagrSub").textContent = "";' in HTML and 'const status = parameter === AREA ? "" : label(item.status);' in HTML
     for use in ("statusFor(pid, p.status)", "statusFor(paramId, t.status)", "statusFor(paramId, s.target_status)",
-                "statusFor(paramId, r.status)", 'id === AREA ? "" : p.status'):
+                "statusFor(paramId, r.status)"):
         assert use in HTML, use
     assert "label(s.growth_status)" not in HTML and "growthGaps" not in HTML
+
+
+def test_exports_carry_no_status_column():
+    exports = HTML[HTML.index("function chartImage"):HTML.index("function downloadCsvRows")]
+    assert "Status" not in exports and ".status" not in exports.replace("day_zero_status", "")
+    assert "compress: true" in exports and '"image/jpeg"' in exports
 
 
 @pytest.mark.parametrize("element", ["chatWidget", "chatToggle", "chatPanel", "chatClose", "chatLog", "chatChips",
@@ -153,3 +159,9 @@ def test_all_india_day_zero_is_shown_with_the_selected_state():
                    "Spare groundwater used"):
         assert needle in HTML, needle
     assert HTML.index('id="nationalDayZeroHero"') < HTML.index('id="growthChart"')
+
+
+def test_phone_layout_rules():
+    assert "@media (max-width:767px){header{position:static!important}}" in HTML
+    assert "function fitForPhone" in HTML and HTML.count("fitForPhone(config)") == 3
+    assert 'aria-label="EcoPredict Assistant"' in HTML and '<span class="hidden sm:inline"> EcoPredict Assistant</span>' in HTML

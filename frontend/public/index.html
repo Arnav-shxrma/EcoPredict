@@ -55,6 +55,8 @@ html.dark #chatPanel{border-color:#25324a}
 .bg-white.rounded-2xl.accent-national{border-left:5px solid #e11d48!important}
 .bg-white.rounded-2xl.accent-good{border-top:5px solid #10b981!important}
 .bg-white.rounded-2xl.accent-bad{border-top:5px solid #f43f5e!important}
+/* Phones: a pinned header would cover half the screen, so it scrolls away. */
+@media (max-width:767px){header{position:static!important}}
 .theory{margin-top:12px;border-left:4px solid #10b981;background:#f1f5f9;border-radius:0 10px 10px 0;padding:8px 12px;font-size:12px;line-height:1.55;color:#334155}
 .theory b{display:block;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#047857}
 .theory:empty{display:none}
@@ -690,7 +692,7 @@ html.dark .theory b{color:#34d399}
         <button id="chatSend" type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 rounded-xl">Send</button>
       </form>
     </section>
-    <button id="chatToggle" type="button" aria-expanded="false" aria-controls="chatPanel" class="tab-active text-sm font-bold px-4 py-3 rounded-full shadow-xl">💬 EcoPredict Assistant</button>
+    <button id="chatToggle" type="button" aria-expanded="false" aria-controls="chatPanel" aria-label="EcoPredict Assistant" class="tab-active text-sm font-bold px-4 py-3 rounded-full shadow-xl">💬<span class="hidden sm:inline"> EcoPredict Assistant</span></button>
   </div>
 
   <footer class="bg-slate-900 text-slate-400 text-xs py-6 border-t border-slate-800 mt-10 no-print">
@@ -800,6 +802,32 @@ html.dark .theory b{color:#34d399}
     // Plain-English takeaway: what the picture shows, how Kikar causes it, and what follows if nothing is done.
     const theoryHtml = lines => lines && lines.length ? `<b>What this graph says</b>${lines.map(line => `<span class="block">${esc(line)}</span>`).join("")}` : "";
 
+    // Phone screens: smaller chart text, wrapped category names, doughnut legend underneath and short legend labels
+    // (Chart.js cannot wrap a legend label, and the box under each chart gives the full explanation).
+    function fitForPhone(config) {
+      if (window.innerWidth >= 640) return config;
+      const options = config.options, plugins = options.plugins || {}, legend = plugins.legend || {};
+      const ring = config.type === "doughnut";
+      const makeLabels = (ring ? Chart.overrides.doughnut : Chart.defaults).plugins.legend.labels.generateLabels;
+      const labels = { ...legend.labels, boxWidth: 12, font: { size: 10 },
+        generateLabels: chart => makeLabels(chart).map(item => ring ? item : { ...item, text: item.text.replace(/\s*\([^)]*\)/g, "").split(":")[0] }) };
+      options.plugins = { ...plugins, legend: { ...legend, labels, ...(ring ? { position: "bottom" } : {}) } };
+      Object.entries(options.scales || {}).forEach(([key, scale]) => {
+        options.scales[key] = { ...scale, ticks: { ...scale.ticks, font: { size: 9 } },
+          ...(scale.title ? { title: { ...scale.title, font: { size: 9 } } } : {}) };
+      });
+      if (config.type === "bar" && options.indexAxis !== "y") {
+        const wrap = text => String(text).split(" ").reduce((lines, word) => {
+          const last = lines[lines.length - 1];
+          if (last !== undefined && `${last} ${word}`.length <= 14) lines[lines.length - 1] = `${last} ${word}`;
+          else lines.push(word);
+          return lines;
+        }, []);
+        config.data.labels = config.data.labels.map(label => typeof label === "string" && label.length > 14 ? wrap(label) : label);
+      }
+      return config;
+    }
+
     // `build` returns a fresh Chart.js config, so the modal can render its own copy.
     function drawChart(key, canvasId, title, build, theory) {
       destroyChart(key);
@@ -807,7 +835,7 @@ html.dark .theory b{color:#34d399}
       $(`${canvasId}Theory`).innerHTML = theoryHtml(theory);
       const config = build();
       config.options = { responsive: true, maintainAspectRatio: false, ...config.options };
-      charts[key] = new Chart($(canvasId), config);
+      charts[key] = new Chart($(canvasId), fitForPhone(config));
     }
 
     function openChartModal(canvasId) {
@@ -820,7 +848,7 @@ html.dark .theory b{color:#34d399}
       document.body.style.overflow = "hidden";
       const config = entry.build();
       config.options = { ...config.options, responsive: true, maintainAspectRatio: false, devicePixelRatio: Math.max(2, window.devicePixelRatio || 1) };
-      modalChart = new Chart($("chartModalCanvas"), config);
+      modalChart = new Chart($("chartModalCanvas"), fitForPhone(config));
       $("chartModalClose").focus();
     }
 
@@ -1220,7 +1248,7 @@ html.dark .theory b{color:#34d399}
             { label: "Red bar = water Kikar uses in a year", data: records.map(r => r.kikar_draw_bcm || null), backgroundColor: "rgba(225,29,72,0.85)", borderRadius: 4 },
             { label: "Blue bar = spare groundwater in a year (CGWB 2025)", data: records.map(r => r.r_avail_bcm || null), backgroundColor: "rgba(37,99,235,0.7)", borderRadius: 4 }
           ] },
-          options: { scales: { y: { type: "logarithmic", title: { display: true, text: "Billion cubic metres (squeezed scale)" } } } }
+          options: { scales: { y: { type: "logarithmic", ticks: { maxTicksLimit: 8 }, title: { display: true, text: "Billion cubic metres (squeezed scale)" } } } }
         });
         theory = [`Red bar = water Kikar uses in a year; blue bar = groundwater still spare.`,
           mine.data_class === "zero" ? `No Kikar recorded in ${state}: it takes none of the ${fmt(mine.r_avail_bcm)} billion m³ spare.`
@@ -1502,11 +1530,38 @@ html.dark .theory b{color:#34d399}
       $("repNegTable").innerHTML = rows("negative");
     }
 
+    // Each chart is redrawn off screen at its printed shape, in light colours on white, so the report never holds a
+    // stretched, dim (dark theme) or blank (hidden tab) picture.
+    function chartImage(canvasId, width, height) {
+      const holder = document.createElement("div");
+      holder.style.cssText = `position:fixed;left:-10000px;top:0;width:${width}px;height:${height}px`;
+      const canvas = document.createElement("canvas");
+      canvas.width = width; canvas.height = height;
+      holder.appendChild(canvas); document.body.appendChild(holder);
+      const theme = [Chart.defaults.color, Chart.defaults.borderColor];
+      Chart.defaults.color = "#334155"; Chart.defaults.borderColor = "rgba(0,0,0,.1)";
+      let chart;
+      try {
+        const config = chartConfigs[canvasId].build();
+        config.options = { ...config.options, responsive: false, maintainAspectRatio: false, animation: false, devicePixelRatio: 2 };
+        chart = new Chart(canvas, config);
+        const page = document.createElement("canvas");
+        page.width = canvas.width; page.height = canvas.height;
+        const ink = page.getContext("2d");
+        ink.fillStyle = "#fff"; ink.fillRect(0, 0, page.width, page.height); ink.drawImage(canvas, 0, 0);
+        return page.toDataURL("image/jpeg", 0.92);
+      } finally {
+        if (chart) chart.destroy();
+        holder.remove();
+        [Chart.defaults.color, Chart.defaults.borderColor] = theme;
+      }
+    }
+
     async function generateFullPdfReport() {
       if (!currentAssessment) return;
       if (!window.jspdf || !window.jspdf.jsPDF) { window.print(); return; }
       const { jsPDF } = window.jspdf;
-      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4", compress: true });
       const d = currentAssessment, ascii = t => String(t).replace(/[—–]/g, "-").replace(/×/g, "x").replace(/→/g, "->").replace(/³/g, "3");
       doc.setFillColor(15, 23, 42); doc.rect(0, 0, 210, 36, "F");
       doc.setTextColor(16, 185, 129); doc.setFontSize(9); doc.setFont("helvetica", "bold");
@@ -1519,39 +1574,47 @@ html.dark .theory b{color:#34d399}
       [...reportSentences(d), `Warning: ${META.comparability_warning}`].forEach(sentence => {
         const lines = doc.splitTextToSize(ascii(sentence), 182); doc.text(lines, 14, y); y += lines.length * 4.4 + 2;
       });
-      doc.addPage();
-      try {
-        [["nationalChart", "All-India: water demand vs spare groundwater", 14, 0], ["dayZeroChart", "Selected region: water use vs spare groundwater", 110, 0],
-          ["benefitChart", "What Kikar gives", 14, 1], ["costChart", "What Kikar costs", 110, 1], ["growthChart", "Change in Kikar area per year", 14, 2]].forEach(([id, title, x, row]) => {
-          const top = 14 + row * 66;
-          doc.setFontSize(8); doc.text(title, x, top + 3);
-          doc.addImage($(id).toDataURL("image/png", 1.0), "PNG", x, top + 6, 86, 54);
-        });
-      } catch (e) { console.warn("Canvas snapshot note:", e); }
-      doc.addPage();
       doc.autoTable({
-        startY: 14, theme: "striped", styles: { fontSize: 7.3, cellPadding: 2 }, headStyles: { fillColor: [5, 150, 105], textColor: 255 },
-        head: [["Parameter", "Polarity", `${d.year} value`, "Unit", "Status", "Source"]],
-        body: Object.entries(d.results).map(([pid, p]) => [p.name, p.polarity, fmt(p.value, "null"), p.unit, statusFor(pid, p.status), p.source].map(ascii))
+        startY: y + 2, margin: { left: 14, right: 14 }, theme: "striped", styles: { fontSize: 7.3, cellPadding: 2 }, headStyles: { fillColor: [5, 150, 105], textColor: 255 },
+        head: [["Parameter", "Polarity", `${d.year} value`, "Unit", "Source"]],
+        body: Object.values(d.results).map(p => [p.name, p.polarity, fmt(p.value, "-"), p.unit, p.source].map(ascii))
       });
+      doc.setFontSize(8);
       const note = doc.splitTextToSize(ascii(currentDayZero.methodology_and_caveats.caveats.join(" ")), 182);
-      doc.setFontSize(8); doc.text(note, 14, doc.lastAutoTable.finalY + 8);
+      let noteTop = doc.lastAutoTable.finalY + 8;
+      if (noteTop + note.length * 3.5 > 285) { doc.addPage(); noteTop = 18; }
+      doc.text(note, 14, noteTop);
+      // [chart, title, left, top, width, height] in millimetres, one list per page.
+      const pages = [
+        [["nationalChart", "All-India: water demand vs spare groundwater", 14, 14, 182, 100],
+          ["dayZeroChart", "Selected region: water use vs spare groundwater", 14, 130, 182, 100]],
+        [["benefitChart", "What Kikar gives", 14, 14, 89, 76], ["costChart", "What Kikar costs", 107, 14, 89, 76],
+          ["growthChart", "Change in Kikar area per year", 14, 106, 182, 90]]
+      ];
+      pages.forEach(charts => {
+        doc.addPage();
+        charts.forEach(([id, title, x, top, w, h]) => {
+          doc.setFontSize(9); doc.text(title, x, top + 3);
+          try { doc.addImage(chartImage(id, Math.round(w * 5.4), Math.round(h * 5.4)), "JPEG", x, top + 6, w, h); }
+          catch (e) { console.warn("Chart snapshot failed:", id, e); }
+        });
+      });
       doc.save(`EcoPredict_Kikar_${d.state.replace(/\s+/g, "_")}_${d.year}.pdf`);
     }
 
     function exportAssessmentCsv() {
       if (!currentAssessment) return;
       const d = currentAssessment;
-      const rows = [["State", "Year", "Parameter_ID", "Name", "Polarity", "Value", "Value_High", "Unit", "Status", "Measurement_Type", "Observed_Years", "Low_Sample_Warning", "Source", "Source_URL", "Publication_Year"]];
-      Object.entries(d.results).forEach(([id, p]) => rows.push([d.state, d.year, id, p.name, p.polarity, p.value ?? "", p.value_high ?? "", p.unit, id === AREA ? "" : p.status, p.measurement_type, p.n_observed_years, p.low_sample_warning, p.source, p.source_url ?? "", p.publication_year ?? ""]));
+      const rows = [["State", "Year", "Parameter_ID", "Name", "Polarity", "Value", "Value_High", "Unit", "Measurement_Type", "Observed_Years", "Low_Sample_Warning", "Source", "Source_URL", "Publication_Year"]];
+      Object.entries(d.results).forEach(([id, p]) => rows.push([d.state, d.year, id, p.name, p.polarity, p.value ?? "", p.value_high ?? "", p.unit, p.measurement_type, p.n_observed_years, p.low_sample_warning, p.source, p.source_url ?? "", p.publication_year ?? ""]));
       downloadCsvRows(rows, `EcoPredict_Kikar_${d.state.replace(/\s+/g, "_")}_${d.year}.csv`);
     }
 
     function exportExplorerCsv() {
       if (!currentExplorerData) return;
       const e = currentExplorerData;
-      const rows = [["State", "Parameter", "Year", "Type", "Value", "Unit", "Status", "Measurement_Type"]];
-      e.trajectory.forEach(t => rows.push([e.state, e.parameter_name, t.year, t.type, t.value ?? "", e.unit, e.parameter_id === AREA ? "" : t.status, t.measurement_type]));
+      const rows = [["State", "Parameter", "Year", "Type", "Value", "Unit", "Measurement_Type"]];
+      e.trajectory.forEach(t => rows.push([e.state, e.parameter_name, t.year, t.type, t.value ?? "", e.unit, t.measurement_type]));
       downloadCsvRows(rows, `EcoPredict_Trend_${e.state.replace(/\s+/g, "_")}_${e.parameter_id}.csv`);
     }
 
