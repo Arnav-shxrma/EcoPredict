@@ -1,299 +1,553 @@
 {
-  "system_version": "3.0.0",
-  "historical_start_year": 2015,
-  "historical_end_year": 2025,
-  "forecast_start_year": 2026,
-  "forecast_max_year": 2050,
-  "raw_datasets": [
-    {
-      "filename": "fsi_forest_carbon_2015_2025.csv",
-      "agency": "Forest Survey of India (FSI) & MoEFCC",
-      "reference": "India State of Forest Reports (ISFR 2015\u20132025 series)",
-      "years": "2015\u20132025"
-    },
-    {
-      "filename": "cgwb_cwc_water_resources_2015_2025.csv",
-      "agency": "CGWB & Central Water Commission (CWC)",
-      "reference": "Dynamic Ground Water Resources of India (2017\u20132025) & India-WRIS",
-      "years": "2015\u20132025"
-    },
-    {
-      "filename": "mnre_moefcc_energy_emissions_2015_2025.csv",
-      "agency": "MNRE, MoSPI & GHG Platform India",
-      "reference": "Energy Statistics India 2025 (MoSPI), MNRE State RE & IPCC Inventories",
-      "years": "2015\u20132025"
-    },
-    {
-      "filename": "cpcb_imd_icar_air_soil_climate_2015_2025.csv",
-      "agency": "CPCB, IMD, ICAR-NBSS&LUP, ISRO-SAC & NDMA",
-      "reference": "NAAQS/NCAP 2024\u20132025, CPCB SWM, IMD 2025 Climate Summaries & ISRO SAC Atlas",
-      "years": "2015\u20132025"
-    }
-  ],
-  "parameters": {
-    "biomass_obtained": {
-      "name": "Biomass Obtained",
-      "category": "positive",
-      "domain": "Forestry & Ecology",
-      "unit": "tonnes/year",
-      "bounds": [
-        0,
-        null
-      ],
-      "methodology": "Derived from state forest growing stock increments, agroforestry yields, and Sentinel/MODIS NDVI productivity.",
-      "source": "Forest Survey of India (FSI) & MoA&FW"
-    },
-    "carbon_sequestration": {
-      "name": "Carbon Sequestration",
-      "category": "positive",
-      "domain": "Climate & Carbon",
-      "unit": "tonnes CO2/year",
-      "bounds": [
-        0,
-        null
-      ],
-      "methodology": "Computed from above/below-ground biomass carbon stock increments converted via 44/12 molecular ratio.",
-      "source": "Forest Survey of India (ISFR Carbon Series)"
-    },
-    "groundwater_recharge": {
-      "name": "Groundwater Recharge",
-      "category": "positive",
-      "domain": "Water & Hydrology",
-      "unit": "MCM/year",
-      "bounds": [
-        0,
-        null
-      ],
-      "methodology": "GEC-2015 Water Table Fluctuation (WTF) and Rainfall Infiltration Factor (RIF) across state assessment blocks.",
-      "source": "Central Ground Water Board (CGWB)"
-    },
-    "green_cover_increase": {
-      "name": "Green Cover Increase",
-      "category": "positive",
-      "domain": "Forestry & Ecology",
-      "unit": "hectares/year",
-      "bounds": [
-        0,
-        null
-      ],
-      "methodology": "Annual afforestation, Green India Mission plantations, and LISS-III/Sentinel-2 canopy gain area.",
-      "source": "MoEFCC Green India Mission & ISRO Bhuvan"
-    },
-    "soil_organic_carbon": {
-      "name": "Soil Organic Carbon",
-      "category": "positive",
-      "domain": "Soil & Agriculture",
-      "unit": "tonnes/hectare",
-      "bounds": [
-        5,
-        150
-      ],
-      "methodology": "Topsoil (0\u201330 cm) organic carbon stock via Walkley-Black wet oxidation and vis-NIR spectroscopy.",
-      "source": "ICAR - NBSS&LUP Soil Carbon Mapping"
-    },
-    "renewable_energy_generation": {
-      "name": "Renewable Energy Generation",
-      "category": "positive",
-      "domain": "Clean Energy",
-      "unit": "GWh/year",
-      "bounds": [
-        0,
-        null
-      ],
-      "methodology": "Metered utility-scale and rooftop solar, wind, small hydro, and biopower generation fed into state grids.",
-      "source": "MNRE & MoSPI Energy Statistics India 2025"
-    },
-    "soil_fertility_index": {
-      "name": "Soil Fertility Index",
-      "category": "positive",
-      "domain": "Soil & Agriculture",
-      "unit": "index (1-10)",
-      "bounds": [
-        1.0,
-        10.0
-      ],
-      "methodology": "Composite nutrient availability score weighting N, P, K, S, Zn, Fe, and pH across Soil Health Card samples.",
-      "source": "ICAR & Soil Health Card Portal"
-    },
-    "tree_population": {
-      "name": "Tree Cover & Agroforestry Stock",
-      "category": "positive",
-      "domain": "Forestry & Ecology",
-      "unit": "million trees",
-      "bounds": [
-        0,
-        null
-      ],
-      "methodology": "National Forest Inventory (NFI) stem density inside forests plus Trees Outside Forests (TOF) inventory.",
-      "source": "Forest Survey of India (NFI & TOF)"
-    },
-    "water_quality_index": {
-      "name": "Surface Water Quality Index",
-      "category": "positive",
-      "domain": "Water & Hydrology",
-      "unit": "index (0-100)",
-      "bounds": [
-        0.0,
-        100.0
-      ],
-      "methodology": "Weighted water quality index combining Dissolved Oxygen (DO), BOD, pH, Conductivity, and Coliform.",
-      "source": "CPCB National Water Monitoring (NWMP)"
-    },
-    "agricultural_productivity": {
-      "name": "Agricultural Productivity",
-      "category": "positive",
-      "domain": "Soil & Agriculture",
-      "unit": "tonnes/hectare",
-      "bounds": [
-        0.2,
-        15.0
-      ],
-      "methodology": "Area-weighted foodgrain and oilseed yield per net sown hectare across Kharif and Rabi seasons.",
-      "source": "Directorate of Economics & Statistics (MoA&FW)"
-    },
-    "surface_water_availability": {
-      "name": "Surface Water Availability",
-      "category": "positive",
-      "domain": "Water & Hydrology",
-      "unit": "MCM/year",
-      "bounds": [
-        0,
-        null
-      ],
-      "methodology": "Basin-apportioned surface runoff, live reservoir storage, and canal network availability.",
-      "source": "Central Water Commission (CWC) & India-WRIS"
-    },
-    "groundwater_depletion": {
-      "name": "Groundwater Depletion / Extraction",
-      "category": "negative",
-      "domain": "Water & Hydrology",
-      "unit": "MCM/year",
-      "bounds": [
-        0,
-        null
-      ],
-      "methodology": "Annual groundwater draft for irrigation, domestic, and industrial use across state assessment blocks.",
-      "source": "Central Ground Water Board (CGWB 2024-2025)"
-    },
-    "carbon_emissions": {
-      "name": "Greenhouse Gas Emissions",
-      "category": "negative",
-      "domain": "Climate & Carbon",
-      "unit": "kt CO2-eq/year",
-      "bounds": [
-        0,
-        null
-      ],
-      "methodology": "IPCC 2006 Tier-1/2 state inventory summing power, transport, industry, agriculture, and waste GHG emissions.",
-      "source": "MoEFCC & GHG Platform India"
-    },
-    "land_degradation": {
-      "name": "Land Degradation Area",
-      "category": "negative",
-      "domain": "Forestry & Ecology",
-      "unit": "hectares/year",
-      "bounds": [
-        0,
-        null
-      ],
-      "methodology": "Multi-temporal satellite mapping of water/wind erosion, salinization, waterlogging, and mining scars.",
-      "source": "Space Applications Centre (SAC), ISRO"
-    },
-    "water_consumption": {
-      "name": "Total Water Consumption",
-      "category": "negative",
-      "domain": "Water & Hydrology",
-      "unit": "MCM/year",
-      "bounds": [
-        0,
-        null
-      ],
-      "methodology": "Consumptive water demand across irrigation, urban municipal supply, thermal cooling, and manufacturing.",
-      "source": "Central Water Commission (CWC)"
-    },
-    "pm25_concentration": {
-      "name": "PM2.5 Air Pollution",
-      "category": "negative",
-      "domain": "Air & Waste",
-      "unit": "ug/m3",
-      "bounds": [
-        5.0,
-        250.0
-      ],
-      "methodology": "Population-weighted annual mean fine particulate matter (<2.5 um) from CAAQMS/NAMP stations & satellite AOD.",
-      "source": "CPCB NAAQS & NCAP Monitoring"
-    },
-    "pm10_concentration": {
-      "name": "PM10 Particulate Pollution",
-      "category": "negative",
-      "domain": "Air & Waste",
-      "unit": "ug/m3",
-      "bounds": [
-        10.0,
-        450.0
-      ],
-      "methodology": "Annual average respirable suspended particulate matter (<10 um) across urban/industrial NAMP stations.",
-      "source": "Central Pollution Control Board (CPCB)"
-    },
-    "waste_generation": {
-      "name": "Municipal Solid Waste Generation",
-      "category": "negative",
-      "domain": "Air & Waste",
-      "unit": "kilotonnes/year",
-      "bounds": [
-        0,
-        null
-      ],
-      "methodology": "Annualized urban local body (ULB) solid waste generation reported under Solid Waste Management Rules.",
-      "source": "CPCB Annual SWM Reports & MoHUA"
-    },
-    "energy_consumption": {
-      "name": "Total Electricity & Energy Demand",
-      "category": "negative",
-      "domain": "Clean Energy",
-      "unit": "GWh/year",
-      "bounds": [
-        0,
-        null
-      ],
-      "methodology": "Gross state electricity requirement across domestic, commercial, industrial, and agricultural traction.",
-      "source": "Central Electricity Authority (CEA) & MoSPI 2025"
-    },
-    "temperature_variation": {
-      "name": "Annual Temperature Anomaly",
-      "category": "negative",
-      "domain": "Climate & Carbon",
-      "unit": "deg C",
-      "bounds": [
-        -1.0,
-        5.0
-      ],
-      "methodology": "State-averaged surface air temperature departure relative to the long-period climatological normal.",
-      "source": "India Meteorological Department (IMD 2025)"
-    },
-    "drought_vulnerability": {
-      "name": "Drought Vulnerability Index",
-      "category": "negative",
-      "domain": "Climate & Carbon",
-      "unit": "index (0-1)",
-      "bounds": [
-        0.0,
-        1.0
-      ],
-      "methodology": "Composite index integrating SPEI moisture deficit, monsoon variability, and rainfed area share.",
-      "source": "IMD & National Disaster Management Authority"
-    },
-    "biodiversity_pressure_index": {
-      "name": "Habitat & Biodiversity Pressure",
-      "category": "negative",
-      "domain": "Forestry & Ecology",
-      "unit": "index (0-100)",
-      "bounds": [
-        0.0,
-        100.0
-      ],
-      "methodology": "Anthropogenic pressure index combining linear infrastructure fragmentation, land conversion, and biotic stress.",
-      "source": "Wildlife Institute of India (WII) & MoEFCC"
-    }
+ "system_version": "4.0.0",
+ "species": "Prosopis juliflora (Sw.) DC. (synonym Neltuma juliflora)",
+ "historical_start_year": 2015,
+ "historical_end_year": 2025,
+ "forecast_start_year": 2026,
+ "forecast_max_year": 2050,
+ "national_region": "All-India",
+ "states": [
+  {
+   "state": "Andhra Pradesh",
+   "zone": "South"
+  },
+  {
+   "state": "Arunachal Pradesh",
+   "zone": "North-East"
+  },
+  {
+   "state": "Assam",
+   "zone": "North-East"
+  },
+  {
+   "state": "Bihar",
+   "zone": "East"
+  },
+  {
+   "state": "Chhattisgarh",
+   "zone": "Central"
+  },
+  {
+   "state": "Goa",
+   "zone": "West"
+  },
+  {
+   "state": "Gujarat",
+   "zone": "West"
+  },
+  {
+   "state": "Haryana",
+   "zone": "North"
+  },
+  {
+   "state": "Himachal Pradesh",
+   "zone": "North"
+  },
+  {
+   "state": "Jharkhand",
+   "zone": "East"
+  },
+  {
+   "state": "Karnataka",
+   "zone": "South"
+  },
+  {
+   "state": "Kerala",
+   "zone": "South"
+  },
+  {
+   "state": "Madhya Pradesh",
+   "zone": "Central"
+  },
+  {
+   "state": "Maharashtra",
+   "zone": "West"
+  },
+  {
+   "state": "Manipur",
+   "zone": "North-East"
+  },
+  {
+   "state": "Meghalaya",
+   "zone": "North-East"
+  },
+  {
+   "state": "Mizoram",
+   "zone": "North-East"
+  },
+  {
+   "state": "Nagaland",
+   "zone": "North-East"
+  },
+  {
+   "state": "Odisha",
+   "zone": "East"
+  },
+  {
+   "state": "Punjab",
+   "zone": "North"
+  },
+  {
+   "state": "Rajasthan",
+   "zone": "West"
+  },
+  {
+   "state": "Sikkim",
+   "zone": "North-East"
+  },
+  {
+   "state": "Tamil Nadu",
+   "zone": "South"
+  },
+  {
+   "state": "Telangana",
+   "zone": "South"
+  },
+  {
+   "state": "Tripura",
+   "zone": "North-East"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "zone": "North"
+  },
+  {
+   "state": "Uttarakhand",
+   "zone": "North"
+  },
+  {
+   "state": "West Bengal",
+   "zone": "East"
   }
+ ],
+ "comparability_warning": "ISFR invasive-extent estimates are not like-for-like between editions. From 2019 to 2021 all 20 estimates checked (five species each in Andhra Pradesh, Gujarat, Haryana and Rajasthan) fell to 49-57% of the 2019 value, which points to a change of method or scaling rather than of vegetation. Changes from 2021 to 2023 are large and uneven. Growth rates computed across editions are unreliable.",
+ "parameters": {
+  "prosopis_invaded_extent_sq_km": {
+   "name": "Kikar Invaded Extent (inside forest area)",
+   "polarity": "driver",
+   "unit": "sq km",
+   "domain": "Spread",
+   "measurement_type": "observed",
+   "forecast": "extent",
+   "formula": "Published ISFR estimate inside Recorded Forest Area / Green Wash. All-India = sum of the states with comparable first and last surveys (derived_from_verified).",
+   "source": "Forest Survey of India, India State of Forest Report",
+   "citations": [
+    "isfr2019_v2",
+    "isfr2021",
+    "isfr2023_v2"
+   ],
+   "category": "driver"
+  },
+  "prosopis_trees_outside_forest_millions": {
+   "name": "Kikar Trees Outside Forests",
+   "polarity": "driver",
+   "unit": "million stems",
+   "domain": "Spread",
+   "measurement_type": "observed",
+   "forecast": "none",
+   "formula": "States: (rural + urban trees, ISFR 2023) / 1000, only when both are published. All-India: ISFR annexure totals; 2021 counts diameter 10 cm+, 2023 counts 5 cm+, so they are not comparable.",
+   "source": "Forest Survey of India, India State of Forest Report",
+   "citations": [
+    "isfr2021",
+    "isfr2023_v1",
+    "isfr2023_v2"
+   ],
+   "category": "driver"
+  },
+  "prosopis_gbif_occurrences": {
+   "name": "Kikar GBIF Occurrence Records",
+   "polarity": "driver",
+   "unit": "count",
+   "domain": "Spread",
+   "measurement_type": "observed",
+   "forecast": "none",
+   "sampling_effort_bias_warning": true,
+   "formula": "Records per year. Reflects observer effort, not extent or abundance.",
+   "source": "GBIF.org",
+   "citations": [
+    "gbif"
+   ],
+   "category": "driver"
+  },
+  "prosopis_aboveground_biomass_tonnes": {
+   "name": "Kikar Above-ground Biomass",
+   "polarity": "positive",
+   "unit": "tonnes",
+   "domain": "Biomass & Carbon",
+   "measurement_type": "derived_from_verified",
+   "forecast": "derived_from_extent",
+   "coefficient": "aboveground_biomass_t_per_ha",
+   "formula": "extent_sq_km x 100 ha x 56.0 t/ha (SD 35; Tamil Nadu monodominant stands)",
+   "source": "ISFR extent x Akil Prasath et al. 2024",
+   "citations": [
+    "akilprasath2024"
+   ],
+   "category": "positive"
+  },
+  "prosopis_carbon_stock_tonnes_c": {
+   "name": "Kikar Vegetation Carbon Stock",
+   "polarity": "positive",
+   "unit": "tonnes C",
+   "domain": "Biomass & Carbon",
+   "measurement_type": "derived_from_verified",
+   "forecast": "derived_from_extent",
+   "coefficient": "carbon_stock_t_c_per_ha",
+   "formula": "extent_sq_km x 100 ha x 32.0 t C/ha (SD 20.6; Tamil Nadu)",
+   "source": "ISFR extent x Akil Prasath et al. 2024",
+   "citations": [
+    "akilprasath2024"
+   ],
+   "category": "positive"
+  },
+  "prosopis_agroforestry_stem_stock_millions": {
+   "name": "Kikar Agroforestry Stem Stock",
+   "polarity": "positive",
+   "unit": "million stems",
+   "domain": "Biomass & Carbon",
+   "measurement_type": "observed",
+   "forecast": "none",
+   "formula": "Published ISFR agroforestry stem count. Only a national figure exists; states publish ranks only.",
+   "source": "Forest Survey of India, India State of Forest Report",
+   "citations": [
+    "isfr2023_v1"
+   ],
+   "category": "positive"
+  },
+  "native_species_richness_loss_pct": {
+   "name": "Native Understory Species Richness Loss",
+   "polarity": "negative",
+   "unit": "%",
+   "domain": "Biodiversity",
+   "measurement_type": "peer_reviewed_coefficient",
+   "forecast": "static",
+   "formula": "Lower understory species richness under Kikar canopy than in open areas. A time-invariant study coefficient (field sites sampled 2008-2010), not an annual observation.",
+   "source": "Kaur et al. 2012",
+   "citations": [
+    "kaur2012"
+   ],
+   "category": "negative"
+  },
+  "prosopis_soil_erosion_tonnes_per_yr": {
+   "name": "Soil Erosion on Kikar Land (modelled, gross)",
+   "polarity": "negative",
+   "unit": "tonnes/year",
+   "domain": "Soil & Water",
+   "measurement_type": "derived_from_verified",
+   "forecast": "derived_from_extent",
+   "coefficient": "soil_erosion_t_per_ha_yr",
+   "formula": "extent_sq_km x 100 ha x 7.52 t/ha/yr",
+   "caveat": "Gross modelled (RUSLE) erosion on land under P. juliflora stands, not erosion caused by the plant: the source found it LOWER than in the comparison forest.",
+   "source": "ISFR extent x Akil Prasath et al. 2024",
+   "citations": [
+    "akilprasath2024"
+   ],
+   "category": "negative"
+  },
+  "prosopis_water_consumption_bcm_yr": {
+   "name": "Kikar Water Consumption",
+   "polarity": "negative",
+   "unit": "BCM/year",
+   "domain": "Soil & Water",
+   "measurement_type": "derived_from_verified",
+   "forecast": "derived_from_extent",
+   "coefficient": "water_use_mm_per_year",
+   "formula": "extent_sq_km x W_mm x 1000 / 1e9; W = 1241 (headline) to 1350 mm/yr",
+   "caveat": "Measured in the arid Afar Region of Ethiopia on full-cover stands; not validated for India.",
+   "source": "ISFR extent x Shiferaw et al. 2021",
+   "citations": [
+    "shiferaw2021"
+   ],
+   "category": "negative"
+  }
+ },
+ "coefficients": {
+  "aboveground_biomass_t_per_ha": {
+   "value": 56.0,
+   "unit": "t/ha",
+   "uncertainty": "SD 35",
+   "geography": "50 monodominant stands, six central Tamil Nadu districts",
+   "record_id": "PJ-00001",
+   "source_name": "Characterization of carbon fluxes, stock and nutrients in the sacred forest groves and invasive vegetation stands within the human dominated landscapes of a tropical semi-arid region",
+   "source_url": "https://doi.org/10.1038/s41598-024-55294-0",
+   "publication_year": 2024
+  },
+  "carbon_stock_t_c_per_ha": {
+   "value": 32.0,
+   "unit": "t C/ha",
+   "uncertainty": "SD 20.6",
+   "geography": "50 monodominant stands, six central Tamil Nadu districts",
+   "record_id": "PJ-00895",
+   "source_name": "Characterization of carbon fluxes, stock and nutrients in the sacred forest groves and invasive vegetation stands within the human dominated landscapes of a tropical semi-arid region",
+   "source_url": "https://doi.org/10.1038/s41598-024-55294-0",
+   "publication_year": 2024
+  },
+  "soil_erosion_t_per_ha_yr": {
+   "value": 7.52,
+   "unit": "t/ha/year",
+   "uncertainty": "SD 2.55",
+   "geography": "50 monodominant stands, six central Tamil Nadu districts",
+   "record_id": "PJ-00762",
+   "source_name": "Characterization of carbon fluxes, stock and nutrients in the sacred forest groves and invasive vegetation stands within the human dominated landscapes of a tropical semi-arid region",
+   "source_url": "https://doi.org/10.1038/s41598-024-55294-0",
+   "publication_year": 2024,
+   "caveat": "Gross modelled (RUSLE) erosion on land under P. juliflora stands, not erosion caused by the plant: the source found it LOWER than in the comparison forest."
+  },
+  "water_use_mm_per_year": {
+   "low": 1241.0,
+   "high": 1350.0,
+   "unit": "mm/year",
+   "uncertainty": "",
+   "geography": "Afar Region, Ethiopia",
+   "record_id": "PJ-00049",
+   "source_name": "Water use of Prosopis juliflora and its impacts on catchment water budget and rural livelihoods in Afar Region, Ethiopia",
+   "source_url": "https://doi.org/10.1038/s41598-021-81776-6",
+   "publication_year": 2021,
+   "caveat": "Measured in the arid Afar Region of Ethiopia on full-cover stands; not validated for India."
+  },
+  "water_use_invaded_average_mm_per_year": {
+   "value": 279.0,
+   "unit": "mm/year",
+   "uncertainty": "",
+   "geography": "Afar Region, Ethiopia",
+   "record_id": "PJ-00898",
+   "source_name": "Water use of Prosopis juliflora and its impacts on catchment water budget and rural livelihoods in Afar Region, Ethiopia",
+   "source_url": "https://doi.org/10.1038/s41598-021-81776-6",
+   "publication_year": 2021,
+   "caveat": "Average over mixed-density invaded area in Ethiopia; used only as a sensitivity case."
+  },
+  "native_species_richness_loss_pct": {
+   "Gujarat": {
+    "value": 54.0,
+    "study_year": 2008,
+    "site": "Kutch site",
+    "record_id": "PJ-00892",
+    "source_name": "Community Impacts of Prosopis juliflora Invasion: Biogeographic and Congeneric Comparisons",
+    "source_url": "https://doi.org/10.1371/journal.pone.0044966",
+    "publication_year": 2012
+   },
+   "Punjab": {
+    "value": 63.0,
+    "study_year": 2010,
+    "site": "Deer Park, Patiala",
+    "record_id": "PJ-00893",
+    "source_name": "Community Impacts of Prosopis juliflora Invasion: Biogeographic and Congeneric Comparisons",
+    "source_url": "https://doi.org/10.1371/journal.pone.0044966",
+    "publication_year": 2012
+   },
+   "Rajasthan": {
+    "value": 78.0,
+    "study_year": 2010,
+    "site": "Jaipur site",
+    "record_id": "PJ-00894",
+    "source_name": "Community Impacts of Prosopis juliflora Invasion: Biogeographic and Congeneric Comparisons",
+    "source_url": "https://doi.org/10.1371/journal.pone.0044966",
+    "publication_year": 2012
+   }
+  }
+ },
+ "reference_area_sq_km": {
+  "All-India": {
+   "value": 3287469.0,
+   "record_id": "PJ-00730",
+   "source_name": "India State of Forest Report 2023, Volume I",
+   "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "publication_year": 2023
+  },
+  "Andhra Pradesh": {
+   "value": 162923.0,
+   "record_id": "PJ-00731",
+   "source_name": "India State of Forest Report 2023, Volume I",
+   "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "publication_year": 2023
+  },
+  "Arunachal Pradesh": {
+   "value": 83743.0,
+   "record_id": "PJ-00732",
+   "source_name": "India State of Forest Report 2023, Volume I",
+   "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "publication_year": 2023
+  },
+  "Assam": {
+   "value": 78438.0,
+   "record_id": "PJ-00733",
+   "source_name": "India State of Forest Report 2023, Volume I",
+   "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "publication_year": 2023
+  },
+  "Bihar": {
+   "value": 94163.0,
+   "record_id": "PJ-00734",
+   "source_name": "India State of Forest Report 2023, Volume I",
+   "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "publication_year": 2023
+  },
+  "Chhattisgarh": {
+   "value": 135192.0,
+   "record_id": "PJ-00735",
+   "source_name": "India State of Forest Report 2023, Volume I",
+   "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "publication_year": 2023
+  },
+  "Goa": {
+   "value": 3702.0,
+   "record_id": "PJ-00736",
+   "source_name": "India State of Forest Report 2023, Volume I",
+   "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "publication_year": 2023
+  },
+  "Gujarat": {
+   "value": 196244.0,
+   "record_id": "PJ-00737",
+   "source_name": "India State of Forest Report 2023, Volume I",
+   "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "publication_year": 2023
+  },
+  "Haryana": {
+   "value": 44212.0,
+   "record_id": "PJ-00738",
+   "source_name": "India State of Forest Report 2023, Volume I",
+   "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "publication_year": 2023
+  },
+  "Himachal Pradesh": {
+   "value": 55673.0,
+   "record_id": "PJ-00739",
+   "source_name": "India State of Forest Report 2023, Volume I",
+   "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "publication_year": 2023
+  },
+  "Jharkhand": {
+   "value": 79716.0,
+   "record_id": "PJ-00740",
+   "source_name": "India State of Forest Report 2023, Volume I",
+   "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "publication_year": 2023
+  },
+  "Karnataka": {
+   "value": 191791.0,
+   "record_id": "PJ-00741",
+   "source_name": "India State of Forest Report 2023, Volume I",
+   "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "publication_year": 2023
+  },
+  "Kerala": {
+   "value": 38852.0,
+   "record_id": "PJ-00742",
+   "source_name": "India State of Forest Report 2023, Volume I",
+   "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "publication_year": 2023
+  },
+  "Madhya Pradesh": {
+   "value": 308252.0,
+   "record_id": "PJ-00743",
+   "source_name": "India State of Forest Report 2023, Volume I",
+   "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "publication_year": 2023
+  },
+  "Maharashtra": {
+   "value": 307713.0,
+   "record_id": "PJ-00744",
+   "source_name": "India State of Forest Report 2023, Volume I",
+   "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "publication_year": 2023
+  },
+  "Manipur": {
+   "value": 22327.0,
+   "record_id": "PJ-00745",
+   "source_name": "India State of Forest Report 2023, Volume I",
+   "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "publication_year": 2023
+  },
+  "Meghalaya": {
+   "value": 22429.0,
+   "record_id": "PJ-00746",
+   "source_name": "India State of Forest Report 2023, Volume I",
+   "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "publication_year": 2023
+  },
+  "Mizoram": {
+   "value": 21081.0,
+   "record_id": "PJ-00747",
+   "source_name": "India State of Forest Report 2023, Volume I",
+   "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "publication_year": 2023
+  },
+  "Nagaland": {
+   "value": 16579.0,
+   "record_id": "PJ-00748",
+   "source_name": "India State of Forest Report 2023, Volume I",
+   "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "publication_year": 2023
+  },
+  "Odisha": {
+   "value": 155707.0,
+   "record_id": "PJ-00749",
+   "source_name": "India State of Forest Report 2023, Volume I",
+   "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "publication_year": 2023
+  },
+  "Punjab": {
+   "value": 50362.0,
+   "record_id": "PJ-00750",
+   "source_name": "India State of Forest Report 2023, Volume I",
+   "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "publication_year": 2023
+  },
+  "Rajasthan": {
+   "value": 342239.0,
+   "record_id": "PJ-00751",
+   "source_name": "India State of Forest Report 2023, Volume I",
+   "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "publication_year": 2023
+  },
+  "Sikkim": {
+   "value": 7096.0,
+   "record_id": "PJ-00752",
+   "source_name": "India State of Forest Report 2023, Volume I",
+   "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "publication_year": 2023
+  },
+  "Tamil Nadu": {
+   "value": 130060.0,
+   "record_id": "PJ-00753",
+   "source_name": "India State of Forest Report 2023, Volume I",
+   "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "publication_year": 2023
+  },
+  "Telangana": {
+   "value": 112122.0,
+   "record_id": "PJ-00754",
+   "source_name": "India State of Forest Report 2023, Volume I",
+   "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "publication_year": 2023
+  },
+  "Tripura": {
+   "value": 10486.0,
+   "record_id": "PJ-00755",
+   "source_name": "India State of Forest Report 2023, Volume I",
+   "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "publication_year": 2023
+  },
+  "Uttar Pradesh": {
+   "value": 240928.0,
+   "record_id": "PJ-00756",
+   "source_name": "India State of Forest Report 2023, Volume I",
+   "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "publication_year": 2023
+  },
+  "Uttarakhand": {
+   "value": 53483.0,
+   "record_id": "PJ-00757",
+   "source_name": "India State of Forest Report 2023, Volume I",
+   "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "publication_year": 2023
+  },
+  "West Bengal": {
+   "value": 88752.0,
+   "record_id": "PJ-00758",
+   "source_name": "India State of Forest Report 2023, Volume I",
+   "source_url": "http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+   "publication_year": 2023
+  }
+ }
 }
