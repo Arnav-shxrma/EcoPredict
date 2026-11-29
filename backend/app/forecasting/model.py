@@ -1,7 +1,7 @@
 """Forecasting for Prosopis juliflora parameters.
 
 Holt damped smoothing, a regularised linear trend (Ridge), an autoregressive Random Forest and their ensemble are
-fitted to each measured state's 2015-2025 modelled area series and run to 2050. Those series are largely estimates,
+fitted to each measured state's 2015-2025 modelled area series and run to 2050. Those series are mostly gap-filled,
 so the forecasts show where the estimated trend would lead, not a measured future.
 
 To stop a short series being extrapolated without limit, each model's change after the last year is damped (see
@@ -210,7 +210,7 @@ def extent_forecast(store, region: str, model_type: str) -> dict:
         if fitted:
             status, method = "forecast", f"{MODEL_LABELS[model_type]}, trend damped"
         elif data_class == "estimate":
-            status, method = "estimate_held_flat", "Held flat: only an estimate exists, so there is no trend"
+            status, method = "estimate_held_flat", "Held flat: the area is not mapped, so there is no trend"
         elif data_class == "zero":
             status, method = "ecological_zero", "Held at zero: no Kikar recorded"
         else:

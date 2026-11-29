@@ -18,7 +18,7 @@ SERIES_ORIGINS = (2019, 2020, 2021, 2022, 2023, 2024)
 SURVEY_ORIGINS = (2019, 2021)
 LAST_YEAR = 2025
 WARNING = ("Very few independent survey figures exist. The rolling test on the filled series mostly measures "
-           "agreement with estimated values and must not be read as forecast accuracy.")
+           "agreement with gap-filled values and must not be read as forecast accuracy.")
 
 
 def _predictions(training: dict, end_year: int) -> dict:
@@ -80,7 +80,7 @@ def backtest(store, region: str) -> dict:
     if not members:
         status = "not_testable_constant_series"
         reason = ("No Kikar recorded: the series is zero throughout." if data_class == "zero"
-                  else "Only a flat estimate exists, so there is nothing independent to test against.")
+                  else "The area is not mapped (a flat stand-in value), so there is nothing independent to test against.")
     elif not points:
         status, reason = "series_only", "No later survey figure exists to hold out."
     else:

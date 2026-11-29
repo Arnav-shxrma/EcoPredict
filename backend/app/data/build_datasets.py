@@ -255,7 +255,7 @@ def extent_cells(catalog, tables, survey):
                     note = (f"ISFR {year} published {anchor['value']} sq km; divided by the {year} edition shift "
                             f"({factors[year]['factor']:.3f}, from {factors[year]['n_pairs']} other-species figures).")
                 else:
-                    note = ("Estimated between or beyond survey figures (interpolation, or national survey-grid "
+                    note = ("Filled in between or beyond survey figures (interpolation, or national survey-grid "
                             f"occupancy trend), anchored on ISFR {', '.join(str(y) for y in sorted(values))}.")
                 cells[state][year] = {"value": value, "low": None, "high": None, "how": how, "source": cite(anchor),
                                       "note": note, "reported": published[year]["value"] if year in published else "",
@@ -281,8 +281,8 @@ def national_cell(cells, classes, year):
     how = "interpolated" if any(p["how"] == "interpolated" for p in parts) else "adjusted"
     return {"value": sum(p["value"] for p in parts), "low": None, "high": None, "how": how, "source": source,
             "reported": "", "period": "",
-            "note": f"Sum of the {len(members)} states with a published figure ({', '.join(members)}). States with "
-                    "only an estimate are not added in. Not a full national total."}
+            "note": f"Sum of the {len(members)} states with a published figure ({', '.join(members)}). States without "
+                    "a mapped area are not added in. Not a full national total."}
 
 
 def build():

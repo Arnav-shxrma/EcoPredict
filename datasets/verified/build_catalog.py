@@ -591,9 +591,9 @@ def main():
 
 
 COMPARABILITY = (
-    "ISFR invasive-extent estimates are not like-for-like between editions. From 2019 to 2021 all 20 estimates checked "
+    "ISFR invasive-extent figures are not like-for-like between editions. From 2019 to 2021 all 20 figures checked "
     "(five species each in Andhra Pradesh, Gujarat, Haryana and Rajasthan) fell to 49-57% of the 2019 value, which "
-    "points to a change of method or scaling rather than of vegetation. Across 89 non-Prosopis estimates in all 28 "
+    "points to a change of method or scaling rather than of vegetation. Across 89 non-Prosopis figures in all 28 "
     "states, 2023 figures are also typically about twice the 2019 figures, with a wide spread. Raw editions must not be "
     "compared directly; the modelled series divides each edition by the typical shift measured on other species "
     "(isfr_invasive_tables.csv), which is an adjustment, not a measurement."
