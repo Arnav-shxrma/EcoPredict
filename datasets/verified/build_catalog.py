@@ -152,9 +152,34 @@ SOURCES = [
            ["annual extractable groundwater resource, annual extraction and stage of extraction by state "
             "(cgwb_groundwater_data.csv), assessment years 2017, 2020, 2022, 2023, 2024"],
            ["Republication of CGWB figures; 'net ground water availability for future use' is not included.",
-            "CGWB, PIB and Jal Shakti pages refused automated requests, so the original compilation was not read.",
+            "The 2025 assessment is taken from the original compilation instead (source gwra2025).",
             "West Bengal 2017 and 2020 carry the 2013 assessment.",
             "Punjab 2022 is printed inconsistently (17.07 extractable, 28.02 extraction, stage 165.99); copied as printed."], publisher="Reserve Bank of India"),
+    source("gwra2025", "CGWB National Compilation on Dynamic Ground Water Resources of India, 2025", 2025,
+           "https://cgwb.gov.in/GWRA/GWRA_2025.pdf",
+           "PDF supplied by the user (datasets/raw/GWRA_2025.pdf, not stored in the repository); Annexure I state-wise "
+           "table parsed from PDF page 169 (printed page 143) and compared with the page image",
+           ["annual extractable resource, annual extraction, net availability for future use and stage of extraction "
+            "by state, assessment year 2025 (cgwb_groundwater_data.csv)"],
+           ["The All-India row is the table's grand total, which includes union territories.",
+            "The table notes minor rounding discrepancies, and a 0.02 BCM lateral-flow contribution in Punjab."],
+           publisher="Central Ground Water Board, Ministry of Jal Shakti",
+           sha256="f2453ccf635761707926610e5d96300ae0ab1abf748a860bc3b3a998a32f7b8a"),
+    source("mungi2025", "Jhala, Qureshi and Mungi: Trends in invasive plants in India (data set)", 2025,
+           "https://doi.org/10.5281/zenodo.17287410",
+           "open data file (CC BY 4.0) downloaded and summarised (prosopis_occupancy_wii.csv)",
+           ["national grid-cell detections of P. juliflora in the 2006, 2010, 2014, 2018 and 2022 survey cycles"],
+           ["Grid-cell numbers only: no coordinates or state names, so no state value can be derived.",
+            "Occupancy (share of 25 sq km cells with a detection) is not invaded area.",
+            "Replicates per cell differ between cycles; the 2006 cycle is far higher than later ones and is not used."],
+           authors="Jhala YV, Qureshi Q, Mungi NA", journal="Zenodo"),
+    source("tnpiper2022", "Tamil Nadu Policy on Invasive Plants and Ecological Restoration of Habitats (TN PIPER)",
+           2022, "https://era-india.org/wp-content/uploads/2022/05/TN-PIPER_plants-invasive-species-list.pdf",
+           "PDF text read (copy hosted by ERA-India)",
+           ["two Tamil Nadu Forest Department estimates of area under P. juliflora (PDF page 17)"],
+           ["The document calls published statewide estimates unavailable and the two figures broad approximations.",
+            "Survey years and method are not stated; forest divisions only. Not used in the modelled series."],
+           publisher="Government of Tamil Nadu"),
     # ---- consulted, but contributing no values -----------------------------------------------------
     source("isfr2015", "India State of Forest Report 2015", 2015, "http://fsi.nic.in/forest-report-2015",
            "state chapters (181 pages), growing stock, tree cover and annexure searched as page images", [],
@@ -468,6 +493,13 @@ for year in YEARS:
             ROWS.append(record("gbif_occurrence_records", state, year, "gbif", f"snapshot {GBIF['accessed']}",
                                "records", mtype="not_reported", reason="no_gbif_records", url=entry["query_url"]))
 
+# Tamil Nadu policy 2022: two forest department estimates that disagree; neither is dated by survey year.
+for value, who in (("560.00", "estimate for the High Court expert committee (56,000 ha)"),
+                   ("199.37", "estimate for the policy drafting committee (19,937 ha)")):
+    ROWS.append(record("forest_division_area_estimate", "Tamil Nadu", 2022, "tnpiper2022", "PDF page 17", "sq km",
+                       value, scope=f"Forest divisions; {who}", period="Policy document 2022",
+                       notes="Converted from hectares. The document calls these broad approximations."))
+
 # One invasive-extent row for every state and year.
 EDITION_GAPS = {
     2015: ("isfr2015", "no_species_table_in_state_chapter", "State chapter searched: no species or invasive table."),
@@ -534,7 +566,8 @@ def main():
             "not_reported": "No verified value; see not_reported_reason. Never treat as zero.",
         },
         "global_limitations": [
-            "No source gives a complete annual state series for 2015-2025.",
+            "No source gives a complete annual state series for 2015-2025; gap years in the processed dataset are "
+            "estimates and are tagged as such.",
             "No verified Indian value for P. juliflora water use per hectare or groundwater change.",
             "Year is the report edition or sampling year given by the source; see data_period.",
             "ISFR invasive-extent estimates are not comparable between editions; see edition_comparability.",
@@ -560,8 +593,10 @@ def main():
 COMPARABILITY = (
     "ISFR invasive-extent estimates are not like-for-like between editions. From 2019 to 2021 all 20 estimates checked "
     "(five species each in Andhra Pradesh, Gujarat, Haryana and Rajasthan) fell to 49-57% of the 2019 value, which "
-    "points to a change of method or scaling rather than of vegetation. Changes from 2021 to 2023 are large and uneven. "
-    "Growth rates computed across editions are unreliable."
+    "points to a change of method or scaling rather than of vegetation. Across 89 non-Prosopis estimates in all 28 "
+    "states, 2023 figures are also typically about twice the 2019 figures, with a wide spread. Raw editions must not be "
+    "compared directly; the modelled series divides each edition by the typical shift measured on other species "
+    "(isfr_invasive_tables.csv), which is an adjustment, not a measurement."
 )
 
 LEGACY_AUDIT = {

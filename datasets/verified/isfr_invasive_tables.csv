@@ -1,0 +1,295 @@
+state,edition,rank,species,extent_sq_km,species_listed,source_id,source_url,source_locator,extraction,measurement_type,publication_year
+Andhra Pradesh,2019,1,Lantana camara,518,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-andhra-pradesh.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Andhra Pradesh,2019,2,Ageratum conyzoides,375,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-andhra-pradesh.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Andhra Pradesh,2019,3,Chromolaena odorata,202,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-andhra-pradesh.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Andhra Pradesh,2019,4,Cuscuta spp.,100,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-andhra-pradesh.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Andhra Pradesh,2019,5,Prosopis juliflora,94,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-andhra-pradesh.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Andhra Pradesh,2021,1,Lantana camara,253,5,isfr2021,https://fsi.nic.in/isfr-2021/chapter-13.pdf,PDF page 12,page_image_read,observed,2021
+Andhra Pradesh,2021,2,Ageratum conyzoides,183,5,isfr2021,https://fsi.nic.in/isfr-2021/chapter-13.pdf,PDF page 12,page_image_read,observed,2021
+Andhra Pradesh,2021,3,Chromolaena odorata,99,5,isfr2021,https://fsi.nic.in/isfr-2021/chapter-13.pdf,PDF page 12,page_image_read,observed,2021
+Andhra Pradesh,2021,4,Cuscuta spp.,49,5,isfr2021,https://fsi.nic.in/isfr-2021/chapter-13.pdf,PDF page 12,page_image_read,observed,2021
+Andhra Pradesh,2021,5,Prosopis juliflora,46,5,isfr2021,https://fsi.nic.in/isfr-2021/chapter-13.pdf,PDF page 12,page_image_read,observed,2021
+Andhra Pradesh,2023,1,Lantana camara,1055.77,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 50,text_layer,observed,2023
+Andhra Pradesh,2023,2,Chromolaena odorata,866.67,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 50,text_layer,observed,2023
+Andhra Pradesh,2023,3,Ageratum conyzoides,261.17,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 50,text_layer,observed,2023
+Andhra Pradesh,2023,4,Achyranthes aspera,102.87,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 50,text_layer,observed,2023
+Andhra Pradesh,2023,5,Triumfetta rhomboidea,86.24,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 50,text_layer,observed,2023
+Arunachal Pradesh,2019,1,Chromolaena odorata,499,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-arunachal-pradesh.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Arunachal Pradesh,2019,2,Mikania micrantha,468,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-arunachal-pradesh.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Arunachal Pradesh,2019,3,Ageratum conyzoides,124,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-arunachal-pradesh.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Arunachal Pradesh,2019,4,Lantana camara,107,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-arunachal-pradesh.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Arunachal Pradesh,2019,5,Acacia farnesiana,90,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-arunachal-pradesh.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Arunachal Pradesh,2023,1,Chromolaena odorata,2988.72,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 61,text_layer,observed,2023
+Arunachal Pradesh,2023,2,Mikania micrantha,2418.45,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 61,text_layer,observed,2023
+Arunachal Pradesh,2023,3,Lantana camara,532.81,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 61,text_layer,observed,2023
+Arunachal Pradesh,2023,4,Imperata cylindrica,437.07,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 61,text_layer,observed,2023
+Arunachal Pradesh,2023,5,Ageratum conyzoides,378.79,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 61,text_layer,observed,2023
+Assam,2019,1,Chromolaena odorata,886,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-assam.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Assam,2019,2,Mikania micrantha,468,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-assam.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Assam,2019,3,Lantana camara,339,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-assam.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Assam,2019,4,Microcystis aeruginosa,42,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-assam.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Assam,2019,5,Imperata cylindrica,41,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-assam.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Assam,2023,1,Chromolaena odorata,1925.29,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 73,text_layer,observed,2023
+Assam,2023,2,Mikania micrantha,1082.16,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 73,text_layer,observed,2023
+Assam,2023,3,Lantana camara,605.30,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 73,text_layer,observed,2023
+Assam,2023,4,Imperata cylindrica,96.32,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 73,text_layer,observed,2023
+Assam,2023,5,Saccharum spontaneum,85.62,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 73,text_layer,observed,2023
+Bihar,2019,1,Lantana camara,490,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-bihar.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Bihar,2019,2,Chromolaena odorata,87,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-bihar.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Bihar,2019,3,Argemone mexicana,34,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-bihar.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Bihar,2019,4,Cassia tora,28,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-bihar.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Bihar,2019,5,Senna occidentalis,27,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-bihar.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Bihar,2023,1,Lantana camara,550.09,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 84,text_layer,observed,2023
+Bihar,2023,2,Chromolaena odorata,248.80,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 84,text_layer,observed,2023
+Bihar,2023,3,Senna tora,36.37,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 84,text_layer,observed,2023
+Bihar,2023,4,Senna occidentalis,18.18,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 84,text_layer,observed,2023
+Bihar,2023,5,Ageratum conyzoides,17.77,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 84,text_layer,observed,2023
+Chhattisgarh,2019,1,Lantana camara,1332,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-chhattisgarh.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Chhattisgarh,2019,2,Ageratum conyzoides,906,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-chhattisgarh.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Chhattisgarh,2019,3,Cassia tora,609,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-chhattisgarh.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Chhattisgarh,2019,4,Triumfetta rhomboidea,366,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-chhattisgarh.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Chhattisgarh,2019,5,Chromolaena odorata,334,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-chhattisgarh.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Chhattisgarh,2023,1,Lantana camara,2117.14,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 95,text_layer,observed,2023
+Chhattisgarh,2023,2,Ageratum conyzoides,1906.15,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 95,text_layer,observed,2023
+Chhattisgarh,2023,3,Cassia tora/ Senna tora,1573.30,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 95,text_layer,observed,2023
+Chhattisgarh,2023,4,Chromolaena odorata,694.80,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 95,text_layer,observed,2023
+Chhattisgarh,2023,5,Triumfetta rhomboidea,692.98,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 95,text_layer,observed,2023
+Goa,2019,1,Chromolaena odorata,60,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-goa.pdf,PDF page 9 of the state chapter,text_layer,observed,2019
+Goa,2019,2,Cassia tora,13,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-goa.pdf,PDF page 9 of the state chapter,text_layer,observed,2019
+Goa,2019,3,Ageratina adenophora,3,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-goa.pdf,PDF page 9 of the state chapter,text_layer,observed,2019
+Goa,2019,4,Triumfetta rhomboidea,1,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-goa.pdf,PDF page 9 of the state chapter,text_layer,observed,2019
+Goa,2019,5,Acacia farnesiana,1,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-goa.pdf,PDF page 9 of the state chapter,text_layer,observed,2019
+Goa,2023,1,Chromolaena odorata,73.99,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 111,text_layer,observed,2023
+Goa,2023,2,Ageratum conyzoides,11.99,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 111,text_layer,observed,2023
+Goa,2023,3,Acacia farnesiana/ Vachellia farnesiana,11.78,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 111,text_layer,observed,2023
+Goa,2023,4,Triumfetta rhomboidea,4.55,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 111,text_layer,observed,2023
+Goa,2023,5,Ageratina adenophora,2.27,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 111,text_layer,observed,2023
+Gujarat,2019,1,Prosopis juliflora,290,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-gujarat.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Gujarat,2019,2,Cassia tora,266,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-gujarat.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Gujarat,2019,3,Ageratum conyzoides,149,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-gujarat.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Gujarat,2019,4,Lantana camara,139,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-gujarat.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Gujarat,2019,5,Senna occidentalis,74,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-gujarat.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Gujarat,2021,1,Prosopis juliflora,143,5,isfr2021,https://fsi.nic.in/isfr-2021/chapter-13.pdf,PDF page 71,page_image_read,observed,2021
+Gujarat,2021,2,Cassia tora,132,5,isfr2021,https://fsi.nic.in/isfr-2021/chapter-13.pdf,PDF page 71,page_image_read,observed,2021
+Gujarat,2021,3,Ageratum conyzoides,74,5,isfr2021,https://fsi.nic.in/isfr-2021/chapter-13.pdf,PDF page 71,page_image_read,observed,2021
+Gujarat,2021,4,Lantana camara,69,5,isfr2021,https://fsi.nic.in/isfr-2021/chapter-13.pdf,PDF page 71,page_image_read,observed,2021
+Gujarat,2021,5,Senna occidentalis,36,5,isfr2021,https://fsi.nic.in/isfr-2021/chapter-13.pdf,PDF page 71,page_image_read,observed,2021
+Gujarat,2023,1,Cassia tora/ Senna tora,949.34,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 121,text_layer,observed,2023
+Gujarat,2023,2,Lantana camara,696.19,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 121,text_layer,observed,2023
+Gujarat,2023,3,Senna occidentalis,145.94,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 121,text_layer,observed,2023
+Gujarat,2023,4,Ageratum conyzoides,134.14,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 121,text_layer,observed,2023
+Gujarat,2023,5,Triumfetta rhomboidea,133.19,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 121,text_layer,observed,2023
+Haryana,2019,1,Lantana camara,78,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-haryana.pdf,PDF page 9 of the state chapter,text_layer,observed,2019
+Haryana,2019,2,Prosopis juliflora,54,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-haryana.pdf,PDF page 9 of the state chapter,text_layer,observed,2019
+Haryana,2019,3,Saccharum spontanem,54,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-haryana.pdf,PDF page 9 of the state chapter,text_layer,observed,2019
+Haryana,2019,4,Ageratum houstonianum,26,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-haryana.pdf,PDF page 9 of the state chapter,text_layer,observed,2019
+Haryana,2019,5,Leucanea leucocephala,14,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-haryana.pdf,PDF page 9 of the state chapter,text_layer,observed,2019
+Haryana,2021,1,Lantana camara,41,5,isfr2021,https://fsi.nic.in/isfr-2021/chapter-13.pdf,PDF page 80,page_image_read,observed,2021
+Haryana,2021,2,Prosopis juliflora,29,5,isfr2021,https://fsi.nic.in/isfr-2021/chapter-13.pdf,PDF page 80,page_image_read,observed,2021
+Haryana,2021,3,Saccharum spontanem,29,5,isfr2021,https://fsi.nic.in/isfr-2021/chapter-13.pdf,PDF page 80,page_image_read,observed,2021
+Haryana,2021,4,Ageratum houstonianum,14,5,isfr2021,https://fsi.nic.in/isfr-2021/chapter-13.pdf,PDF page 80,page_image_read,observed,2021
+Haryana,2021,5,Leucanea leucocephala,8,5,isfr2021,https://fsi.nic.in/isfr-2021/chapter-13.pdf,PDF page 80,page_image_read,observed,2021
+Haryana,2023,1,Lantana camara,89.05,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 132,text_layer,observed,2023
+Haryana,2023,2,Prosopis juliflora/ Neltuma juliflora,61.30,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 132,text_layer,observed,2023
+Haryana,2023,3,Saccharum spontaneum,31.18,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 132,text_layer,observed,2023
+Haryana,2023,4,Ageratum houstonianum,11.63,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 132,text_layer,observed,2023
+Haryana,2023,5,Leucaena leucocephala,8.46,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 132,text_layer,observed,2023
+Himachal Pradesh,2019,1,Lantana camara,654,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-himachal-pradesh.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Himachal Pradesh,2019,2,Ageratina adenophora,39,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-himachal-pradesh.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Himachal Pradesh,2019,3,Ageratum conyzoides,36,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-himachal-pradesh.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Himachal Pradesh,2019,4,Melochia corchorifolia,30,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-himachal-pradesh.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Himachal Pradesh,2019,5,Dioscorea deltoidea,29,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-himachal-pradesh.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Himachal Pradesh,2023,1,Lantana camara,3252.82,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 145,text_layer,observed,2023
+Himachal Pradesh,2023,2,Ageratum conyzoides,331.71,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 145,text_layer,observed,2023
+Himachal Pradesh,2023,3,Ageratum houstonianum,289.28,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 145,text_layer,observed,2023
+Himachal Pradesh,2023,4,Ageratina adenophora,118.28,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 145,text_layer,observed,2023
+Himachal Pradesh,2023,5,Saccharum spontaneum,78.43,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 145,text_layer,observed,2023
+Jharkhand,2019,1,Lantana camara,665,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-jharkhand.pdf,PDF page 9 of the state chapter,text_layer,observed,2019
+Jharkhand,2019,2,Chromolaena odorata,166,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-jharkhand.pdf,PDF page 9 of the state chapter,text_layer,observed,2019
+Jharkhand,2019,3,Ageratum houstonianum,36,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-jharkhand.pdf,PDF page 9 of the state chapter,text_layer,observed,2019
+Jharkhand,2019,4,Acacia farnesiana,28,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-jharkhand.pdf,PDF page 9 of the state chapter,text_layer,observed,2019
+Jharkhand,2019,5,Imperata cylindrica,6,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-jharkhand.pdf,PDF page 9 of the state chapter,text_layer,observed,2019
+Jharkhand,2023,1,Lantana camara,1912.27,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 156,text_layer,observed,2023
+Jharkhand,2023,2,Chromolaena odorata,887.52,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 156,text_layer,observed,2023
+Jharkhand,2023,3,Cassia tora/ Senna tora,92.17,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 156,text_layer,observed,2023
+Jharkhand,2023,4,Ageratum conyzoides,58.03,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 156,text_layer,observed,2023
+Jharkhand,2023,5,Mikania micrantha,41.65,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 156,text_layer,observed,2023
+Karnataka,2019,1,Lantana camara,2863,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-karnataka.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Karnataka,2019,2,Chromolaena odorata,2485,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-karnataka.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Karnataka,2019,3,Ageratum conyzoides,141,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-karnataka.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Karnataka,2019,4,Acacia farnesiana,122,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-karnataka.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Karnataka,2019,5,Cassia tora,109,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-karnataka.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Karnataka,2023,1,Lantana camara,3190.36,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 176,text_layer,observed,2023
+Karnataka,2023,2,Chromolaena odorata,2499.34,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 176,text_layer,observed,2023
+Karnataka,2023,3,Acacia farnesiana/ Vachellia farnesiana,251.84,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 176,text_layer,observed,2023
+Karnataka,2023,4,Cassia tora/ Senna tora,178.52,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 176,text_layer,observed,2023
+Karnataka,2023,5,Achyranthes aspera,101.14,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 176,text_layer,observed,2023
+Kerala,2019,1,Chromolaena odorata,773,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-kerala.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Kerala,2019,2,Lantana camara,185,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-kerala.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Kerala,2019,3,Ageratum conyzoides,62,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-kerala.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Kerala,2019,4,Ageratina adenophora,21,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-kerala.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Kerala,2019,5,Mikania micrantha,8,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-kerala.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Kerala,2023,1,Chromolaena odorata,805.20,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 190,text_layer,observed,2023
+Kerala,2023,2,Lantana camara,359.20,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 190,text_layer,observed,2023
+Kerala,2023,3,Ageratum conyzoides,34.94,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 190,text_layer,observed,2023
+Kerala,2023,4,Acacia mearnsii,25.11,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 190,text_layer,observed,2023
+Kerala,2023,5,Ageratum houstonianum,15.83,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 190,text_layer,observed,2023
+Madhya Pradesh,2019,1,Lantana camara,4416,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-madhya-pradesh.pdf,PDF page 11 of the state chapter,text_layer,observed,2019
+Madhya Pradesh,2019,2,Cassia tora,2050,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-madhya-pradesh.pdf,PDF page 11 of the state chapter,text_layer,observed,2019
+Madhya Pradesh,2019,3,Ageratina adenophora,848,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-madhya-pradesh.pdf,PDF page 11 of the state chapter,text_layer,observed,2019
+Madhya Pradesh,2019,4,Ageratum conyzoides,679,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-madhya-pradesh.pdf,PDF page 11 of the state chapter,text_layer,observed,2019
+Madhya Pradesh,2019,5,Senna occidentalis,355,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-madhya-pradesh.pdf,PDF page 11 of the state chapter,text_layer,observed,2019
+Madhya Pradesh,2023,1,Lantana camara,5914.49,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 208,text_layer,observed,2023
+Madhya Pradesh,2023,2,Cassia tora/ Senna tora,4579.87,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 208,text_layer,observed,2023
+Madhya Pradesh,2023,3,Ageratum conyzoides,1055.80,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 208,text_layer,observed,2023
+Madhya Pradesh,2023,4,Triumfetta rhomboidea,854.83,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 208,text_layer,observed,2023
+Madhya Pradesh,2023,5,Achyranthes aspera,383.54,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 208,text_layer,observed,2023
+Maharashtra,2019,1,Lantana camara,1185,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-maharashtra.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Maharashtra,2019,2,Cassia tora,891,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-maharashtra.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Maharashtra,2019,3,Cyperus rotundus,287,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-maharashtra.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Maharashtra,2019,4,Triumfetta rhomboidea,258,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-maharashtra.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Maharashtra,2019,5,Ageratum conyzoides,145,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-maharashtra.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Maharashtra,2023,1,Cassia tora/ Senna tora,3246.02,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 220,text_layer,observed,2023
+Maharashtra,2023,2,Lantana camara,3161.10,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 220,text_layer,observed,2023
+Maharashtra,2023,3,Triumfetta rhomboidea,839.07,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 220,text_layer,observed,2023
+Maharashtra,2023,4,Ageratina adenophora,441.08,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 220,text_layer,observed,2023
+Maharashtra,2023,5,Ageratum conyzoides,371.37,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 220,text_layer,observed,2023
+Manipur,2019,1,Chromolae naodorata,88,3,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-manipur.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Manipur,2019,2,Mikania micrantha,78,3,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-manipur.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Manipur,2019,3,Microcystis aeruginosa,15,3,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-manipur.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Manipur,2023,1,Chromolaena odorata,793.04,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 231,text_layer,observed,2023
+Manipur,2023,2,Mikania micrantha,746.39,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 231,text_layer,observed,2023
+Manipur,2023,3,Lantana camara,486.48,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 231,text_layer,observed,2023
+Manipur,2023,4,Imperata cylindrica,159.94,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 231,text_layer,observed,2023
+Manipur,2023,5,Dioscorea deltoidea,46.65,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 231,text_layer,observed,2023
+Meghalaya,2019,1,Chromolaena odorata,135,4,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-meghalaya.pdf,PDF page 9 of the state chapter,text_layer,observed,2019
+Meghalaya,2019,2,Mikania micrantha,39,4,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-meghalaya.pdf,PDF page 9 of the state chapter,text_layer,observed,2019
+Meghalaya,2019,3,Lantana camara,39,4,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-meghalaya.pdf,PDF page 9 of the state chapter,text_layer,observed,2019
+Meghalaya,2019,4,Microcystis aeruginosa,1,4,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-meghalaya.pdf,PDF page 9 of the state chapter,text_layer,observed,2019
+Meghalaya,2023,1,Chromolaena odorata,277.44,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 239,text_layer,observed,2023
+Meghalaya,2023,2,Mikania micrantha,92.91,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 239,text_layer,observed,2023
+Meghalaya,2023,3,Lantana camara,25.38,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 239,text_layer,observed,2023
+Meghalaya,2023,4,Saccharum spontaneum,13.76,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 239,text_layer,observed,2023
+Meghalaya,2023,5,Ageratina adenophora,11.18,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 239,text_layer,observed,2023
+Mizoram,2019,1,Chromolaena odorata,31,3,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-mizoram.pdf,PDF page 9 of the state chapter,text_layer,observed,2019
+Mizoram,2019,2,Mikania micrantha,13,3,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-mizoram.pdf,PDF page 9 of the state chapter,text_layer,observed,2019
+Mizoram,2019,3,Imperata cylindrica,5,3,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-mizoram.pdf,PDF page 9 of the state chapter,text_layer,observed,2019
+Mizoram,2023,1,Chromolaena odorata,128.40,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 249,text_layer,observed,2023
+Mizoram,2023,2,Saccharum spontaneum,50.44,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 249,text_layer,observed,2023
+Mizoram,2023,3,Mikania micrantha,21.78,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 249,text_layer,observed,2023
+Mizoram,2023,4,Ipomoea carnea,17.20,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 249,text_layer,observed,2023
+Mizoram,2023,5,Ageratina adenophora,12.61,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 249,text_layer,observed,2023
+Nagaland,2019,1,Chromolaena odorata,93,4,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-nagaland.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Nagaland,2019,2,Mikania micrantha,86,4,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-nagaland.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Nagaland,2019,3,Ageratum conyzoides,7,4,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-nagaland.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Nagaland,2019,4,Parthenium hysteropharus,2,4,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-nagaland.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Nagaland,2023,1,Chromolaena odorata,777.86,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 258,text_layer,observed,2023
+Nagaland,2023,2,Mikania micrantha,295.14,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 258,text_layer,observed,2023
+Nagaland,2023,3,Ageratina adenophora,98.80,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 258,text_layer,observed,2023
+Nagaland,2023,4,Imperata cylindrica,73.78,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 258,text_layer,observed,2023
+Nagaland,2023,5,Lantana camara,70.03,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 258,text_layer,observed,2023
+Odisha,2019,1,Chromolaena odorata,668,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-odisha.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Odisha,2019,2,Lantana camara,236,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-odisha.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Odisha,2019,3,Ageratum conyzoides,212,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-odisha.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Odisha,2019,4,Acacia farnesiana,107,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-odisha.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Odisha,2019,5,Dioscorea pentaphylla,15,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-odisha.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Odisha,2023,1,Chromolaena odorata,4075.54,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 269,text_layer,observed,2023
+Odisha,2023,2,Lantana camara,1469.41,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 269,text_layer,observed,2023
+Odisha,2023,3,Cassia tora/ Senna tora,368.86,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 269,text_layer,observed,2023
+Odisha,2023,4,Triumfetta rhomboidea,107.28,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 269,text_layer,observed,2023
+Odisha,2023,5,Mimosa pigra,101.26,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 269,text_layer,observed,2023
+Punjab,2019,1,Lantana camara,652,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-punjab.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Punjab,2019,2,Ageratum houstonianum,106,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-punjab.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Punjab,2019,3,Leucanea leucocephala,83,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-punjab.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Punjab,2019,4,Senna occidentalis,39,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-punjab.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Punjab,2019,5,Imperata cylindrica,39,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-punjab.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Punjab,2023,1,Lantana camara,615.13,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 278,text_layer,observed,2023
+Punjab,2023,2,Prosopis juliflora/ Neltuma juliflora,43.09,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 278,text_layer,observed,2023
+Punjab,2023,3,Saccharum spontaneum,40.34,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 278,text_layer,observed,2023
+Punjab,2023,4,Ageratum houstonianum,35.75,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 278,text_layer,observed,2023
+Punjab,2023,5,Imperata cylindrica,20.17,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 278,text_layer,observed,2023
+Rajasthan,2019,1,Cassia tora,373,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-rajasthan.pdf,PDF page 11 of the state chapter,text_layer,observed,2019
+Rajasthan,2019,2,Lantana camara,210,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-rajasthan.pdf,PDF page 11 of the state chapter,text_layer,observed,2019
+Rajasthan,2019,3,Senna occidentalis,194,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-rajasthan.pdf,PDF page 11 of the state chapter,text_layer,observed,2019
+Rajasthan,2019,4,Prosopis juliflora,162,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-rajasthan.pdf,PDF page 11 of the state chapter,text_layer,observed,2019
+Rajasthan,2019,5,Triumfetta rhomboidea,55,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-rajasthan.pdf,PDF page 11 of the state chapter,text_layer,observed,2019
+Rajasthan,2021,1,Cassia tora,192,5,isfr2021,https://fsi.nic.in/isfr-2021/chapter-13.pdf,PDF page 192,page_image_read,observed,2021
+Rajasthan,2021,2,Lantana camara,108,5,isfr2021,https://fsi.nic.in/isfr-2021/chapter-13.pdf,PDF page 192,page_image_read,observed,2021
+Rajasthan,2021,3,Senna occidentalis,100,5,isfr2021,https://fsi.nic.in/isfr-2021/chapter-13.pdf,PDF page 192,page_image_read,observed,2021
+Rajasthan,2021,4,Prosopis juliflora,83,5,isfr2021,https://fsi.nic.in/isfr-2021/chapter-13.pdf,PDF page 192,page_image_read,observed,2021
+Rajasthan,2021,5,Triumfetta rhomboidea,28,5,isfr2021,https://fsi.nic.in/isfr-2021/chapter-13.pdf,PDF page 192,page_image_read,observed,2021
+Rajasthan,2023,1,Cassia tora/ Senna tora,973.57,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 290,text_layer,observed,2023
+Rajasthan,2023,2,Lantana camara,870.22,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 290,text_layer,observed,2023
+Rajasthan,2023,3,Prosopis juliflora/ Neltuma juliflora,642.73,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 290,text_layer,observed,2023
+Rajasthan,2023,4,Senna occidentalis,250.73,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 290,text_layer,observed,2023
+Rajasthan,2023,5,Triumfetta rhomboidea,159.00,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 290,text_layer,observed,2023
+Sikkim,2019,1,Glinsoga parviflora,21,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-sikkim.pdf,PDF page 9 of the state chapter,text_layer,observed,2019
+Sikkim,2019,2,Parthenium hysteropharus,4,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-sikkim.pdf,PDF page 9 of the state chapter,text_layer,observed,2019
+Sikkim,2019,3,Solanum viarum,3,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-sikkim.pdf,PDF page 9 of the state chapter,text_layer,observed,2019
+Sikkim,2019,4,Lantana camara,1,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-sikkim.pdf,PDF page 9 of the state chapter,text_layer,observed,2019
+Sikkim,2019,5,Ageratum conyzoides,1,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-sikkim.pdf,PDF page 9 of the state chapter,text_layer,observed,2019
+Sikkim,2023,1,Chromolaena odorata,110.41,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 299,text_layer,observed,2023
+Sikkim,2023,2,Galinsoga par viflora,65.55,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 299,text_layer,observed,2023
+Sikkim,2023,3,Ageratina adenophora,29.90,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 299,text_layer,observed,2023
+Sikkim,2023,4,Mikania micrantha,24.15,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 299,text_layer,observed,2023
+Sikkim,2023,5,Lantana camara,21.85,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 299,text_layer,observed,2023
+Tamil Nadu,2019,1,Lantana camara,2209,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-tamilnadu.pdf,PDF page 12 of the state chapter,text_layer,observed,2019
+Tamil Nadu,2019,2,Chromolaena odorata,420,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-tamilnadu.pdf,PDF page 12 of the state chapter,text_layer,observed,2019
+Tamil Nadu,2019,3,Solanum elaegnifolium,126,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-tamilnadu.pdf,PDF page 12 of the state chapter,text_layer,observed,2019
+Tamil Nadu,2019,4,Ageratum conyzoides,83,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-tamilnadu.pdf,PDF page 12 of the state chapter,text_layer,observed,2019
+Tamil Nadu,2019,5,Cuscuta spp.,61,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-tamilnadu.pdf,PDF page 12 of the state chapter,text_layer,observed,2019
+Tamil Nadu,2023,1,Lantana camara,2045.96,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 311,text_layer,observed,2023
+Tamil Nadu,2023,2,Chromolaena odorata,962.59,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 311,text_layer,observed,2023
+Tamil Nadu,2023,3,Prosopis juliflora/ Neltuma juliflora,166.42,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 311,text_layer,observed,2023
+Tamil Nadu,2023,4,Ageratum conyzoides,130.00,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 311,text_layer,observed,2023
+Tamil Nadu,2023,5,Cuscuta spp.,111.10,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 311,text_layer,observed,2023
+Telangana,2019,1,Lantana camara,259,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-telangana.pdf,PDF page 9 of the state chapter,text_layer,observed,2019
+Telangana,2019,2,Chromolaena odorata,247,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-telangana.pdf,PDF page 9 of the state chapter,text_layer,observed,2019
+Telangana,2019,3,Senna occidentalis,153,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-telangana.pdf,PDF page 9 of the state chapter,text_layer,observed,2019
+Telangana,2019,4,Cassia tora,52,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-telangana.pdf,PDF page 9 of the state chapter,text_layer,observed,2019
+Telangana,2019,5,Argemone mexicana,50,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-telangana.pdf,PDF page 9 of the state chapter,text_layer,observed,2019
+Telangana,2023,1,Lantana camara,941.76,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 322,text_layer,observed,2023
+Telangana,2023,2,Chromolaena odorata,625.72,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 322,text_layer,observed,2023
+Telangana,2023,3,Ageratum conyzoides,253.11,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 322,text_layer,observed,2023
+Telangana,2023,4,Cassia tora/ Senna tora,214.94,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 322,text_layer,observed,2023
+Telangana,2023,5,Achyranthes aspera,84.84,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 322,text_layer,observed,2023
+Tripura,2019,1,Chromolaena odorata,214,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-tripura.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Tripura,2019,2,Mikania micrantha,90,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-tripura.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Tripura,2019,3,Imperata cylindrica,17,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-tripura.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Tripura,2019,4,Saccharum spontanem,8,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-tripura.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Tripura,2019,5,Lantana camara,3,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-tripura.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Tripura,2023,1,Chromolaena odorata,352.47,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 332,text_layer,observed,2023
+Tripura,2023,2,Mikania micrantha,107.32,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 332,text_layer,observed,2023
+Tripura,2023,3,Ageratum conyzoides,39.42,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 332,text_layer,observed,2023
+Tripura,2023,4,Lantana camara,26.18,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 332,text_layer,observed,2023
+Tripura,2023,5,Triumfetta rhomboidea,22.73,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 332,text_layer,observed,2023
+Uttar Pradesh,2019,1,Lantana camara,798,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-uttar-pradesh.pdf,PDF page 11 of the state chapter,text_layer,observed,2019
+Uttar Pradesh,2019,2,Cassia tora,193,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-uttar-pradesh.pdf,PDF page 11 of the state chapter,text_layer,observed,2019
+Uttar Pradesh,2019,3,Saccharum spontanem,126,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-uttar-pradesh.pdf,PDF page 11 of the state chapter,text_layer,observed,2019
+Uttar Pradesh,2019,4,Dioscorea pentaphylla,72,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-uttar-pradesh.pdf,PDF page 11 of the state chapter,text_layer,observed,2019
+Uttar Pradesh,2019,5,Ichnocarpus frutescens,59,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-uttar-pradesh.pdf,PDF page 11 of the state chapter,text_layer,observed,2019
+Uttar Pradesh,2023,1,Lantana camara,1080.84,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 344,text_layer,observed,2023
+Uttar Pradesh,2023,2,Prosopis juliflora/ Neltuma juliflora,448.92,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 344,text_layer,observed,2023
+Uttar Pradesh,2023,3,Cassia tora/ Senna tora,376.53,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 344,text_layer,observed,2023
+Uttar Pradesh,2023,4,Triumfetta rhomboidea,84.96,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 344,text_layer,observed,2023
+Uttar Pradesh,2023,5,Saccharum spontaneum,63.34,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 344,text_layer,observed,2023
+Uttarakhand,2019,1,Lantana camara,605,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-uttarakhand.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Uttarakhand,2019,2,Ageratina adenophora,271,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-uttarakhand.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Uttarakhand,2019,3,Saccharum spontanem,104,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-uttarakhand.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Uttarakhand,2019,4,Cassia tora,42,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-uttarakhand.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Uttarakhand,2019,5,Acacia farnesiana,30,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-uttarakhand.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+Uttarakhand,2023,1,Lantana camara,1334.69,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 355,text_layer,observed,2023
+Uttarakhand,2023,2,Ageratina adenophora,668.59,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 355,text_layer,observed,2023
+Uttarakhand,2023,3,Cassia tora/ Senna tora,119.75,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 355,text_layer,observed,2023
+Uttarakhand,2023,4,Saccharum spontaneum,79.83,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 355,text_layer,observed,2023
+Uttarakhand,2023,5,Par thenium hysterophorus,62.37,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 355,text_layer,observed,2023
+West Bengal,2019,1,Chromolarna odorata,219,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-west-bengal.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+West Bengal,2019,2,Ageratum conyzoides,68,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-west-bengal.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+West Bengal,2019,3,Mikania micrantha,50,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-west-bengal.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+West Bengal,2019,4,Lantana camara,47,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-west-bengal.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+West Bengal,2019,5,Xanthium strumarium,13,5,isfr2019_v2,https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-west-bengal.pdf,PDF page 10 of the state chapter,text_layer,observed,2019
+West Bengal,2023,1,Chromolaena odorata,641.10,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 366,text_layer,observed,2023
+West Bengal,2023,2,Lantana camara,241.95,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 366,text_layer,observed,2023
+West Bengal,2023,3,Mikania micrantha,92.15,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 366,text_layer,observed,2023
+West Bengal,2023,4,Ageratum conyzoides,58.64,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 366,text_layer,observed,2023
+West Bengal,2023,5,Imperata cylindrica,53.71,5,isfr2023_v2,http://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf,PDF page 366,text_layer,observed,2023
