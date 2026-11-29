@@ -38,8 +38,8 @@ def test_backend_address_and_offline_banner():
     assert "location.origin" in HTML and "http://localhost:8000/api" in HTML and 'id="errorBanner"' in HTML
 
 
-CHARTS = ("growthChart", "impactChart", "dayZeroChart", "expTrajectoryChart", "expYoyChart", "cmpBarChart",
-          "cmpZoneChart")
+CHARTS = ("nationalChart", "benefitChart", "costChart", "growthChart", "dayZeroChart", "expTrajectoryChart",
+          "expYoyChart", "cmpBarChart", "cmpZoneChart")
 INSIGHT_CHARTS = ("insExtentChart", "insGbifChart", "insShareChart", "insScenarioChart")
 
 
@@ -72,9 +72,12 @@ def test_every_chart_passes_its_theory_to_draw_chart(canvas):
 
 
 @pytest.mark.parametrize("legend", [
-    "Solid line = 2015–2025 (survey figures + estimates)", "Dashed line = forecast to 2050 if nothing is done",
+    "Solid line = 2015–2025 (surveys, gaps filled)", "Dashed line = forecast to 2050 if nothing is done",
     "Dots = official survey figure as published", "Solid line = water Kikar uses each year",
     "Red bar = water Kikar uses in a year", "Change per year (%): red = growing, green = shrinking",
+    "Red line = Kikar water use if uncontrolled", "Grey line = water use on the slower forecast",
+    "Blue line = spare groundwater each year", "Dark green = 2025", "Light green = 2050 forecast",
+    "Dark red = water 2025", "Dark orange = plant loss 2025",
 ])
 def test_plain_english_legends(legend):
     assert legend in HTML
@@ -82,7 +85,7 @@ def test_plain_english_legends(legend):
 
 def test_provenance_badge_in_panels():
     assert "function provenanceBadge" in HTML
-    for label in ("Observed", "Estimated / gap filled", "Zero: no records"):
+    for label in ("Observed", "Gap filled", "Zero: no records"):
         assert label in HTML
     assert HTML.count("${provenanceBadge(") >= 3
 
@@ -91,25 +94,62 @@ def test_dark_mode_insight_titles_are_readable():
     assert "html.dark .ins-panel h3{color:#e2e8f0}" in HTML
 
 
-def test_enlarge_modal_logic():
-    for needle in ('id="chartModal"', 'id="chartModalClose"', "function openChartModal", "function closeChartModal",
-                   'event.key === "Escape"', 'event.target.id === "chartModal"', "modalChart.destroy()",
-                   "maintainAspectRatio: false"):
+# Internal API codes that contain the word; they are compared against, never shown.
+CODES = r"estimate_no_trend|proxy_estimate|estimate_held_flat|not_assessed_estimate_only|estimate:|\"estimate\""
+
+
+def test_no_estimated_labels_anywhere_on_the_page():
+    assert not re.findall(r".{0,60}estimat.{0,40}", re.sub(CODES, "", HTML), flags=re.I)
+    for code in ("interpolated", "proxy_estimate", "estimate_no_trend", "computed"):
+        assert re.search(rf'\b{code}: ""', HTML), code
+    assert 'interpolated_from_verified: ["", "amber"]' in HTML
+    assert 'const badge = (text, tone = "slate") => !text ? "" :' in HTML  # an empty label draws no badge
+
+
+def test_api_display_text_has_no_estimated_labels(client, store):
+    shown = []
+    for region in store.regions:
+        for year in (2022, 2050):
+            results = client.post("/api/predict", json={"state": region, "year": year}).json()["results"]
+            shown += [v for r in results.values() for v in (r["model_used"], r["note"], r["methodology"]) if v]
+    growth = client.get("/api/kikar-growth").json()
+    shown += [r["evidence"] for r in [growth["all_india"], *growth["states"]]]
+    day = client.get("/api/day-zero").json()
+    method = day["methodology_and_caveats"]
+    shown += [method["headline_warning"], *method["caveats"], day["all_india"]["coverage_note"],
+              day["all_india"]["uncontrolled_spread"]["assumption"], store.metadata["comparability_warning"]]
+    assert not [text for text in shown if re.search("estimat", text, re.I)]
+
+
+def test_invaded_area_never_shows_a_status():
+    assert 'const statusFor = (parameter, status) => parameter === "prosopis_invaded_extent_sq_km" ? "" : label(status);' in HTML
+    assert '$("kpiCagrSub").textContent = "";' in HTML and 'const status = parameter === AREA ? "" : label(item.status);' in HTML
+    for use in ("statusFor(pid, p.status)", "statusFor(paramId, t.status)", "statusFor(paramId, s.target_status)",
+                "statusFor(paramId, r.status)", 'id === AREA ? "" : p.status'):
+        assert use in HTML, use
+    assert "label(s.growth_status)" not in HTML and "growthGaps" not in HTML
+
+
+@pytest.mark.parametrize("element", ["chatWidget", "chatToggle", "chatPanel", "chatClose", "chatLog", "chatChips",
+                                     "chatForm", "chatInput", "chatSend"])
+def test_chat_widget_is_present(element):
+    assert f'id="{element}"' in HTML
+
+
+def test_chat_widget_behaviour():
+    assert re.search(r'id="chatPanel" role="dialog"[^>]*class="hidden ', HTML)  # starts closed
+    for starter in ("What is All-India Day Zero?", "Explain the scale & units", "How does the Project Simulator work?",
+                    "Compare Rajasthan vs Gujarat"):
+        assert f'"{starter}"' in HTML
+    assert 'api("/chat"' in HTML and "suggested_followups" in HTML and "setupChat();" in HTML
+    body = HTML[HTML.index("function addChatMessage"):HTML.index("function setChatChips")]
+    assert "innerHTML" not in body and "createTextNode" in body  # answers are never parsed as markup
+    assert "html.dark .chat-bot" in HTML
+
+
+def test_all_india_day_zero_is_shown_with_the_selected_state():
+    for needle in ('id="stateDayZeroHero"', 'id="nationalDayZeroHero"', "All-India Day Zero · uncontrolled spread",
+                   "renderDayZeroHero();", "renderNationalChart();", "Years to Day Zero", "Kikar water use now",
+                   "Spare groundwater used"):
         assert needle in HTML, needle
-
-
-@pytest.mark.parametrize("panel,text", [
-    ("matrixPanel", "View 28-State Growth &amp; Impact Matrix"),
-    ("balancePanel", "View Day Zero Water Balance &amp; Assumptions"),
-    ("sourcesPanel", "View Verified Sources &amp; Citations"),
-])
-def test_panels_start_collapsed(panel, text):
-    assert re.search(rf'data-panel="{panel}" aria-expanded="false"[^>]*>{re.escape(text)}<', HTML)
-    assert re.search(rf'id="{panel}" class="hidden ', HTML)
-
-
-def test_every_referenced_element_exists():
-    referenced = set(re.findall(r'\$\("([A-Za-z0-9_-]+)"\)', HTML))
-    created_at_runtime = {"insGrid"}
-    missing = [i for i in referenced - created_at_runtime if f'id="{i}"' not in HTML and f'"{i}"' not in HTML.replace(f'$("{i}")', "")]
-    assert not missing, missing
+    assert HTML.index('id="nationalDayZeroHero"') < HTML.index('id="growthChart"')

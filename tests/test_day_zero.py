@@ -149,3 +149,72 @@ def test_rajasthan_date_depends_on_the_assumptions(store):
     assert cases["area follows the damped 2050 forecast, then stays flat"]["day_zero_year"] is None
     assert cases["2023 edition shift: upper quartile"]["day_zero_status"] == "not_projected_non_increasing_kikar"
     assert cases["2023 edition shift: lower quartile"]["day_zero_year"] < record["day_zero_year"]
+
+
+def national(store):
+    return analytics.day_zero_report(store)["all_india"]["uncontrolled_spread"]
+
+
+def test_spread_extent_grows_only_when_growing_and_stops_at_the_land_area():
+    assert dz.spread_extent(100.0, 10.0, 2) == pytest.approx(121.0)
+    assert dz.spread_extent(100.0, -5.0, 50) == 100.0 == dz.spread_extent(100.0, 0.0, 50)
+    assert dz.spread_extent(100.0, 10.0, 200, 500.0) == 500.0
+    assert dz.spread_extent(0.0, 10.0, 5, 500.0) == 0.0
+
+
+def test_uncontrolled_spread_without_a_growing_state_gives_no_date():
+    parts = [{"extent_sq_km": 100.0, "cagr_pct": -1.0, "area_limit_sq_km": 1000.0}]
+    result = dz.uncontrolled_spread(parts, 1.0, 10.0, 1241)
+    assert result["day_zero_status"] == "not_projected_non_increasing_kikar"
+    assert result["years_to_day_zero"] is None and result["trajectory"] == []
+    assert result["kikar_draw_bcm"] == pytest.approx(100 * 1241 / 1e6)
+
+
+def test_all_india_uncontrolled_spread_matches_an_independent_calculation(store):
+    spread = national(store)
+    growth = {s: store.growth(s) for s in store.measured_states}
+    growing = {s for s, g in growth.items() if g["cagr_pct"] > 0}
+    assert growing == {"Rajasthan"} == {s["state"] for s in spread["expanding_states"]}
+    assert set(spread["held_flat_states"]) == set(store.measured_states) - growing
+    buffer, extractable = 186.49, 407.75
+    total, exceeds, zero = 0.0, None, None
+    for t in range(201):
+        area = sum(min(g["end_extent_sq_km"] * (1 + max(g["cagr_pct"], 0) / 100) ** t, store.area_limit(s))
+                   for s, g in growth.items())
+        draw = area * 1241 * 1000 / 1e9
+        if exceeds is None and draw >= buffer:
+            exceeds = t
+        total += max(0.0, draw - buffer)
+        if total >= extractable:
+            zero = t
+            break
+    assert (spread["years_to_day_zero"], spread["day_zero_year"]) == (zero, 2025 + zero) == (144, 2169)
+    assert spread["year_draw_exceeds_buffer"] == 2025 + exceeds == 2160
+
+
+def test_all_india_spread_response_fields(client, store):
+    spread = client.get("/api/day-zero").json()["all_india"]["uncontrolled_spread"]
+    assert spread["day_zero_status"] == "projected" and spread["base_year"] == 2025
+    assert (spread["r_avail_bcm"], spread["annual_extractable_gw_bcm"]) == (186.49, 407.75)
+    assert spread["kikar_draw_bcm"] == pytest.approx(store.series("All-India", "prosopis_invaded_extent_sq_km")[2025]
+                                                     * 1241 / 1e6)
+    assert spread["share_of_spare_used_pct"] == pytest.approx(spread["kikar_draw_bcm"] / 186.49 * 100)
+    rajasthan = spread["expanding_states"][0]
+    assert 60 < rajasthan["share_of_state_area_at_day_zero_pct"] < 70
+    assert rajasthan["extent_at_day_zero_sq_km"] < rajasthan["state_area_sq_km"]
+    path = spread["trajectory"]
+    assert (path[0]["year"], path[-1]["year"]) == (2025, 2169)
+    assert path[-1]["cumulative_excess_bcm"] >= 407.75 > path[-2]["cumulative_excess_bcm"]
+    assert "Rajasthan keeps growing" in spread["assumption"]
+
+
+def test_all_india_spread_shows_how_much_the_date_depends_on_assumptions(store):
+    spread = national(store)
+    cases = {c["case"]: c for c in spread["sensitivity"]}
+    assert cases["water use: full cover, high"]["day_zero_year"] < spread["day_zero_year"]
+    assert cases["water use: average over invaded area"]["day_zero_year"] is None
+    assert cases["2023 edition shift: lower quartile"]["day_zero_year"] < spread["day_zero_year"]
+    assert cases["2023 edition shift: upper quartile"]["day_zero_status"] == "not_projected_non_increasing_kikar"
+    baselines = {b["case"]: b for b in spread["baselines"]}
+    assert baselines["net national trend (all measured states together)"]["day_zero_year"] is None
+    assert baselines["damped 2050 forecast, then flat"]["day_zero_year"] is None
