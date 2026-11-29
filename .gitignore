@@ -17,7 +17,7 @@ node_modules/
 # Secrets and local settings
 .env
 .env.*
-.claude/settings.local.json
+.claude/
 
 # Editors and OS
 .vscode/
