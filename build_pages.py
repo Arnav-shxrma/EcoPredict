@@ -19,7 +19,8 @@ SHIM = r'''<script src="https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js
   document.body.appendChild(note);
   const ready = (async () => {
     const py = await loadPyodide();
-    await py.loadPackage(["numpy", "scikit-learn", "statsmodels", "fastapi", "pydantic"]);
+    await py.loadPackage(["numpy", "scikit-learn", "statsmodels", "pydantic", "micropip"]);
+    await py.runPythonAsync('import micropip\nawait micropip.install("fastapi==0.110.0")');
     py.unpackArchive(await (await realFetch("app.zip")).arrayBuffer(), "zip", { extractDir: "/site" });
     await py.runPythonAsync(`
 import sys
